@@ -1,0 +1,359 @@
+{
+  "flash": [
+    {
+      "level": "high",
+      "title": "Trump arrives in Shenzhen; Xi, Putin and a possible trilateral dominate APEC opening",
+      "body": "Xi personally greeted Trump at Shenzhen airport on Wednesday, opening what Beijing is framing as a historic APEC leaders' meeting, and Xi is due to hold his third bilateral summit with Trump this year. Putin also came over to chat with Xi and Trump before the group photo. Beijing says it is in communication with the parties about a meeting of the three heads of state, but no agenda has been confirmed.",
+      "tags": [
+        "APEC",
+        "US-China",
+        "Russia",
+        "Summitry"
+      ],
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3374955/rare-hug-and-roaring-flyover-set-stage-historic-firsts-apec-shenzhen"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/11/17/politics/live-news/trump-visit-china-philippines"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261113_12059012.html"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "New US chip licensing rule for overseas data centres prompts Chinese warning",
+      "body": "On Nov 16 the US Commerce Department issued an interim rule requiring licences for data-centre operators in Singapore, Malaysia, Thailand, Indonesia and Brazil to buy advanced chips, and for overseas operators serving China-headquartered customers. The MFA said on Nov 17 that Beijing would take necessary measures and called the move economic coercion; MOFCOM voiced strong dissatisfaction on Tuesday. Separately, on Nov 9 MOFCOM extended suspension of export controls on 16 US entities to Jan 10.",
+      "tags": [
+        "Export controls",
+        "Chips",
+        "US-China trade",
+        "BIS"
+      ],
+      "sources": [
+        {
+          "name": "Breakingviews",
+          "url": "https://www.breakingviews.com/columns/breaking-view/chip-curbs-threaten-us-china-trade-truce-2026-11-18/"
+        },
+        {
+          "name": "Fortune",
+          "url": "https://fortune.com/2026/11/18/trump-xi-putin-shenzhen-apec-trade-truce-export-controls/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/newsletters/2026-11-17/china-hawks-ascend-in-washington-to-push-new-tech-restrictions"
+        },
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261109/2174a223abd34301aea26f3978c89e77/c.html"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "Taiwan: PLA air activity fell week on week after early-November surge",
+      "body": "Taiwan's MND counted 60 PLA aircraft sorties from Nov 9 to 15, with 37 entering the ADIZ, down about 46 percent from the prior week's 111. That reverses the rise reported in yesterday's brief. A joint combat readiness patrol was logged on Nov 12, and analysts still debate whether the early-November deployment of more than 100 naval and coast guard vessels was an unannounced exercise; Taiwan's defence minister described the activity as area-denial drills.",
+      "tags": [
+        "Taiwan",
+        "PLA",
+        "Regional security"
+      ],
+      "sources": [
+        {
+          "name": "Taiwan Security Monitor",
+          "url": "https://taiwansecuritymonitor.substack.com/p/pla-activity-update-the-week-of-november-1ef"
+        },
+        {
+          "name": "Center for China Analysis",
+          "url": "https://centerforchinaanalysis.asiasociety.org/p/pla-watch-27-november-17-2026"
+        },
+        {
+          "name": "Taiwan MND",
+          "url": "https://air.mnd.gov.tw/EN/News/News_Detail.aspx?CID=214&ID=59363"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "EU-China: car export understanding and Brussels deficit rhetoric; Beijing warns of countermeasures",
+      "body": "The EU and China have reached an understanding to cut Chinese hybrid car shipments to the bloc by more than half, but Trade Commissioner Sefcovic said the EU deficit with China is unsustainable. China's ambassador Cai Run warned of countermeasures if the EU adopts restrictive measures, while Brussels weighs a new instrument against cheap imports.",
+      "tags": [
+        "EU-China",
+        "Trade",
+        "Tariffs",
+        "Autos"
+      ],
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/article/3373493/eu-china-trade-truce-under-strain-both-sides-brace-potential-trade-war"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/11/05/china-threatens-eu-with-retaliation-as-eu-mulls-kill-switch-to-defend-its-market"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "October data: exports strong, but output, retail and property weak",
+      "body": "Trade in October rose 31.2 percent year on year, with exports up 28.7 percent, which updates yesterday's trade-momentum item. Domestic activity was softer: industrial output grew 4.8 percent against a 5.3 percent Reuters poll, retail sales rose 0.4 percent, and fixed-asset investment fell 8.1 percent in January to October. Property investment fell 21.6 percent over the same period, and urban unemployment eased to 5.1 percent.",
+      "tags": [
+        "Economy",
+        "Trade",
+        "Property",
+        "Employment"
+      ],
+      "sources": [
+        {
+          "name": "People's Daily",
+          "url": "https://en.people.cn/n3/2026/1117/c90000-20519567.html"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://wtvbam.com/2026/11/15/chinas-factory-output-retail-sales-growth-slow-in-october/"
+        },
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/archive/statistics/202611/16/content_WS6afae95dc6d00ca5f9a0e525.html"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Xi and Takaichi shake hands at APEC, but China-Japan freeze continues",
+      "body": "Xi shook hands with Japanese Prime Minister Takaichi at the APEC welcome banquet on Wednesday, their first official interaction since ties soured over her Taiwan remarks last year. Xi responded to her brief remarks only with a smile, and Kyodo reported that talks were unlikely. Takaichi said she is open to dialogue.",
+      "tags": [
+        "Japan",
+        "APEC",
+        "Taiwan",
+        "Asia-Pacific"
+      ],
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-11-18/china-s-xi-shakes-hands-with-takaichi-as-ties-remain-strained"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3374944/xi-greets-takaichi-smile-no-words-china-japan-freeze-lingers"
+        },
+        {
+          "name": "anews",
+          "url": "https://www.anews.com.tr/asia/2026/11/18/chinese-japanese-leaders-shake-hands-at-apec-summit-amid-soured-ties"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "NPC Standing Committee session closes with bills approved and new drafts for comment",
+      "body": "The 14th NPC Standing Committee's 25th session ran Nov 2 to 6, and on Nov 6 it approved several bills, including revisions to the Agriculture Law, Trademark Law and Certified Public Accountants Law, plus a healthcare security law, with several taking effect Jan 1, 2027. Drafts including the Criminal Procedure Law, Tax Collection Administration Law and Renewable Energy Law were released for public comment.",
+      "tags": [
+        "NPC",
+        "Legislation",
+        "Domestic policy"
+      ],
+      "sources": [
+        {
+          "name": "NPC Observer",
+          "url": "https://npcobserver.com/sessions/14th/"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "Hong Kong: national security defendant found guilty; MFA backs ruling",
+      "body": "On Nov 5 the MFA said Wong Chi-fung was found guilty of conspiring with foreign or external elements to endanger national security, with the offence deemed grave. The MFA said the central government firmly supports the Hong Kong SAR in punishing such acts. This updates yesterday's item on prosecution.",
+      "tags": [
+        "Hong Kong",
+        "National security",
+        "MFA"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202611/t20261105_12053977.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "CAC merges AI and blockchain filings into one portal",
+      "body": "On Nov 9 the Cyberspace Administration of China launched a unified filing system covering generative AI, algorithm, deep synthesis and blockchain information services. The MFA separately said on Nov 16 that AI is a shared asset of humanity and should not be divided along ideological lines. A public comment period on a separate AI export-control announcement closed on Nov 15.",
+      "tags": [
+        "AI",
+        "CAC",
+        "Technology policy",
+        "Export controls"
+      ],
+      "sources": [
+        {
+          "name": "Cryptobriefing",
+          "url": "https://cryptobriefing.com/china-cac-unified-ai-blockchain-filing-system/"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261116_12060306.html"
+        },
+        {
+          "name": "AInChina",
+          "url": "https://www.ainchina.com/blog/china-us-ai-export-controls-mirror-regime-deadline-2026/"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "Commercial launches continue: CERES-2 Y3 flies, Long March 12 Y11 and Kinetica-2 Y2 earlier",
+      "body": "A CERES-2 Y3 rocket launched from Jiuquan on Nov 7, delivering four satellites into a 535 km sun-synchronous orbit. A Long March 12 flight from the Wenchang commercial site also succeeded on Nov 8, and a Kinetica-2 flight on Nov 3 placed Qianfan satellites into orbit. A Kuaizhou 11 launch was scheduled for Nov 12, but I could not verify its outcome.",
+      "tags": [
+        "Commercial space",
+        "Launches"
+      ],
+      "sources": [
+        {
+          "name": "CGTN",
+          "url": "https://news.cgtn.com/news/2026-11-07/China-launches-CERES-2-Y3-rocket-1RSbe0k53l6/p.html"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Long_March_12"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kinetica_2"
+        }
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Xi Jinping: APEC host diplomacy",
+      "bullets": [
+        "Xi greeted Trump on arrival in Shenzhen and shared a welcome banquet with Putin, Takaichi and other leaders.",
+        "At the banquet Xi spoke about China's modernisation drive; Xi and Putin separately touted the stability of their relationship.",
+        "Xi's handshake with Takaichi was brief, with no talks confirmed."
+      ],
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3374955/rare-hug-and-roaring-flyover-set-stage-historic-firsts-apec-shenzhen"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/11/17/politics/live-news/trump-visit-china-philippines"
+        }
+      ]
+    },
+    {
+      "title": "MFA: spokesperson briefings",
+      "bullets": [
+        "On Nov 16 Mao Ning said special envoys Zhai Jun, Liu Xianfa and Hu Changchun had recently visited seven countries across the Middle East, the Gulf and the Horn of Africa.",
+        "On Nov 9 the MFA said Trump had asked China to help end the conflict with Iran, without giving a Chinese commitment.",
+        "The MFA is in communication about a trilateral meeting of heads of state, and it said on Nov 13 that China is once again hosting APEC after 12 years."
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261116_12060306.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.mfa.gov.cn/eng/xw/fyrbt/202611/t20261109_12056171.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261113_12059012.html"
+        }
+      ]
+    },
+    {
+      "title": "State Council: executive meeting, Nov 6",
+      "bullets": [
+        "Premier Li Qiang chaired an executive meeting that urged faster work on six infrastructure networks, including water, power, computing and logistics.",
+        "The meeting called for better coordination of fiscal and financial policy to boost domestic demand and timely disbursement of payments to local authorities.",
+        "It also urged study of next year's economic priorities."
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261107/71d7f1d584564b11b0ab6f25ae6dcb03/c.html"
+        }
+      ]
+    },
+    {
+      "title": "White paper: More Just and Equitable Global Governance: China's Principles, Proposals and Actions (background, published June 17, 2026)",
+      "bullets": [
+        "Released by the State Council Information Office on June 17, 2026.",
+        "Structured in five parts plus preface and conclusion, covering challenges, the Global Governance Initiative, China's contributions and the way forward.",
+        "Calls for upholding the UN's authority and multilateralism, and warns against unilateralism and weaponised economic and technological tools."
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/archive/whitepaper/202606/17/content_WS6a326192c6d00ca5f9a0bab7.html"
+        },
+        {
+          "name": "People's Daily",
+          "url": "https://en.people.cn/n3/2026/0617/c90000-20468268.html"
+        }
+      ]
+    },
+    {
+      "title": "Policy document: Internet New Technology and New Application Information Service Filing System (Nov 9, 2026)",
+      "bullets": [
+        "The CAC launched a single platform for generative AI, algorithm, deep synthesis and blockchain information service filings on Nov 9, 2026.",
+        "The system consolidates earlier separate filing processes into one portal."
+      ],
+      "sources": [
+        {
+          "name": "Cryptobriefing",
+          "url": "https://cryptobriefing.com/china-cac-unified-ai-blockchain-filing-system/"
+        }
+      ]
+    }
+  ],
+  "state_media": {
+    "bullets": [
+      "Xinhua and People's Daily framed October data as proof of steady growth and new drivers, with high-tech manufacturing value added up 17.6 percent.",
+      "Xinhua reported the MOFCOM extension of export-control suspensions on 16 US entities as implementing the consensus of the eighth round of consultations.",
+      "Global Times carried the MOFCOM extension and the NBS data with a policy-synergy framing.",
+      "CGTN covered the CERES-2 Y3 launch on Nov 7.",
+      "Xinhua and People's Daily covered APEC and Trump's arrival in Shenzhen."
+    ],
+    "temperature": "My read: state media are running an upbeat, stability-focused line on the economy and APEC while keeping the US chip rule and Japan on a low-key register."
+  },
+  "watchlist": [
+    {
+      "date": "Nov 19",
+      "event": "APEC Economic Leaders' Meeting in Shenzhen concludes (scheduled Nov 18 to 19)."
+    },
+    {
+      "date": "Nov 24",
+      "event": "Long March 12 flight from Wenchang commercial site is planned, per Wikipedia's launch table."
+    },
+    {
+      "date": "Nov 25",
+      "event": "Shenzhou-24 crewed launch is planned from Jiuquan, per Wikipedia."
+    },
+    {
+      "date": "Nov 30",
+      "event": "Shenzhou-23 landing is planned, per Wikipedia."
+    },
+    {
+      "date": "Dec 31",
+      "event": "US-China tariff exclusions and China's exclusion process are referenced through this date in US and Chinese notices."
+    },
+    {
+      "date": "Jan 10",
+      "event": "MOFCOM suspensions of rare-earth export controls and the 16-entity export control measures lapse unless extended."
+    }
+  ],
+  "notes": "Today's date was given as Thursday 19 November 2026, but the search tool reported today as 18 November, so some items are dated Nov 18 and may be latest-available rather than full-day coverage. I could not verify: the outcome or agenda of any Trump-Xi or trilateral meeting; any readout from the Trump-Xi APEC meeting; the SoftBank and ABB robotics matter (no update since Nov 5); any new EU kill-switch decision beyond the Nov 5 reporting; any new Five-Year Plan, property policy or employment policy announcement in the last four days; Global South and Russia diplomacy beyond the APEC encounters and the Gabon and LMC items; the Kuaizhou 11 launch result; and the exact scope of the BIS interim rule beyond press summaries. Some sources are secondary or non-official (Breakingviews, Fortune, Cryptobriefing, AInChina, Wikipedia), and the Reuters item is a syndicated copy.",
+  "date": "2026-11-19",
+  "generated": "2026-11-19 07:21"
+}
