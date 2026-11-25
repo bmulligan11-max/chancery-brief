@@ -1,0 +1,327 @@
+{
+  "flash": [
+    {
+      "level": "high",
+      "title": "US proposes Section 301 tariffs on China and other partners",
+      "body": "The Trump administration proposed new duties on Chinese goods under Section 301, with reports putting the rate at 20%, and one account saying it could reach 40% if talks fail. USTR Jamieson Greer said overall rates would not exceed levels already agreed in bilateral framework deals. The existing US-China trade truce is set to expire on January 10.",
+      "tags": [
+        "US-China trade",
+        "tariffs",
+        "USTR"
+      ],
+      "sources": [
+        {
+          "name": "NBC News",
+          "url": "https://nbcnews.com/politics/trump-administration/live-blog/live-updates-white-house-tariffs-china-european-union-rcna611183"
+        },
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/article/us-announces-new-tariffs-of-up-to-20-on-china-the-eu-and-12-other-nations-131802359.html"
+        },
+        {
+          "name": "Washington Post",
+          "url": "https://www.washingtonpost.com/politics/2026/11/25/trump-proposes-new-tariffs-china-europe-other-trade-partners/"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "BIS remote-access chip rule: effective date and threshold confirmed",
+      "body": "Update to yesterday's item: BIS issued the interim final rule on November 16, and CNBC now reports it took effect on November 19. Law firm analysis says an export license is required when compute provided to China or other D:5 entities through a data center exceeds 12 million TPP units. Nvidia sellers are reportedly seeking buyers outside China.",
+      "tags": [
+        "export controls",
+        "BIS",
+        "AI chips"
+      ],
+      "sources": [
+        {
+          "name": "Lexology",
+          "url": "https://www.lexology.com/library/detail.aspx?g=8fd310d2-7c55-4ac1-811b-b99f1a112d66"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://cnbc.com/2026/11/25/nvidia-china-ai-chip-remote-access.html"
+        },
+        {
+          "name": "Sidley",
+          "url": "https://www.sidley.com/en/insights/newsupdates/2026/11/new-export-controls-on-advanced-chips-close-remote-compute-access-loopholes-five-key-takeaways"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "Shenzhou-24 launched; first foreign astronaut aboard Tiangong",
+      "body": "Update to yesterday's planned mission: Shenzhou-24 lifted off from Jiuquan on November 25 and reached orbit, with a Pakistani astronaut among three crew members. Commander Tang Hongbo and Wu Yi are the Chinese crew, and the spacecraft docked with Tiangong within about three and a half hours. The MFA called it the first time the station has hosted a foreign astronaut.",
+      "tags": [
+        "commercial space",
+        "Tiangong",
+        "Pakistan"
+      ],
+      "sources": [
+        {
+          "name": "People's Daily",
+          "url": "https://en.people.cn/n3/2026/1124/c90000-20522403.html"
+        },
+        {
+          "name": "The Intelligent",
+          "url": "https://theintelligent.us/science/2026/shenzhou-24-launch-marks-steady-advance-chinas-crewed-space-program"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202611/t20261125_12067121.html"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "Trump-Xi-Putin Shenzhou meeting: Beijing frames it as a peace summit",
+      "body": "Wang Yi briefed journalists on November 19 that the three leaders issued the Declaration Toward Peace and agreed to keep working-level communication. On November 20 he called the gathering a peace summit and said it showed major powers should avoid confrontation. This is a characterisation update; the readout itself was covered yesterday.",
+      "tags": [
+        "diplomacy",
+        "Russia",
+        "US-China",
+        "APEC"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.einpresswire.com/article/958352955/wang-yi-introduces-the-china-russia-u-s-summit"
+        },
+        {
+          "name": "SANA",
+          "url": "https://sana.sy/en/international/2360218/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Taiwan: unannounced PLA naval activity; latest daily MND counts",
+      "body": "Taiwan's defense ministry reported eight PLA aircraft, seven PLAN ships and two official ships in its November 20 update, the latest daily figure I could verify, replacing the November 8 count in yesterday's brief. ISW and AEI assessed on November 6 that an unannounced large-scale encirclement-style exercise may be under way, while Beijing has announced no drill. Philippine forces are running air and coastal defense drills near Taiwan through Friday.",
+      "tags": [
+        "Taiwan",
+        "PLA",
+        "regional security"
+      ],
+      "sources": [
+        {
+          "name": "Taipei Times",
+          "url": "https://www.taipeitimes.com/News/editorials/archives/2026/11/20/2003868049"
+        },
+        {
+          "name": "The Daily Scout",
+          "url": "https://thedailyscout.com/s/uKtPXI4K_U8"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/military/article/3373741/pla-rehearsing-operations-keep-us-forces-out-taiwan-conflict"
+        },
+        {
+          "name": "Washington Times",
+          "url": "https://www.washingtontimes.com/news/2026/nov/25/philippine-troops-drill-around-strategic-terrain-south-taiwan-us/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "China-Japan: no formal Xi-Takaichi talks; Taiwan position restated",
+      "body": "Takaichi ended her APEC schedule on November 19 without formal talks with Xi, though she said she would keep calling for dialogue. She reaffirmed Japan's Taiwan position under the 1972 joint communique. No change in the bilateral standoff is reported beyond yesterday's account.",
+      "tags": [
+        "Japan",
+        "Taiwan",
+        "APEC"
+      ],
+      "sources": [
+        {
+          "name": "Nippon.com (Jiji Press)",
+          "url": "https://www.nippon.com/en/articles/-/57742"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "NPC Standing Committee ratifies World AI Cooperation Organization agreement",
+      "body": "The NPC Standing Committee approved a decision ratifying the agreement establishing the World Artificial Intelligence Cooperation Organization on November 6, after its 25th session. The MFA responded on November 9. The MFA has also said AI should be treated as a shared asset without ideological lines, as stated on November 16.",
+      "tags": [
+        "AI policy",
+        "NPC",
+        "multilateral"
+      ],
+      "sources": [
+        {
+          "name": "AI Regulations (artificialintelligenceregulations.com)",
+          "url": "https://artificialintelligenceregulations.com/jurisdictions/china.html"
+        },
+        {
+          "name": "NPC Observer",
+          "url": "https://npcobserver.com/2026/10/30/npc-calendar-november-2026/"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.mfa.gov.cn/mfa_eng./xw/fyrbt/lxjzh/202611/t20261116_12060306.html"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "State Council executive meeting calls for steady domestic demand push",
+      "body": "Premier Li Qiang chaired a State Council executive meeting on November 6, which urged faster major projects, better use of policy funds and fiscal-financial coordination to support domestic demand. The meeting also asked officials to study next year's economic priorities. Separately, the November 6 meeting called for a stronger stock-market stabilisation mechanism.",
+      "tags": [
+        "State Council",
+        "economy",
+        "domestic demand"
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/news/202611/07/content_WS6aee87b5c6d00ca5f9a0e29b.html"
+        },
+        {
+          "name": "TokenPost",
+          "url": "https://www.tokenpost.com/news/regulation/51490"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "NBS October data: employment stable, unemployment down",
+      "body": "The National Bureau of Statistics said on November 16 that employment and prices were generally stable in October and that the urban surveyed unemployment rate fell. The 2026 target is 4.5% to 5% growth with 12 million urban jobs planned. No new data is due in today's window.",
+      "tags": [
+        "economy",
+        "employment",
+        "NBS"
+      ],
+      "sources": [
+        {
+          "name": "NBS",
+          "url": "https://english.www.gov.cn/archive/statistics/202611/16/content_WS6afa6dccc6d00ca5f9a0e4b3.html"
+        },
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/china/full-year-gdp-growth/news/533531"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "Foreign policy: Middle East and Africa envoy tour; Global South contacts",
+      "body": "The MFA said on November 16 that special envoys had visited seven countries across the Middle East, Gulf and Horn of Africa. Foreign Minister Cho Hyun of the ROK visited China on November 13 to 14, and China congratulated Grenada's prime minister on re-election on November 6. The MFA on November 9 also addressed a US request for help ending the Iran conflict.",
+      "tags": [
+        "Middle East",
+        "Global South",
+        "diplomacy"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.mfa.gov.cn/mfa_eng./xw/fyrbt/lxjzh/202611/t20261116_12060306.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202611/t20261112_12058413.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261106_12055022.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261109_12056171.html"
+        }
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Personnel: Hunan party secretary and SCIO head changes",
+      "bullets": [
+        "Wang Zhijun became Party Secretary of Hunan on October 24, 2026, after serving as an executive deputy secretary-general of the State Council.",
+        "Mo Gaoyi's tenure as head of the State Council Information Office ended in October 2026."
+      ],
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wang_Zhijun"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/State_Council_Information_Office"
+        }
+      ]
+    },
+    {
+      "title": "White paper (background, June 17, 2026): More Just and Equitable Global Governance: China's Principles, Proposals and Actions",
+      "bullets": [
+        "Published by the State Council Information Office on June 17, 2026.",
+        "Five main parts cover global challenges, the Global Governance Initiative, China's contribution, the direction of change, and moving forward.",
+        "It calls for upholding the UN's authority and warns against unilateralism and hegemonism."
+      ],
+      "sources": [
+        {
+          "name": "SCIO",
+          "url": "http://english.scio.gov.cn/m/whitepapers/2026-06/17/content_118552814.html"
+        },
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/archive/whitepaper/202606/17/content_WS6a326192c6d00ca5f9a0bab7.html"
+        }
+      ]
+    },
+    {
+      "title": "Policy document: recycling document No. 206 of 2026 (released November 17)",
+      "bullets": [
+        "Publicly released on November 17, 2026, with a same-day State Council Information Office press conference where five departments interpreted it.",
+        "Coverage stresses intensified environmental supervision and enforcement, as reported yesterday."
+      ],
+      "sources": [
+        {
+          "name": "SMM",
+          "url": "https://news.metal.com/newscontent/YXS2VJ74FXCWHGXIFYAMLKCYXVOFZV2LC3RPLFQ-china-issued-three-key-documents-in-november-2026-to-transform-copper-scrap-industry-compliance-and-global-processing"
+        }
+      ]
+    },
+    {
+      "title": "Policy document: NDRC action plan for comprehensive conservation strategy (November 4)",
+      "bullets": [
+        "Issued on November 4, 2026 by the NDRC and four other departments.",
+        "Full text not retrieved; title as reported."
+      ],
+      "sources": [
+        {
+          "name": "SMM",
+          "url": "https://news.metal.com/newscontent/YXS2VJ74FXCWHGXIFYAMLKCYXVOFZV2LC3RPLFQ-china-issued-three-key-documents-in-november-2026-to-transform-copper-scrap-industry-compliance-and-global-processing"
+        }
+      ]
+    }
+  ],
+  "state_media": {
+    "bullets": [
+      "Xinhua and People's Daily reported Shenzhou-24's crew and mission details, including the first foreign astronaut.",
+      "MFA spokesperson Guo Jiakun described the Shenzhou-24 milestone on November 25.",
+      "MFA said the China-US relationship should deliver on understandings reached by the two presidents, while the US tariff proposal was not discussed in the transcript I retrieved.",
+      "Wang Yi framed the Shenzhen gathering as a peace summit and stressed working-level follow-up.",
+      "The MFA said China firmly opposes US chip restrictions and that its position is consistent (November 12)."
+    ],
+    "temperature": "My read: Beijing is emphasising stability with Washington and celebrating space milestones while protesting US chip and tariff moves in measured language."
+  },
+  "watchlist": [
+    {
+      "date": "Nov 27",
+      "event": "Philippine air and coastal defense drills near Taiwan scheduled to end."
+    },
+    {
+      "date": "Dec 2 (est.)",
+      "event": "Shenzhou-24 Pakistani astronaut's planned one-week visit to Tiangong may conclude; timing is an estimate from planned mission durations."
+    },
+    {
+      "date": "Dec (TBC)",
+      "event": "Trump and Xi expected to meet on the sidelines of the G20 summit in Miami."
+    },
+    {
+      "date": "Jan 10",
+      "event": "Existing US-China trade truce set to expire."
+    }
+  ],
+  "notes": "Not verified today: any new EU-China item in the last four days (the EU-China searches returned only older material, so yesterday's Commission tool and MEP items remain unconfirmed as updates); the text of the November 9 Customs Tariff Commission announcement adjusting tariffs on US imports (title only, from the MOF site); the full text and comment deadline of the Section 301 proposal; the MFA's full November 25 response on US trade; PLA drill status after November 20 (no Taiwan MND page retrieved directly); property sector data (only older figures found); NPCSC agenda for its next session; the Solomon Islands security pact question asked at the November 25 MFA briefing (no answer retrieved); and the Shenzhou-24 Pakistani astronaut return date (estimated only).",
+  "date": "2026-11-26",
+  "generated": "2026-11-26 07:22"
+}
