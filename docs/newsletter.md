@@ -1,50 +1,52 @@
-# Chancery Brief — Beijing, Thursday 26 November 2026
+# Chancery Brief — Beijing, Monday 30 November 2026
 
-**1. US proposes Section 301 tariffs on China and other partners**
-The Trump administration proposed new duties on Chinese goods under Section 301, with reports putting the rate at 20%, and one account saying it could reach 40% if talks fail. USTR Jamieson Greer said overall rates would not exceed levels already agreed in bilateral framework deals. The existing US-China trade truce is set to expire on January 10.
-Sources: [NBC News](https://nbcnews.com/politics/trump-administration/live-blog/live-updates-white-house-tariffs-china-european-union-rcna611183), [Yahoo Finance](https://finance.yahoo.com/markets/article/us-announces-new-tariffs-of-up-to-20-on-china-the-eu-and-12-other-nations-131802359.html), [Washington Post](https://www.washingtonpost.com/politics/2026/11/25/trump-proposes-new-tariffs-china-europe-other-trade-partners/)
+**1. Beijing rejects US Section 301 tariff proposal, says overcapacity claim is false**
+Since yesterday's brief, China has moved from general objections to a formal position. The MFA said on Nov 25 that the so-called overcapacity claim is a false proposition and opposed using it as a pretext for political manipulation. On Nov 26 it said tariff and trade wars serve no one, urged both sides to deliver on the two presidents' shared understandings, and said China will keep doing what is necessary to defend its rights. A senior US official said Washington does not expect retaliation, although the proposal reportedly threatens to double the additional 20% duty on China to 40% if the trade truce is not respected.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202611/t20261126_12067809.html), [SBS News](https://news.sbs.co.kr/english/article.do?news_id=N1008863434), [ABC News](https://abcnews.com/Politics/trump-admin-proposes-new-tariffs-china-eu-12/story?id=138442698)
 
-**2. BIS remote-access chip rule: effective date and threshold confirmed**
-Update to yesterday's item: BIS issued the interim final rule on November 16, and CNBC now reports it took effect on November 19. Law firm analysis says an export license is required when compute provided to China or other D:5 entities through a data center exceeds 12 million TPP units. Nvidia sellers are reportedly seeking buyers outside China.
-Sources: [Lexology](https://www.lexology.com/library/detail.aspx?g=8fd310d2-7c55-4ac1-811b-b99f1a112d66), [CNBC](https://cnbc.com/2026/11/25/nvidia-china-ai-chip-remote-access.html), [Sidley](https://www.sidley.com/en/insights/newsupdates/2026/11/new-export-controls-on-advanced-chips-close-remote-compute-access-loopholes-five-key-takeaways)
+**2. State Council meeting on capital market financing reform; A-shares rally**
+Premier Li Qiang chaired a State Council executive meeting on Nov 27 that studied deepening comprehensive reform of capital market investment and financing. The meeting called for policies to bring medium- and long-term funds such as insurance, enterprise annuity and social security money into the market, and for stronger capacity to guard against imported risks. Market reports say the ChiNext Composite rose 11.61% after the announcement and that tighter rules on share reductions, financial fraud and tech listings were flagged.
+Sources: [CGTN](https://news.cgtn.com/news/2026-11-27/Chinese-premier-chairs-State-Council-meeting-on-capital-market-reforms-1SpyOhw3iCY/p.html), [KuCoin News](https://www.kucoin.com/news/flash/china-s-state-council-meeting-outlines-policies-to-stabilize-capital-markets)
 
-**3. Shenzhou-24 launched; first foreign astronaut aboard Tiangong**
-Update to yesterday's planned mission: Shenzhou-24 lifted off from Jiuquan on November 25 and reached orbit, with a Pakistani astronaut among three crew members. Commander Tang Hongbo and Wu Yi are the Chinese crew, and the spacecraft docked with Tiangong within about three and a half hours. The MFA called it the first time the station has hosted a foreign astronaut.
-Sources: [People's Daily](https://en.people.cn/n3/2026/1124/c90000-20522403.html), [The Intelligent](https://theintelligent.us/science/2026/shenzhou-24-launch-marks-steady-advance-chinas-crewed-space-program), [MFA](https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202611/t20261125_12067121.html)
+**3. Beijing presses for regular trilateral contact after APEC summit**
+Update on the Trump-Xi-Putin meeting covered yesterday: the MFA said on Nov 20 that the three countries should maintain regular high-level exchanges. The same briefing summarised the Nov 19 APEC leaders' meeting in Shenzhen, where Xi chaired and announced voluntary measures for Asia-Pacific cooperation, and the members adopted the 2026 APEC Leaders' Shenzhen Outlook, which the MFA called the most important outcome of China's APEC year.
+Sources: [MFA](https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261120_12064156.html), [Al Jazeera](https://www.aljazeera.com/tag/xi-jinping/)
 
-**4. Trump-Xi-Putin Shenzhou meeting: Beijing frames it as a peace summit**
-Wang Yi briefed journalists on November 19 that the three leaders issued the Declaration Toward Peace and agreed to keep working-level communication. On November 20 he called the gathering a peace summit and said it showed major powers should avoid confrontation. This is a characterisation update; the readout itself was covered yesterday.
-Sources: [MFA](https://www.einpresswire.com/article/958352955/wang-yi-introduces-the-china-russia-u-s-summit), [SANA](https://sana.sy/en/international/2360218/)
+**4. Nvidia chip-related spying claims: US intelligence finds no evidence; Senate hearing set**
+Since yesterday, a WSJ report on Nov 25 said US intelligence officials told a closed congressional briefing that they found no evidence of classified leaks or of Chinese government direction of spying on Nvidia's CEO. The MFA had earlier called the spy narrative baseless and declined on Nov 24 to comment on his return to a management role. The Elec reports a Dec 3 Senate hearing on export-control violations.
+Sources: [The Elec](https://thelec.net/news/articleView.html?idxno=15948), [SBS News](https://news.sbs.co.kr/english/article.do?news_id=N1008861461)
 
-**5. Taiwan: unannounced PLA naval activity; latest daily MND counts**
-Taiwan's defense ministry reported eight PLA aircraft, seven PLAN ships and two official ships in its November 20 update, the latest daily figure I could verify, replacing the November 8 count in yesterday's brief. ISW and AEI assessed on November 6 that an unannounced large-scale encirclement-style exercise may be under way, while Beijing has announced no drill. Philippine forces are running air and coastal defense drills near Taiwan through Friday.
-Sources: [Taipei Times](https://www.taipeitimes.com/News/editorials/archives/2026/11/20/2003868049), [The Daily Scout](https://thedailyscout.com/s/uKtPXI4K_U8), [SCMP](https://www.scmp.com/news/china/military/article/3373741/pla-rehearsing-operations-keep-us-forces-out-taiwan-conflict), [Washington Times](https://www.washingtontimes.com/news/2026/nov/25/philippine-troops-drill-around-strategic-terrain-south-taiwan-us/)
+**5. Beijing criticises US court verdict against Huawei**
+At its Nov 25 briefing, the MFA criticised a US court's guilty verdict against Huawei. Spokesperson Guo Jiakun said the Chinese government firmly opposes US suppression and containment of Chinese companies and supports them in defending their lawful rights. This is a new item not covered in yesterday's brief.
+Sources: [SBS News](https://news.sbs.co.kr/english/article.do?news_id=N1008863434)
 
-**6. China-Japan: no formal Xi-Takaichi talks; Taiwan position restated**
-Takaichi ended her APEC schedule on November 19 without formal talks with Xi, though she said she would keep calling for dialogue. She reaffirmed Japan's Taiwan position under the 1972 joint communique. No change in the bilateral standoff is reported beyond yesterday's account.
-Sources: [Nippon.com (Jiji Press)](https://www.nippon.com/en/articles/-/57742)
+**6. China-Japan dispute over Senkaku waters**
+AFP reported that Japan's coast guard warned two Chinese ships to leave waters near the Senkaku or Diaoyu Islands. In response on Nov 26, the MFA said the islands have always been Chinese territory and accused Japanese vessels of intruding into their territorial waters. On Nov 20 the MFA also said Japan must abide by the four China-Japan political documents in practice.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202611/t20261126_12067809.html), [MFA](https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261120_12064156.html)
 
-**7. NPC Standing Committee ratifies World AI Cooperation Organization agreement**
-The NPC Standing Committee approved a decision ratifying the agreement establishing the World Artificial Intelligence Cooperation Organization on November 6, after its 25th session. The MFA responded on November 9. The MFA has also said AI should be treated as a shared asset without ideological lines, as stated on November 16.
-Sources: [AI Regulations (artificialintelligenceregulations.com)](https://artificialintelligenceregulations.com/jurisdictions/china.html), [NPC Observer](https://npcobserver.com/2026/10/30/npc-calendar-november-2026/), [MFA](https://www.mfa.gov.cn/mfa_eng./xw/fyrbt/lxjzh/202611/t20261116_12060306.html)
+**7. EU-China: Dutch foreign minister visits Beijing; EU rejects overcapacity premise**
+The MFA announced that Dutch Foreign Minister Tom Berendsen would visit China from Nov 23 to 25 at Wang Yi's invitation; I could not verify the outcomes of that visit. Separately, an EU Commission spokesman rejected the premise that Europe is a source of structural overcapacity, in response to the proposed US tariffs.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202611/t20261123_12065575.html), [Yahoo News](https://www.yahoo.com/news/politics/articles/trump-administration-proposes-tariffs-eu-163332182.html)
 
-**8. State Council executive meeting calls for steady domestic demand push**
-Premier Li Qiang chaired a State Council executive meeting on November 6, which urged faster major projects, better use of policy funds and fiscal-financial coordination to support domestic demand. The meeting also asked officials to study next year's economic priorities. Separately, the November 6 meeting called for a stronger stock-market stabilisation mechanism.
-Sources: [Xinhua](https://english.www.gov.cn/news/202611/07/content_WS6aee87b5c6d00ca5f9a0e29b.html), [TokenPost](https://www.tokenpost.com/news/regulation/51490)
+**8. Shenzhou-23 and Shenzhou-24 crews complete in-orbit handover**
+Following the Nov 25 launch covered yesterday, the China Manned Space Agency said the Shenzhou-23 and Shenzhou-24 crews held a handover ceremony aboard Tiangong on Nov 28. Pakistani astronaut Muhammad Zeeshan Ali is due to return to Earth with two Shenzhou-23 crew members, while Tang Hongbo, Wu Yi and Zhu Yangzhu remain on the station. I did not find a confirmed return date.
+Sources: [TEMPO.CO](https://en.tempo.co/read/2124626/chinas-shenzhou-23-and-shenzhou-24-crews-complete-tiangong-handover), [Xinhua](http://www.news.cn/english/20261125/3ecfd338c3c44c4896a7a4fa4bf96b5b/c.html)
 
-**9. NBS October data: employment stable, unemployment down**
-The National Bureau of Statistics said on November 16 that employment and prices were generally stable in October and that the urban surveyed unemployment rate fell. The 2026 target is 4.5% to 5% growth with 12 million urban jobs planned. No new data is due in today's window.
-Sources: [NBS](https://english.www.gov.cn/archive/statistics/202611/16/content_WS6afa6dccc6d00ca5f9a0e4b3.html), [Trading Economics](https://tradingeconomics.com/china/full-year-gdp-growth/news/533531)
+**9. China's Global South and Pacific outreach: Nepal aid and Pacific remarks**
+The MFA said on Nov 23 that China had given Nepal cash assistance and five batches of emergency relief supplies, and had sent more than 20 rescue and forensic experts. On Nov 25 the MFA said the international community should help Pacific island countries achieve sustainable development, and it argued that the United States has no say over the BBNJ Secretariat seat because it is not a party to the UN Convention on the Law of the Sea.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202611/t20261123_12065575.html), [MFA](https://www.fmprc.gov.cn/mfa_eng/xw/fyrbt/202611/t20261125_12067121.html)
 
-**10. Foreign policy: Middle East and Africa envoy tour; Global South contacts**
-The MFA said on November 16 that special envoys had visited seven countries across the Middle East, Gulf and Horn of Africa. Foreign Minister Cho Hyun of the ROK visited China on November 13 to 14, and China congratulated Grenada's prime minister on re-election on November 6. The MFA on November 9 also addressed a US request for help ending the Iran conflict.
-Sources: [MFA](https://www.mfa.gov.cn/mfa_eng./xw/fyrbt/lxjzh/202611/t20261116_12060306.html), [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202611/t20261112_12058413.html), [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261106_12055022.html), [MFA](https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202611/t20261109_12056171.html)
+**10. Flexible employment figures cited amid public jobs concerns**
+A report cited by ANI and drawn from a Yicai article puts China's flexible-employment workforce at 280 million in 2025, projected to reach 320 million in 2026 and above 40 percent of urban employment. ANI also cites individual accounts of job searches becoming harder. I have not verified the underlying report directly, and this item is not from an official source.
+Sources: [ANI](https://aninews.in/news/world/asia/china8217s-economic-growth-figures-fail-to-reflect-public-hardships-state-media-admits20261127143424)
 
 ## Calendar ahead
 
-- **Nov 27**: Philippine air and coastal defense drills near Taiwan scheduled to end.
-- **Dec 2 (est.)**: Shenzhou-24 Pakistani astronaut's planned one-week visit to Tiangong may conclude; timing is an estimate from planned mission durations.
-- **Dec (TBC)**: Trump and Xi expected to meet on the sidelines of the G20 summit in Miami.
-- **Jan 10**: Existing US-China trade truce set to expire.
+- **Nov 30**: Deadline for the China-US AI dialogue that MOFCOM said would convene before end of November; I did not find confirmation that it has been scheduled or held.
+- **Dec 3**: US Senate hearing on export-control violations, as reported in connection with the Nvidia spying claims.
+- **December**: Xi Jinping is scheduled to attend the 2026 G20 summit in Miami, according to Wikipedia; I did not confirm the date from an official source.
+- **By end 2026**: First meeting of the China-US Trade Council, which MOFCOM said would be held before the end of 2026.
+- **Jan 10, 2027**: The Kuala Lumpur trade arrangement, extended by MOFCOM to this date, comes up for renewal or expiry.
+- **TBC**: Return of Pakistani astronaut Muhammad Zeeshan Ali with two Shenzhou-23 crew members; no date verified.
 
 _AI-generated and published without human review; verify critical items at the source._
