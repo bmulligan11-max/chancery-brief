@@ -1,51 +1,58 @@
-# Chancery Brief — Beijing, Thursday 03 December 2026
+# Chancery Brief — Beijing, Monday 07 December 2026
 
-**1. Kim Jong Un begins first state visit to China**
-Kim Jong Un met Xi Jinping in Beijing on December 1 at the start of what Chinese and wire reports describe as his first state visit, the first by a North Korean leader since 1982. Xi reportedly urged both sides to unlock the potential for practical cooperation and stable ties, and CNBC notes the trip came two weeks after Xi hosted Trump and Putin for trilateral talks. NBC reported Kim was expected to stay until Thursday, today.
-Sources: [CNBC](https://www.cnbc.com/2026/12/01/north-korea-kim-jong-un-china-xi-meeting.html), [ABC News](https://abcnews.com/Business/wireStory/north-korean-leader-kim-jong-meets-xi-begins-138556803), [NBC](https://www.nbcnews.com/world/asia/kim-jong-un-north-korea-state-visit-china-xi-jinping-trump-rcna611927)
+**1. US Section 301 proposal: China rate capped at 20% while truce lasts; comment and hearing dates set**
+Update since yesterday: the proposed Section 301 duty on covered Chinese goods remains 20%, which officials tie to the truce cap, with a warning that it could rise to 40% if the truce unravels. The truce expires January 10, 2027, public comment closes January 5 and a hearing is set for January 25. Beijing has said it reserves the right to respond, and a Trump-Xi meeting in Florida in mid-December is expected to address truce extension.
+Sources: [Unbiased Headlines](https://unbiasedheadlines.com/article/section-301-tariff-plan-china-faces-40-if-trade-truce-lapses-jan-10-while-indias), [Seoul Economic Daily](https://en.sedaily.com/world/2026/12/02/us-warns-firms-of-china-risks-beijing-curbs-robot-exports), [tl;dr daily news](https://tldrdailynews.com/news/world/economy/us-proposes-new-section-301-tariffs-on-china-eu-and-12-other-nations-fbu0qnt0jf)
 
-**2. US Section 301 tariff proposal: update on scope and truce**
-USTR has proposed an additional 20% tariff on Chinese goods, with a threat to raise it to 40% if Beijing does not abide by the trade truce, on top of existing 25% tariffs. The current US-China truce is set to expire in January, and reports from December 2 say the administration is moving toward imposing the measures on 14 economies. This extends yesterday's coverage of Beijing's rejection of the proposal.
-Sources: [ABC News](https://abcnews.com/Politics/trump-admin-proposes-new-tariffs-china-eu-12/story?id=138442698), [Yahoo Finance](https://finance.yahoo.com/markets/article/us-announces-new-tariffs-of-up-to-20-on-china-the-eu-and-12-other-nations-131802359.html), [PBS](https://www.pbs.org/newshour/politics/trump-administration-to-raise-tariffs-on-china-eu-brazil-and-others), [Adalytica](https://adalytica.com/news/us-tariffs-china-eu-japan-bbc8349e)
+**2. China adds advanced robot components to dual-use export control list**
+Update since yesterday's legged-robot item: the controls reach core hardware and underlying technology, including robotic arm designs, dexterous hands and flexible or integrated joints. Beijing says it has notified countries it holds export-control dialogues with, and frames the move as national security and non-proliferation practice. Coverage links the step to intensifying US-China competition in robotics.
+Sources: [The Star](https://thestar.com.my/aseanplus/aseanplus-news/2026/12/05/china-imposes-new-robot-export-controls-as-tech-rivalry-with-us-intensifies)
 
-**3. BIS interim rule on remote access to advanced chips; MOFCOM vows countermeasures**
-A new BIS interim rule aims to stop Chinese companies remotely using advanced computing chips through data centres in third countries that the agency considers at higher risk of diversion. MOFCOM expressed strong dissatisfaction and firm opposition and warned that China will take countermeasures if the US insists. The exact publication date of the rule was not confirmed on the source page.
-Sources: [law.asia](https://law.asia/us-bis-expanded-advanced-chip-export-controls/)
+**3. Beijing rejects US chip controls and warns of a technology iron curtain**
+The MFA said China's position on US chip export controls is consistent, and on Friday spokesperson Guo Jiakun warned that abusing export controls and creating a technological iron curtain are unpopular. The remarks followed reports that a US lawmaker said Nvidia chips had been diverted to China. Coverage also notes new US measures against chip smuggling and remote access to advanced AI chips via third-country data centres.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261203_12072713.html), [Dawn](https://dawn.com/news/2049132/beijing-warns-against-tech-iron-curtain-of-export-controls), [Tag24](https://www.tag24.com/en/topic/world/china/china-warns-against-tech-iron-curtain-after-us-introduces-new-export-controls-3554864)
 
-**4. US China Business Advisory on six State Council decrees; MFA rejects US criticism**
-The US State Department, Homeland Security and USTR issued a joint advisory on November 30 warning firms of risks in doing business in China, citing six State Council decrees that expand Beijing's power to penalise firms for complying with US law. On December 1 the MFA said improving foreign-related laws is the legitimate right of sovereign states and rejected US accusations as unwarranted.
-Sources: [U.S. Embassy in Singapore](https://sg.usembassy.gov/united-states-warns-of-heightened-risks-for-american-businesses-operating-in-or-doing-business-with-china), [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261201_12070867.html)
+**4. Polish PM Tusk to visit China December 7-9; Luxembourg deputy PM held talks**
+The MFA said Polish Prime Minister Donald Tusk will pay an official visit from December 7 to 9 at Premier Li Qiang's invitation, and that Chinese leaders will discuss China-Poland relations and shared interests. Separately, Wang Yi held talks with Luxembourg's Deputy Prime Minister Xavier Bettel on December 3, and the MFA described Luxembourg as a friendly cooperation partner in Europe.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261204_12073630.html), [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261202_12071859.html), [MFA](https://www.fmprc.gov.cn/mfa_eng/)
 
-**5. Netherlands joint statement covers AI governance and export-control talks**
-Following Wang Yi's November 25 talks with Dutch Foreign Minister Tom Berendsen, the two sides issued a joint statement on the need for global cooperation on AI and its risks, including military AI. A declaration reportedly commits both to ongoing communication on semiconductor technology and bilateral export-control consultations. Berendsen said export controls are a Dutch national decision, citing the US MATCH Act.
-Sources: [SCMP](https://www.scmp.com/news/china/diplomacy/article/3375936/china-and-netherlands-send-positive-signal-over-global-controls-military-ai), [China Daily](https://global.chinadaily.com.cn/a/202611/30/WS6b0d5594e4b03ebf8519f78c.html), [MFA](https://www.fmprc.gov.cn/mfa_eng/)
+**5. EU plans cap on Chinese hybrid vehicle imports; implementation status unclear**
+Reporting says Brussels agreed with Beijing to cap Chinese hybrid vehicle imports at 350,000 units a year, with the restriction expected to begin in December. Coverage also says China disputes the quota base, which the EU ties to 2025 import levels, and that the EU is preparing further trade-defence proposals before mid-December. I could not confirm from an official EU or MOFCOM text that the measure has taken effect.
+Sources: [GIS Reports](https://www.gisreportsonline.com/r/eu-starts-balancing-trade-china/), [Tradersunion](https://tradersunion.com/news/geopolitics-trade/show/3969470-eu-prepares-new-tariffs/)
 
-**6. Luxembourg deputy PM to visit China; Chinese car exports to EU rise**
-China announced a visit by Luxembourg's Deputy Prime Minister and Foreign Minister Xavier Bettel, who will also attend the 2026 Zhengzhou-Luxembourg Air Silk Road forum; the MFA said it hopes the visit will add to China-Europe relations. Separately, Digitimes reports Chinese automakers' exports to the EU surged 88% despite EU anti-subsidy tariffs.
-Sources: [PRC Embassy](https://sl.china-embassy.gov.cn/eng/fyrth/202612/t20261202_12071859.htm), [Digitimes](https://digitimes.com/news/a20261202PD222/automakers-exports-eu-expansion-market.html)
+**6. Taiwan reports PLA aircraft and naval vessels around the island**
+Taiwan's defence ministry reported on December 6 two sorties of Chinese military aircraft, seven naval vessels and one official ship over a 24-hour period, with one aircraft entering the northern air defence identification zone. The activity followed President Lai's remarks that boosting self-defence and defence spending should not be seen as provocation toward China.
+Sources: [Daily Pioneer](https://dailypioneer.com/world/china-taiwan-tensions-persist-as-taipei-detects-military-aircraft-and-vessels-near-island), [Twasl News](https://twaslnews1.twaslnews.com/8960496/)
 
-**7. China extends visa waiver for France and 48 other countries to end-2028**
-The MFA said on December 1 that China will extend its visa waiver policy for France and 48 other countries to December 31, 2028, framed as expanding high-standard opening up. The announcement answered a Xinhua question on whether the policy, due to expire at the end of this year, would be extended.
-Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261201_12070867.html)
+**7. MFA says China lodged representations with Japan over East China Sea activity**
+At its December 3 briefing, the MFA said China had lodged representations over Japan's recent infringement activities and provocations in relevant waters and airspace. The spokesperson was responding to a question on a Chinese combat air patrol in the East China Sea the previous day, which Beijing linked to what it called provocative acts by the Japanese side.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261203_12072713.html)
 
-**8. China to restrict exports of certain legged robots from December 29**
-MOFCOM and the General Administration of Customs will impose export controls on qualifying legged robots, integrated joints, software and related technologies from December 29, 2026, citing national security. The controls cover 10 technology categories that MOFCOM says have potential military applications, such as reconnaissance and explosive ordnance disposal.
-Sources: [Interesting Engineering](https://interestingengineering.com/ai-robotics/china-to-restrict-humanoid-robots-exports)
+**8. Police report AI training-data compliance gaps at over 60% of inspected firms**
+Chinese police said they found artificial intelligence training-data compliance issues at more than 60% of companies inspected this year. The problems cited include screening user inputs, controlling model outputs and restricting access to sensitive data. The requirements reach firms deploying public AI applications built on existing models, and the bureau did not say whether penalties followed.
+Sources: [Yahoo Finance (Investing.com)](https://www.yahoo.com/news/world/articles/china-finds-ai-training-data-101212748.html)
 
-**9. Analysts flag PLA use of civilian vessels and maritime militia incident**
-An AEI analysis says the PLA's November exercises featured civilian vessels, which it sees as central to any invasion of Taiwan, and notes the PRC expanded its National Defense Mobilization Law in August to requisition such ships. The same update reports a Philippine official calling a PRC maritime militia vessel's maneuvers near Loaita Cay the first of their kind in Philippine waters.
-Sources: [AEI](https://www.aei.org/commentary/china-taiwan-update-december-1-2026/)
+**9. Commercial space: AZSpace cargo return service and CAS Space sea launch**
+AZSpace, a Chinese firm, has set up what it describes as the first commercial service able to carry cargo to orbit and return it safely, and its chairman says a commercial station with crews is the eventual goal. Separately, CAS Space completed its first sea launch, with three satellites, off Guangdong on December 1, and it reportedly held about 63 percent of China's private rocket launch market by payload in 2025.
+Sources: [SCMP](https://www.scmp.com/news/china/science/article/3376699/chinese-firm-launches-commercial-space-station-test-manufacturing-orbit), [Futurism](https://futurism.com/space/china-commericla-cargo-space-station-azspace), [CGTN](https://news.cgtn.com/news/2026-12-01/China-s-CAS-Space-completes-first-sea-launch-with-three-satellites-1SvVWNjT0Uo/p.html)
 
-**10. Youth jobless rate and property prices remain under pressure in latest data**
-China's youth unemployment rate for ages 16 to 24, excluding students, fell to 17.2% in October from a peak of 18.9% in August, according to figures cited by Reuters, Caixin and the SCMP. The overall urban surveyed unemployment rate eased to 5.1% in October. Separately, Bloomberg reported that new-home prices across 70 cities fell 0.15% month on month in October and resale values fell 0.24%.
-Sources: [Sulat](https://news.sulat.com/2026/11/19/youth-jobs-data/), [SCMP](https://www.scmp.com/economy/economic-indicators/article/3374856/chinas-youth-unemployment-rate-down-tide-fresh-graduates-continues-ebb), [Bloomberg](https://www.bloomberg.com/news/articles/2026-11-16/china-home-price-slump-drags-on-despite-latest-stimulus-push)
+**10. Suzhou AI local regulation takes effect December 1**
+A Suzhou regulation on promoting AI industry development and application took effect on December 1, 2026, with seven chapters and 61 articles. It is Jiangsu's first AI-specific special local rule and China's first AI-related regulation enacted at prefecture-city level. The rule covers a city with more than 3,100 AI industry chain enterprises.
+Sources: [AIbase](https://news.aibase.com/news/802499917675836772)
+
+**11. Zhuhai air show opens Monday with counter-drone and uncrewed systems**
+The Zhuhai air show opens on Monday, with uncrewed systems and anti-drone defences on display. State broadcaster CCTV showed a counter-drone shotgun described as China's first such weapon. The show is taking place months ahead of the PLA centenary.
+Sources: [SCMP](https://scmp.com/news/china/military/article/3377033/china-unveils-drone-terminator-machine-shotgun-eve-zhuhai-air-show)
 
 ## Calendar ahead
 
-- **Dec 3**: Kim Jong Un's state visit to China is expected to end (NBC reported he would stay until Thursday).
-- **Dec 29**: MOFCOM and GAC export controls on certain legged robots and related technologies take effect.
-- **Dec (date unconfirmed)**: Airshow China in Zhuhai, where the PLA Navy has said a 10,000-tonne destroyer's identity will be disclosed.
-- **Jan (date unconfirmed)**: US-China trade truce is set to expire.
-- **Mid-Dec (unconfirmed)**: NBS release of November activity and 70-city home price data; date not confirmed in sources.
+- **Dec 7**: Zhuhai air show opens; Polish PM Tusk begins official visit to China (runs to Dec 9).
+- **Dec 10**: Planned Long March 12 launch of a satellite internet group from Wenchang commercial pad (planned per launch schedule; not confirmed).
+- **Mid-Dec**: Trump and Xi expected to meet at the G20 summit in Florida to discuss extending the trade truce.
+- **Dec 29**: China's export controls on certain legged and humanoid robots take effect.
+- **Jan 5**: Public comment closes on the proposed US Section 301 tariffs.
+- **Jan 9**: US Section 301 product exclusions on Chinese goods expire unless extended.
+- **Jan 10**: US-China trade truce expires; the proposed China rate could rise to 40% if the truce lapses.
+- **Jan 25**: Scheduled hearing on the proposed US Section 301 tariffs.
 
 _AI-generated and published without human review; verify critical items at the source._

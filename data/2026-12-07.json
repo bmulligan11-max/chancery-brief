@@ -1,0 +1,361 @@
+{
+  "flash": [
+    {
+      "level": "high",
+      "title": "US Section 301 proposal: China rate capped at 20% while truce lasts; comment and hearing dates set",
+      "body": "Update since yesterday: the proposed Section 301 duty on covered Chinese goods remains 20%, which officials tie to the truce cap, with a warning that it could rise to 40% if the truce unravels. The truce expires January 10, 2027, public comment closes January 5 and a hearing is set for January 25. Beijing has said it reserves the right to respond, and a Trump-Xi meeting in Florida in mid-December is expected to address truce extension.",
+      "tags": [
+        "US-China trade",
+        "tariffs",
+        "Section 301"
+      ],
+      "sources": [
+        {
+          "name": "Unbiased Headlines",
+          "url": "https://unbiasedheadlines.com/article/section-301-tariff-plan-china-faces-40-if-trade-truce-lapses-jan-10-while-indias"
+        },
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/world/2026/12/02/us-warns-firms-of-china-risks-beijing-curbs-robot-exports"
+        },
+        {
+          "name": "tl;dr daily news",
+          "url": "https://tldrdailynews.com/news/world/economy/us-proposes-new-section-301-tariffs-on-china-eu-and-12-other-nations-fbu0qnt0jf"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "China adds advanced robot components to dual-use export control list",
+      "body": "Update since yesterday's legged-robot item: the controls reach core hardware and underlying technology, including robotic arm designs, dexterous hands and flexible or integrated joints. Beijing says it has notified countries it holds export-control dialogues with, and frames the move as national security and non-proliferation practice. Coverage links the step to intensifying US-China competition in robotics.",
+      "tags": [
+        "export controls",
+        "robotics",
+        "technology"
+      ],
+      "sources": [
+        {
+          "name": "The Star",
+          "url": "https://thestar.com.my/aseanplus/aseanplus-news/2026/12/05/china-imposes-new-robot-export-controls-as-tech-rivalry-with-us-intensifies"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "Beijing rejects US chip controls and warns of a technology iron curtain",
+      "body": "The MFA said China's position on US chip export controls is consistent, and on Friday spokesperson Guo Jiakun warned that abusing export controls and creating a technological iron curtain are unpopular. The remarks followed reports that a US lawmaker said Nvidia chips had been diverted to China. Coverage also notes new US measures against chip smuggling and remote access to advanced AI chips via third-country data centres.",
+      "tags": [
+        "US-China",
+        "chips",
+        "export controls",
+        "MFA"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261203_12072713.html"
+        },
+        {
+          "name": "Dawn",
+          "url": "https://dawn.com/news/2049132/beijing-warns-against-tech-iron-curtain-of-export-controls"
+        },
+        {
+          "name": "Tag24",
+          "url": "https://www.tag24.com/en/topic/world/china/china-warns-against-tech-iron-curtain-after-us-introduces-new-export-controls-3554864"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Polish PM Tusk to visit China December 7-9; Luxembourg deputy PM held talks",
+      "body": "The MFA said Polish Prime Minister Donald Tusk will pay an official visit from December 7 to 9 at Premier Li Qiang's invitation, and that Chinese leaders will discuss China-Poland relations and shared interests. Separately, Wang Yi held talks with Luxembourg's Deputy Prime Minister Xavier Bettel on December 3, and the MFA described Luxembourg as a friendly cooperation partner in Europe.",
+      "tags": [
+        "EU-China",
+        "diplomacy",
+        "member-state visits"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261204_12073630.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261202_12071859.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "EU plans cap on Chinese hybrid vehicle imports; implementation status unclear",
+      "body": "Reporting says Brussels agreed with Beijing to cap Chinese hybrid vehicle imports at 350,000 units a year, with the restriction expected to begin in December. Coverage also says China disputes the quota base, which the EU ties to 2025 import levels, and that the EU is preparing further trade-defence proposals before mid-December. I could not confirm from an official EU or MOFCOM text that the measure has taken effect.",
+      "tags": [
+        "EU-China",
+        "trade",
+        "autos"
+      ],
+      "sources": [
+        {
+          "name": "GIS Reports",
+          "url": "https://www.gisreportsonline.com/r/eu-starts-balancing-trade-china/"
+        },
+        {
+          "name": "Tradersunion",
+          "url": "https://tradersunion.com/news/geopolitics-trade/show/3969470-eu-prepares-new-tariffs/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Taiwan reports PLA aircraft and naval vessels around the island",
+      "body": "Taiwan's defence ministry reported on December 6 two sorties of Chinese military aircraft, seven naval vessels and one official ship over a 24-hour period, with one aircraft entering the northern air defence identification zone. The activity followed President Lai's remarks that boosting self-defence and defence spending should not be seen as provocation toward China.",
+      "tags": [
+        "Taiwan",
+        "regional security",
+        "PLA"
+      ],
+      "sources": [
+        {
+          "name": "Daily Pioneer",
+          "url": "https://dailypioneer.com/world/china-taiwan-tensions-persist-as-taipei-detects-military-aircraft-and-vessels-near-island"
+        },
+        {
+          "name": "Twasl News",
+          "url": "https://twaslnews1.twaslnews.com/8960496/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "MFA says China lodged representations with Japan over East China Sea activity",
+      "body": "At its December 3 briefing, the MFA said China had lodged representations over Japan's recent infringement activities and provocations in relevant waters and airspace. The spokesperson was responding to a question on a Chinese combat air patrol in the East China Sea the previous day, which Beijing linked to what it called provocative acts by the Japanese side.",
+      "tags": [
+        "Japan",
+        "East China Sea",
+        "regional security",
+        "MFA"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261203_12072713.html"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Police report AI training-data compliance gaps at over 60% of inspected firms",
+      "body": "Chinese police said they found artificial intelligence training-data compliance issues at more than 60% of companies inspected this year. The problems cited include screening user inputs, controlling model outputs and restricting access to sensitive data. The requirements reach firms deploying public AI applications built on existing models, and the bureau did not say whether penalties followed.",
+      "tags": [
+        "AI",
+        "regulation",
+        "public security"
+      ],
+      "sources": [
+        {
+          "name": "Yahoo Finance (Investing.com)",
+          "url": "https://www.yahoo.com/news/world/articles/china-finds-ai-training-data-101212748.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "Commercial space: AZSpace cargo return service and CAS Space sea launch",
+      "body": "AZSpace, a Chinese firm, has set up what it describes as the first commercial service able to carry cargo to orbit and return it safely, and its chairman says a commercial station with crews is the eventual goal. Separately, CAS Space completed its first sea launch, with three satellites, off Guangdong on December 1, and it reportedly held about 63 percent of China's private rocket launch market by payload in 2025.",
+      "tags": [
+        "commercial space",
+        "launch",
+        "industry"
+      ],
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/science/article/3376699/chinese-firm-launches-commercial-space-station-test-manufacturing-orbit"
+        },
+        {
+          "name": "Futurism",
+          "url": "https://futurism.com/space/china-commericla-cargo-space-station-azspace"
+        },
+        {
+          "name": "CGTN",
+          "url": "https://news.cgtn.com/news/2026-12-01/China-s-CAS-Space-completes-first-sea-launch-with-three-satellites-1SvVWNjT0Uo/p.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "Suzhou AI local regulation takes effect December 1",
+      "body": "A Suzhou regulation on promoting AI industry development and application took effect on December 1, 2026, with seven chapters and 61 articles. It is Jiangsu's first AI-specific special local rule and China's first AI-related regulation enacted at prefecture-city level. The rule covers a city with more than 3,100 AI industry chain enterprises.",
+      "tags": [
+        "domestic policy",
+        "AI",
+        "local regulation"
+      ],
+      "sources": [
+        {
+          "name": "AIbase",
+          "url": "https://news.aibase.com/news/802499917675836772"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "Zhuhai air show opens Monday with counter-drone and uncrewed systems",
+      "body": "The Zhuhai air show opens on Monday, with uncrewed systems and anti-drone defences on display. State broadcaster CCTV showed a counter-drone shotgun described as China's first such weapon. The show is taking place months ahead of the PLA centenary.",
+      "tags": [
+        "defence",
+        "PLA",
+        "technology"
+      ],
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://scmp.com/news/china/military/article/3377033/china-unveils-drone-terminator-machine-shotgun-eve-zhuhai-air-show"
+        }
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Leadership and MFA briefings",
+      "bullets": [
+        "Xi Jinping held about two hours of talks with Kim Jong Un on December 1 during Kim's first state visit; Xi called for unlocking practical cooperation, including cross-border infrastructure and movement of people and goods.",
+        "The MFA said China extended its visa waiver for France and 48 other countries to December 31, 2028, to expand opening up.",
+        "The MFA rejected US criticism of China's foreign-related laws, saying the US itself issues restrictive measures.",
+        "Kim's visit came two weeks after Xi hosted Trump and Putin for trilateral talks at the APEC summit in Shenzhen, according to CNBC.",
+        "The MFA said China has extended zero-tariff treatment since May to 20 non-LDC African countries with diplomatic ties, including Nigeria.",
+        "Per the State Council news page, Li Qiang held a 1+10 dialogue with heads of major international economic organisations on December 2 and said China is confident of meeting annual targets."
+      ],
+      "sources": [
+        {
+          "name": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-01/kim-jong-un-visits-china-for-first-state-visit/107449288"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261201_12070867.html"
+        },
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261203_12072713.html"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/north-korea-kim-jong-un-china-xi-meeting.html"
+        },
+        {
+          "name": "State Council (gov.cn)",
+          "url": "https://english.www.gov.cn/news/"
+        }
+      ]
+    },
+    {
+      "title": "White paper: China's Actions and Achievements in Protecting the Rights of Persons with Disabilities (published December 2, 2026)",
+      "bullets": [
+        "Published by the State Council Information Office on December 2, 2026, marking two decades since the adoption of the CRPD.",
+        "Headline points cover accessibility and equal participation of persons with disabilities in public life.",
+        "Full text listed on the State Council news page; I did not review the full document."
+      ],
+      "sources": [
+        {
+          "name": "State Council (gov.cn)",
+          "url": "https://english.www.gov.cn/news/"
+        }
+      ]
+    },
+    {
+      "title": "White paper (background): More Just and Equitable Global Governance: China's Principles, Proposals and Actions (published June 17, 2026)",
+      "bullets": [
+        "Published by the State Council Information Office on June 17, 2026.",
+        "Five main parts, covering global challenges, the Global Governance Initiative, China's contribution, the direction of change and cooperation.",
+        "Stresses true multilateralism, UN authority, and China's position as a member of the Global South."
+      ],
+      "sources": [
+        {
+          "name": "State Council Information Office (SCIO)",
+          "url": "http://english.scio.gov.cn/m/whitepapers/2026-06/17/content_118552814.html"
+        },
+        {
+          "name": "SCIO",
+          "url": "http://english.scio.gov.cn/m/whitepapers/2026-06/17/content_118552870.html"
+        }
+      ]
+    },
+    {
+      "title": "Policy document (background): National informatization plan 2026-2030 (published October 23, 2026)",
+      "bullets": [
+        "Calls for advancing foundational legislation on AI, according to a regulatory tracker.",
+        "Comprehensive AI law has not been enacted as of December 2026, per the same tracker."
+      ],
+      "sources": [
+        {
+          "name": "AI Regulation in China tracker",
+          "url": "https://artificialintelligenceregulations.com/jurisdictions/china.html"
+        }
+      ]
+    },
+    {
+      "title": "Policy document (background): AI Agent Implementation Opinions (CAC, NDRC, MIIT, May 2026)",
+      "bullets": [
+        "Described as China's first systemic policy document targeting the AI agent sector.",
+        "Issued by the CAC, NDRC and MIIT in May 2026, according to a legal analysis."
+      ],
+      "sources": [
+        {
+          "name": "Legal 500",
+          "url": "https://www.legal500.com/guides/hot-topic/topics-and-regulatory-trends-in-chinas-ai-governance"
+        }
+      ]
+    }
+  ],
+  "state_media": {
+    "bullets": [
+      "Xinhua-sourced readouts emphasised Xi's line that China-DPRK friendship will not change, with Kim's visit covered as a state visit.",
+      "The MFA framed the visa-waiver extension as high-standard opening up and easier cross-border travel.",
+      "The MFA responded to US criticism by calling the US the source of restrictive and discriminatory laws.",
+      "State Council news pages highlighted the disability white paper, a selection of key documents since the 20th Party Congress (December 3), and Tianwen-2's first asteroid sampling (December 5)."
+    ],
+    "temperature": "My read: official messaging is confident and stability-focused, showing firm rejection of US measures while keeping a conciliatory tone toward Poland and Luxembourg."
+  },
+  "watchlist": [
+    {
+      "date": "Dec 7",
+      "event": "Zhuhai air show opens; Polish PM Tusk begins official visit to China (runs to Dec 9)."
+    },
+    {
+      "date": "Dec 10",
+      "event": "Planned Long March 12 launch of a satellite internet group from Wenchang commercial pad (planned per launch schedule; not confirmed)."
+    },
+    {
+      "date": "Mid-Dec",
+      "event": "Trump and Xi expected to meet at the G20 summit in Florida to discuss extending the trade truce."
+    },
+    {
+      "date": "Dec 29",
+      "event": "China's export controls on certain legged and humanoid robots take effect."
+    },
+    {
+      "date": "Jan 5",
+      "event": "Public comment closes on the proposed US Section 301 tariffs."
+    },
+    {
+      "date": "Jan 9",
+      "event": "US Section 301 product exclusions on Chinese goods expire unless extended."
+    },
+    {
+      "date": "Jan 10",
+      "event": "US-China trade truce expires; the proposed China rate could rise to 40% if the truce lapses."
+    },
+    {
+      "date": "Jan 25",
+      "event": "Scheduled hearing on the proposed US Section 301 tariffs."
+    }
+  ],
+  "notes": "Could not verify today: any new NBS release on youth unemployment or property prices (the latest youth figure I found, 18% for September 2026, is a secondary Trading Economics page I could not cross-check). No MOFCOM statement from today was found. The reported December 3 US BIS measures and a claimed Chinese critical-minerals export ban to the US came only from aggregator pages and are excluded. The EU hybrid-vehicle cap's effective date is unconfirmed. The Long March 12 date comes from a Wikipedia schedule and is unconfirmed. The full text of the disability white paper and the Tusk visit readout were not reviewed. The Kim visit concluded with no detailed readout from Xinhua beyond summaries. The DeepSeek open-model policy came from a crypto site and is excluded. No new Five-Year Plan item in the last four days was found.",
+  "date": "2026-12-07",
+  "generated": "2026-12-07 07:16"
+}
