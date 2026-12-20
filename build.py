@@ -1,4 +1,4 @@
-"""Chancery Brief - daily build script (Claude, built for low cost).
+"""Chancery Brief - daily build script (Gemini, built for low cost).
 
   python build.py            build today's brief and publish it to docs/
                              (skips if today's page already exists, so re-runs cost nothing)
@@ -13,16 +13,28 @@ import os
 import pathlib
 import re
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 
 ROOT = pathlib.Path(__file__).parent
-MODEL = (os.environ.get("CLAUDE_MODEL") or "claude-haiku-5-5")
-MAX_SEARCHES = int(os.environ.get("MAX_SEARCHES") or "10")   # each search costs $0.01
-MAX_OUTPUT_TOKENS = 10000   # only what is used is billed; headroom stops the JSON being cut off
+MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+# Soft cap passed in the prompt: Gemini's google_search tool has no hard max_uses parameter.
+MAX_SEARCHES = int(os.environ.get("MAX_SEARCHES") or "10")
+# Thinking tokens count toward output tokens, so leave extra headroom above the JSON size.
+MAX_OUTPUT_TOKENS = 16384
 
-# USD per million tokens (input, output). Haiku 5.5 rates apply to prompts up to 100K tokens;
-# above that the whole request is billed at 5x, so keep MAX_SEARCHES modest.
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
-SEARCH_FEE = 0.01
+# Paid Tier USD per million tokens (input, output incl. thinking), verified December 2026.
+# gemini-3.8-flash and gemini-3.6-flash increase from (0.75, 3.75) to (1.50, 7.50) on Jan 1, 2027.
+PRICES = {
+    "gemini-3.5-flash-lite": (0.30, 2.50),
+    "gemini-3.8-flash": (0.75, 3.75),
+    "gemini-3.6-flash": (0.75, 3.75),
+    "gemini-4-hydrogen": (1.50, 7.50),
+    "gemini-3.1-pro-preview": (2.00, 12.00),
+}
+SEARCH_FREE_PER_MONTH = 5000     # shared across Gemini 3 and newer models (Paid Tier)
+SEARCH_FEE_AFTER_FREE = 0.014    # $14 per 1,000 search queries after the free monthly allowance
 
 SOURCES = [
     "MFA", "PRC Embassy", "China Daily", "Xinhua", "Global Times", "People's Daily", "CGTN",
@@ -34,27 +46,26 @@ SOURCES = [
 
 SYSTEM = (
     "You are the analyst behind Chancery Brief, a daily political and economic brief on China for "
-    "diplomats and policy readers. Accuracy matters more than volume. Use web search. Only report "
+    "diplomats and policy readers. Accuracy matters more than volume. Use Google Search. Only report "
     "facts found in search results, and never invent a number, quote or URL. If you cannot verify "
     "something, leave it out. Paraphrase in your own words; do not copy article text."
 )
 
 PROMPT = """Today is TODAY. Build the Beijing brief for today.
 
-Use at most MAXS web searches, chosen to cover: PRC leadership and MFA briefings; foreign policy
-(China's positions and diplomacy worldwide, including the Global South, Russia, the Middle East and
-the Asia-Pacific); domestic policy (State Council, NPC Standing Committee, Party meetings, regulation,
-the Five-Year Plan, property, employment and social policy); EU-China relations (trade, tariffs,
-Brussels and member-state visits, summits, investment and export-control disputes); white papers and
-other major policy documents published by the State Council Information Office or ministries (say
-when one was published, its title and its main points); US-China trade, export controls and
-sanctions (BIS, USTR, Treasury, MOFCOM); technology and AI policy; Chinese commercial space; the
-economy; Taiwan and regional security; APEC and other diplomacy. Prefer official sources and wire
-services, and items from the last 4 days; a white paper or policy document may be older, but
-label it as background and give its publication date.
+Aim for at most MAXS distinct Google searches, chosen to cover: PRC leadership and MFA briefings;
+foreign policy (China's positions and diplomacy worldwide, including the Global South, Russia, the
+Middle East and the Asia-Pacific); domestic policy (State Council, NPC Standing Committee, Party
+meetings, regulation, the Five-Year Plan, property, employment and social policy); EU-China
+relations (trade, tariffs, Brussels and member-state visits, summits, investment and export-control
+disputes); white papers and other major policy documents published by the State Council Information
+Office or ministries (say when one was published, its title and its main points); US-China trade,
+export controls and sanctions (BIS, USTR, Treasury, MOFCOM); technology and AI policy; Chinese
+commercial space; the economy; Taiwan and regional security; APEC and other diplomacy. Prefer
+official sources and wire services, and items from the last 4 days; a white paper or policy
+document may be older, but label it as background and give its publication date.
 PREVIOUS
-Do not write any commentary while you search. When you have finished searching, reply with ONLY a
-JSON object, no markdown, in this shape:
+Reply with ONLY a JSON object, no markdown fences or commentary, in this shape:
 {
  "flash": [ {"level": "high|moderate|routine", "title": "...", "body": "2-3 sentences",
              "tags": ["..."], "sources": [{"name": "Reuters", "url": "https://..."}]} ],
@@ -65,8 +76,9 @@ JSON object, no markdown, in this shape:
 }
 Give 8 to 10 flash items, most important first, spread across the topics above (include at least
 one on EU-China relations and one on domestic policy if there is anything new). Put white papers and
-policy documents in the "leadership" section as items titled "White paper: ..." or "Policy document: ...". Every source url must be a page you actually found.
-Where a source is on this list use its exact name: SOURCELIST. Plain text only."""
+policy documents in the "leadership" section as items titled "White paper: ..." or "Policy document: ...".
+Every source url must come verbatim from the Google Search results you retrieved today; never
+guess or construct a URL. Where a source is on this list use its exact name: SOURCELIST. Plain text only."""
 
 
 def previous_block():
@@ -98,85 +110,178 @@ def words(u):
     return set(re.findall(r"[a-z0-9]{4,}", u.lower()))
 
 
-def fetch():
-    import anthropic
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+
+def resolve_redirect(url, cache=None, timeout=8):
+    """Turn Gemini grounding-api-redirect URLs into the underlying publisher URL."""
+    url = str(url or "").strip()
+    if cache is not None and url in cache:
+        return cache[url]
+    resolved = url
+    if "grounding-api-redirect" in url:
+        opener = urllib.request.build_opener(_NoRedirect())
+        current = url
+        for _ in range(3):
+            if "grounding-api-redirect" not in current:
+                break
+            next_url = None
+            for method in ("HEAD", "GET"):
+                try:
+                    req = urllib.request.Request(
+                        current,
+                        method=method,
+                        headers={"User-Agent": "ChanceryBriefBot/1.0"},
+                    )
+                    opener.open(req, timeout=timeout)
+                    break
+                except urllib.error.HTTPError as err:
+                    loc = err.headers.get("Location")
+                    if err.code in (301, 302, 303, 307, 308) and loc:
+                        next_url = urllib.parse.urljoin(current, loc)
+                        break
+                    if method == "HEAD" and err.code in (403, 405):
+                        continue
+                    break
+                except Exception:
+                    break
+            if not next_url:
+                break
+            current = next_url
+        resolved = current
+    if cache is not None:
+        cache[url] = resolved
+    return resolved
+
+
+def fetch():
+    from google import genai
+    from google.genai import types
+
+    # Reads GEMINI_API_KEY (or GOOGLE_API_KEY, which takes precedence if both are set).
+    client = genai.Client()
     today = datetime.date.today().strftime("%A %d %B %Y")
     prompt = (PROMPT.replace("TODAY", today).replace("MAXS", str(MAX_SEARCHES))
               .replace("PREVIOUS", previous_block()).replace("SOURCELIST", ", ".join(SOURCES)))
-    messages = [{"role": "user", "content": prompt}]
-    tools = [{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}]
-    stats = {"in": 0, "out": 0, "searches": 0, "max_in": 0}
-    urls = set()
 
-    def call(use_tools=True):
-        kw = {} if use_tools else {"tool_choice": {"type": "none"}}
-        r = client.messages.create(model=MODEL, max_tokens=MAX_OUTPUT_TOKENS, system=SYSTEM,
-                                   messages=messages, tools=tools, **kw)
-        u = r.usage
-        stats["in"] += u.input_tokens
-        stats["out"] += u.output_tokens
-        stats["max_in"] = max(stats["max_in"], u.input_tokens)
-        st = getattr(u, "server_tool_use", None)
-        stats["searches"] += (getattr(st, "web_search_requests", 0) or 0) if st else 0
-        for b in r.content:
-            if getattr(b, "type", "") == "web_search_tool_result":
-                if isinstance(b.content, list):
-                    urls.update(norm(x.url) for x in b.content if getattr(x, "url", None))
-                else:
-                    print("SEARCH PROBLEM:", getattr(b.content, "error_code", b.content))
-        return r
+    stats = {"in": 0, "out": 0, "thinking": 0, "searches": 0}
+    redirect_cache = {}
+    url_lookup = {}      # norm(resolved_url) -> original-case resolved_url
+    redirect_map = {}    # norm(raw_redirect_uri) -> resolved_url
+    suggestions_html = ""
 
-    def text_of(r):
-        return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
+    def record_usage(r):
+        u = getattr(r, "usage_metadata", None)
+        if not u:
+            return
+        stats["in"] += getattr(u, "prompt_token_count", 0) or 0
+        stats["out"] += getattr(u, "candidates_token_count", 0) or 0
+        stats["thinking"] += getattr(u, "thoughts_token_count", 0) or 0
 
-    r = call()
-    for _ in range(4):  # long searches can pause; keep going
-        if r.stop_reason != "pause_turn":
-            break
-        messages.append({"role": "assistant", "content": r.content})
-        r = call()
-    text = text_of(r)
-    print(f"First reply: stop_reason={r.stop_reason}, {len(text)} characters of text.")
+    def record_grounding(r):
+        nonlocal suggestions_html
+        cands = getattr(r, "candidates", None) or []
+        if not cands:
+            return
+        gm = getattr(cands[0], "grounding_metadata", None)
+        if not gm:
+            return
+        queries = getattr(gm, "web_search_queries", None) or []
+        stats["searches"] += len(queries)
+        for ch in getattr(gm, "grounding_chunks", None) or []:
+            web = getattr(ch, "web", None)
+            raw_uri = getattr(web, "uri", None) if web else None
+            if not raw_uri:
+                continue
+            final_uri = resolve_redirect(raw_uri, cache=redirect_cache)
+            redirect_map[norm(raw_uri)] = final_uri
+            url_lookup[norm(final_uri)] = final_uri
+        sep = getattr(gm, "search_entry_point", None)
+        if sep and getattr(sep, "rendered_content", None):
+            suggestions_html = sep.rendered_content
+
+    def finish_of(r):
+        cands = getattr(r, "candidates", None) or []
+        return getattr(cands[0], "finish_reason", None) if cands else None
+
+    search_config = types.GenerateContentConfig(
+        system_instruction=SYSTEM,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+        tools=[types.Tool(google_search=types.GoogleSearch())],
+        response_mime_type="application/json",
+    )
+    r = client.models.generate_content(model=MODEL, contents=prompt, config=search_config)
+    record_usage(r)
+    record_grounding(r)
+    text = r.text or ""
+    print(f"First reply: finish_reason={finish_of(r)}, {len(text)} characters of text.")
+
     data = None
     try:
         data = parse(text)
     except ValueError:
         pass
+
     if not data or not data.get("flash"):
         print("No usable dispatches in the first reply; asking for the JSON again. Reply began:",
               repr(text[:300]))
-        messages.append({"role": "assistant", "content": r.content})
-        messages.append({"role": "user", "content": "Using the pages you just found, reply now with "
-                         "only the JSON object described above, with 8 to 10 flash items."})
-        r = call(False)
-        text = text_of(r)
-        print(f"Second reply: stop_reason={r.stop_reason}, {len(text)} characters of text.")
+        retry_config = types.GenerateContentConfig(
+            system_instruction=SYSTEM,
+            max_output_tokens=MAX_OUTPUT_TOKENS,
+            response_mime_type="application/json",
+        )
+        # Re-send text without enabling search again so we do not trigger extra billed queries.
+        contents = [
+            types.Content(role="user", parts=[types.Part.from_text(text=prompt)]),
+            types.Content(role="model", parts=[types.Part.from_text(text=text or "(empty reply)")]),
+            types.Content(
+                role="user",
+                parts=[types.Part.from_text(
+                    text="Using the search results you already found, reply now with only the "
+                         "JSON object described above, with 8 to 10 flash items."
+                )],
+            ),
+        ]
+        r2 = client.models.generate_content(model=MODEL, contents=contents, config=retry_config)
+        record_usage(r2)
+        text = r2.text or ""
+        print(f"Second reply: finish_reason={finish_of(r2)}, {len(text)} characters of text.")
         data = parse(text)
 
-    print(f"Retrieved {len(urls)} distinct pages; model proposed "
+    print(f"Retrieved {len(url_lookup)} distinct pages; model proposed "
           f"{len(data.get('flash', []))} dispatches.")
-    data = sanitize(data, urls)
+    data = sanitize(data, url_lookup, redirect_map, redirect_cache)
+    if suggestions_html:
+        data["search_suggestions"] = suggestions_html
     data["date"] = datetime.date.today().isoformat()
     data["generated"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     report_cost(stats)
     return data
 
 
+def model_prices(model):
+    if model in ("gemini-3.8-flash", "gemini-3.6-flash") and datetime.date.today() >= datetime.date(2027, 1, 1):
+        return (1.50, 7.50)
+    return PRICES.get(model, (None, None))
+
+
 def report_cost(s):
-    pin, pout = PRICES.get(MODEL, (None, None))
-    msg = f"Usage: {s['in']} in / {s['out']} out tokens, {s['searches']} searches."
+    pin, pout = model_prices(MODEL)
+    billed_out = s["out"] + s["thinking"]
+    msg = (f"Usage ({MODEL}): {s['in']} in / {s['out']} out / {s['thinking']} thinking tokens, "
+           f"{s['searches']} surfaced search queries (billed count can be higher; check Cloud Billing).")
     if pin is not None:
-        cost = s["in"] / 1e6 * pin + s["out"] / 1e6 * pout + s["searches"] * SEARCH_FEE
-        msg += f" Estimated cost ${cost:.3f}."
-    if MODEL == "claude-haiku-5-5" and s["max_in"] > 90000:
-        msg += " WARNING: a request neared 100K input tokens (5x price above that). Lower MAX_SEARCHES."
+        tok_cost = s["in"] / 1e6 * pin + billed_out / 1e6 * pout
+        over_cost = s["searches"] * SEARCH_FEE_AFTER_FREE
+        msg += (f" Token cost ~${tok_cost:.4f}. Search cost $0 while inside the "
+                f"{SEARCH_FREE_PER_MONTH:,}/mo shared free tier (otherwise ~${over_cost:.3f} at $14/1,000).")
     print(msg)
 
 
 def parse(text):
-    """Find the JSON object in the reply (ignoring any chatter around it)."""
+    """Find the JSON object in the reply (ignoring any chatter or fences around it)."""
     dec = json.JSONDecoder()
     best = None
     for m in re.finditer(r"\{", text):
@@ -193,23 +298,34 @@ def parse(text):
     raise ValueError("no usable JSON found")
 
 
-def sanitize(data, urls):
-    """Drop any link the model cites that it did not actually retrieve, and any item left unsourced."""
+def sanitize(data, url_lookup, redirect_map, redirect_cache):
+    """Resolve Gemini redirects, drop links not actually retrieved, and drop unsourced items."""
     removed = 0
+    urls = set(url_lookup.keys())
 
     def clean(srcs, title=""):
         nonlocal removed
         out = []
         for s in srcs or []:
+            raw = str(s.get("url", "")).strip()
+            if not raw:
+                removed += 1
+                continue
+            raw_n = norm(raw)
+            if raw_n in redirect_map:
+                s["url"] = redirect_map[raw_n]
+            elif "grounding-api-redirect" in raw:
+                s["url"] = resolve_redirect(raw, cache=redirect_cache)
             u = norm(s.get("url", ""))
             if u in urls:
+                s["url"] = url_lookup[u]
                 out.append(s)
                 continue
             same = [x for x in urls if host(x) == host(u)]
             if same:  # right site, wrong page: use the closest page actually retrieved
                 ref = words(u) | words(title)
                 best = max(same, key=lambda x: len(words(x) & ref))
-                s["url"] = "https://" + best
+                s["url"] = url_lookup[best]
                 out.append(s)
             else:
                 removed += 1
@@ -286,13 +402,16 @@ def render(data):
     sm_html = "".join(f"<li>{e(b)}</li>" for b in sm.get("bullets", []))
     sm_temp = f'<div class="pull">{e(sm["temperature"])}</div>' if sm.get("temperature") else ""
     watch = "".join(f"<tr><td>{e(w.get('date'))}</td><td>{e(w.get('event'))}</td></tr>" for w in data.get("watchlist", []))
+    sug_raw = data.get("search_suggestions", "")
+    # Rendered unescaped because Google's search_entry_point returns ready-made HTML/CSS.
+    sug_html = f'<div class="suggestions">{sug_raw}</div>' if sug_raw else ""
     date = datetime.date.fromisoformat(data["date"]).strftime("%A %d %B %Y")
     values = {"DATE": date, "FLASH": render_flash(data.get("flash", [])),
               "LEADERSHIP": render_leadership(data.get("leadership", [])),
               "STATE_BULLETS": sm_html, "STATE_TEMP": sm_temp, "WATCHLIST": watch,
               "NOTES": e(data.get("notes")), "SIDEBAR": sidebar, "USED": str(used),
               "TOTAL": str(len(SOURCES)), "ITEMS": str(len(data.get("flash", []))),
-              "GENERATED": e(data.get("generated"))}
+              "GENERATED": e(data.get("generated")), "SEARCH_SUGGESTIONS": sug_html}
     for k, v in values.items():
         tpl = tpl.replace("{{" + k + "}}", v)
     return tpl
