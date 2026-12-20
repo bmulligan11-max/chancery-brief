@@ -172,6 +172,54 @@ Rules:
   guess or construct a URL. Where a source is on this list use its exact name: SOURCELIST.
 - Plain text only inside JSON values."""
 
+RESEARCH_PROMPT = """Today is TODAY (Beijing time, UTC+8).
+
+Perform live Google Search queries (aim for at most MAXS distinct queries) to gather verified,
+recent reporting on China for Chancery Brief, a daily political and economic brief for diplomats
+and policy readers. Prioritize items from the last 4 days (after CUTOFF) from official sources,
+wire services, and specialist trackers:
+SOURCELIST
+
+Search across these beats (including both English- and Chinese-language primary pages where helpful):
+1. PRC leadership activity, MFA briefings, and foreign policy (Global South, Russia, Middle East, Asia-Pacific)
+2. Domestic policy (State Council, NPC Standing Committee, Party meetings, regulation, 15th Five-Year Plan 2026–2030, property, employment, social policy)
+3. EU-China relations (trade, tariffs, Brussels and member-state visits, summits, investment, export-control disputes)
+4. White papers and major policy documents from the State Council Information Office or ministries (note exact title, original Chinese title if verified, publication date — older documents allowed if marked as background — and main points)
+5. US-China trade, export controls and sanctions (BIS, USTR, Treasury, MOFCOM)
+6. Technology, data and AI policy; Chinese commercial space; macroeconomic indicators
+7. Taiwan and regional security; APEC and multilateral diplomacy
+8. State media tone: compare domestic Chinese messaging (People's Daily, Xinhua, Qiushi) with external English outlets (Global Times, China Daily, CGTN), noting any meaningful contrast or omission
+9. One notable Simplified Chinese policy phrase (with tone-marked pinyin, literal gloss, official English if distinct, and why it matters)
+10. Upcoming calendar dates (summits, data releases, deadlines, NPCSC/Party meetings)
+PREVIOUS
+Write thorough, factual plain-text research notes grouped under clear headings (NOT JSON).
+Paraphrase in your own words. For every item, include: publication date, exact outlet name,
+original Chinese headline/title if verified, 2-4 concise factual sentences, why it matters, and
+anything you could not verify."""
+
+FORMAT_PROMPT = """Today is TODAY (Beijing time, UTC+8).
+Using ONLY the grounded research notes and verified source URLs below, build the Chancery Brief
+JSON object for today. Do not invent any fact, date, number, quote, Chinese phrase, or URL.
+PREVIOUS
+--- RESEARCH NOTES ---
+NOTES_TEXT
+
+--- VERIFIED SOURCE URLS (use ONLY URLs copied verbatim from this list) ---
+URL_LIST
+
+Rules:
+- Populate 8 to 10 flash items (or fewer if fewer distinct verified stories exist in the notes),
+  most important first, spread across topics (include EU-China and domestic policy if present).
+- Put white papers and major policy documents in "leadership" titled "White paper: ..." or "Policy document: ...".
+- Include 0 to 3 verified entries in "policy_tracker" (laws, directives, export controls, AI/data rules, or 15th FYP items).
+- Keep tags short and consistent (e.g. Diplomacy, Domestic, EU-China, US-China, Trade, Economy,
+  Tech & AI, Space, Taiwan, Security, 15th FYP, White Paper).
+- Leave term_of_day fields empty if no verifiable Chinese phrase appears in the notes.
+- Every watchlist entry should include iso_date (YYYY-MM-DD) when known, or "" if only approximate.
+- Every source URL must be copied verbatim from the VERIFIED SOURCE URLS list above.
+- Where a source is on this list use its exact name: SOURCELIST.
+- Plain text only inside JSON values."""
+
 WEEKLY_PROMPT = """You are writing the "Week in Beijing" digest for Chancery Brief, covering WEEK_RANGE.
 Using ONLY the daily brief records supplied below (do not invent facts, dates, or URLs),
 synthesize the week for diplomats and policy readers.
@@ -658,28 +706,51 @@ def report_cost(s, model=MODEL, has_search=True):
     print(msg)
 
 
+def _debug_grounding(r, label):
+    """Return a concise diagnostic summary of grounding_metadata."""
+    cands = getattr(r, "candidates", None) or []
+    if not cands:
+        return f"{label}: no candidates returned."
+    gm = getattr(cands[0], "grounding_metadata", None)
+    if not gm:
+        return f"{label}: has_gm=False (no grounding_metadata on candidates[0])."
+    queries = getattr(gm, "web_search_queries", None) or []
+    chunks = getattr(gm, "grounding_chunks", None) or []
+    gm_keys = []
+    try:
+        gm_keys = sorted(gm.model_dump(exclude_none=True).keys())
+    except Exception:
+        gm_keys = [k for k in ("web_search_queries", "grounding_chunks", "grounding_supports", "search_entry_point")
+                   if getattr(gm, k, None)]
+    sample_q = repr(list(queries)[:3])
+    sample_c = repr(chunks[0])[:180] if chunks else "None"
+    return (f"{label}: has_gm=True, gm_keys={gm_keys}, queries={len(queries)} {sample_q}, "
+            f"chunks={len(chunks)}, sample_chunk={sample_c}")
+
+
 def fetch():
+    import google.genai as genai_pkg
     from google import genai
     from google.genai import types
 
     # Reads GEMINI_API_KEY (or GOOGLE_API_KEY, which takes precedence if both are set).
     client = genai.Client()
+    sdk_ver = getattr(genai_pkg, "__version__", "unknown")
     current = now_bjt()
     today_dt = current.date()
     today_label = today_dt.strftime("%A %d %B %Y")
     cutoff_label = (today_dt - datetime.timedelta(days=4)).strftime("%d %B %Y")
-    prompt = (
-        PROMPT.replace("TODAY", today_label)
-        .replace("CUTOFF", cutoff_label)
-        .replace("MAXS", str(MAX_SEARCHES))
-        .replace("PREVIOUS", previous_block(today_iso=today_dt.isoformat()))
-        .replace("SOURCELIST", ", ".join(SOURCES))
-    )
+    prev_txt = previous_block(today_iso=today_dt.isoformat())
+    src_list_txt = ", ".join(SOURCES)
+
+    print(f"Using google-genai {sdk_ver}, model={MODEL}, max_searches_hint={MAX_SEARCHES}.")
 
     stats = {"in": 0, "out": 0, "thinking": 0, "searches": 0}
     redirect_cache = {}
-    url_lookup = {}      # norm(resolved_url) -> original-case resolved_url
-    redirect_map = {}    # norm(raw_redirect_uri) -> resolved_url
+    url_lookup = {}       # norm(resolved_url) -> original-case resolved_url
+    redirect_map = {}     # norm(raw_redirect_uri) -> resolved_url
+    grounded_sources = [] # ordered unique (title, final_uri) pairs for Step 2
+    seen_grounded = set()
     suggestions_html = ""
 
     def record_usage(r):
@@ -694,80 +765,140 @@ def fetch():
         nonlocal suggestions_html
         cands = getattr(r, "candidates", None) or []
         if not cands:
-            return
+            return 0, 0
         gm = getattr(cands[0], "grounding_metadata", None)
         if not gm:
-            return
+            return 0, 0
         queries = getattr(gm, "web_search_queries", None) or []
+        chunks = getattr(gm, "grounding_chunks", None) or []
         stats["searches"] += len(queries)
-        for ch in getattr(gm, "grounding_chunks", None) or []:
+        for ch in chunks:
             web = getattr(ch, "web", None)
             raw_uri = getattr(web, "uri", None) if web else None
+            if not raw_uri and isinstance(ch, dict):
+                raw_uri = (ch.get("web") or {}).get("uri")
             if not raw_uri:
                 continue
+            title = getattr(web, "title", "") if web else ""
+            if not title and isinstance(ch, dict):
+                title = (ch.get("web") or {}).get("title", "")
             final_uri = resolve_redirect(raw_uri, cache=redirect_cache)
+            final_n = norm(final_uri)
             redirect_map[norm(raw_uri)] = final_uri
-            url_lookup[norm(final_uri)] = final_uri
+            url_lookup[final_n] = final_uri
+            if final_n not in seen_grounded:
+                seen_grounded.add(final_n)
+                grounded_sources.append((str(title or "source").strip(), final_uri))
         sep = getattr(gm, "search_entry_point", None)
         if sep and getattr(sep, "rendered_content", None):
             suggestions_html = sep.rendered_content
+        return len(queries), len(chunks)
 
     def finish_of(r):
         cands = getattr(r, "candidates", None) or []
         return getattr(cands[0], "finish_reason", None) if cands else None
 
-    cfg_kwargs = {
-        "system_instruction": SYSTEM,
-        "max_output_tokens": MAX_OUTPUT_TOKENS,
-        "tools": [types.Tool(google_search=types.GoogleSearch())],
-        "response_mime_type": "application/json",
-    }
-    if USE_RESPONSE_SCHEMA_WITH_SEARCH:
-        cfg_kwargs["response_json_schema"] = BRIEF_JSON_SCHEMA
-
-    r = client.models.generate_content(
-        model=MODEL, contents=prompt, config=types.GenerateContentConfig(**cfg_kwargs)
+    # ---- Step 1: Plain-text Google Search research (NO response_mime_type / schema) ----
+    # Keeping JSON mode off during the search call avoids Gemini skipping search or dropping
+    # grounding_metadata / grounding_chunks.
+    research_prompt = (
+        RESEARCH_PROMPT.replace("TODAY", today_label)
+        .replace("CUTOFF", cutoff_label)
+        .replace("MAXS", str(MAX_SEARCHES))
+        .replace("PREVIOUS", prev_txt)
+        .replace("SOURCELIST", src_list_txt)
     )
-    record_usage(r)
-    record_grounding(r)
-    text = r.text or ""
-    print(f"First reply: finish_reason={finish_of(r)}, {len(text)} characters of text.")
+    search_config = types.GenerateContentConfig(
+        system_instruction=SYSTEM,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+        tools=[types.Tool(google_search=types.GoogleSearch())],
+    )
+    r1 = client.models.generate_content(model=MODEL, contents=research_prompt, config=search_config)
+    record_usage(r1)
+    q_count, c_count = record_grounding(r1)
+    research_text = r1.text or ""
+    print(f"Step 1 (search): finish_reason={finish_of(r1)}, {len(research_text)} chars, "
+          f"{q_count} queries, {c_count} chunks, {len(url_lookup)} distinct pages.")
+
+    # If the model skipped firing Google Search altogether (0 queries), nudge once explicitly.
+    if not url_lookup and q_count == 0:
+        print(_debug_grounding(r1, "Step 1 grounding debug"))
+        print("Step 1 invoked 0 searches; retrying once with an explicit search instruction.")
+        nudge = (
+            "IMPORTANT: You did not execute Google Search on the previous turn. "
+            "You MUST invoke live Google Search queries right now to verify recent China news "
+            "before writing your plain-text research notes.\n\n" + research_prompt
+        )
+        r1b = client.models.generate_content(model=MODEL, contents=nudge, config=search_config)
+        record_usage(r1b)
+        q_count, c_count = record_grounding(r1b)
+        if r1b.text:
+            research_text = r1b.text
+        print(f"Step 1 retry (search): finish_reason={finish_of(r1b)}, {len(research_text)} chars, "
+              f"{q_count} queries, {c_count} chunks, {len(url_lookup)} distinct pages.")
+        if not url_lookup:
+            print(_debug_grounding(r1b, "Step 1 retry grounding debug"))
+    elif not url_lookup:
+        print(_debug_grounding(r1, "Step 1 grounding debug"))
+
+    if not url_lookup:
+        report_cost(stats, model=MODEL, has_search=True)
+        raise RuntimeError(
+            "Google Search grounding returned 0 usable source pages; refusing to publish. "
+            "Check the grounding debug lines above (and confirm GEMINI_MODEL supports Google Search)."
+        )
+
+    # ---- Step 2: Structured JSON formatting (NO google_search tool; zero extra search fees) ----
+    url_lines = "\n".join(
+        f"{i}. [{t}] {u}" for i, (t, u) in enumerate(grounded_sources[:60], 1)
+    )
+    format_prompt = (
+        FORMAT_PROMPT.replace("TODAY", today_label)
+        .replace("PREVIOUS", prev_txt)
+        .replace("NOTES_TEXT", research_text)
+        .replace("URL_LIST", url_lines)
+        .replace("SOURCELIST", src_list_txt)
+    )
+    json_config = types.GenerateContentConfig(
+        system_instruction=SYSTEM,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+        response_mime_type="application/json",
+        response_json_schema=BRIEF_JSON_SCHEMA,
+    )
+    r2 = client.models.generate_content(model=MODEL, contents=format_prompt, config=json_config)
+    record_usage(r2)
+    json_text = r2.text or ""
+    print(f"Step 2 (JSON): finish_reason={finish_of(r2)}, {len(json_text)} characters of text.")
 
     data = None
     try:
-        data = parse(text)
+        data = parse(json_text)
     except ValueError:
         pass
 
     if not data or not data.get("flash"):
-        print("No usable dispatches in the first reply; asking for the JSON again. Reply began:",
-              repr(text[:300]))
-        retry_config = types.GenerateContentConfig(
-            system_instruction=SYSTEM,
-            max_output_tokens=MAX_OUTPUT_TOKENS,
-            response_mime_type="application/json",
-            response_json_schema=BRIEF_JSON_SCHEMA,
-        )
-        # Re-send without search enabled so we do not trigger extra billed queries.
-        contents = [
-            types.Content(role="user", parts=[types.Part.from_text(text=prompt)]),
-            types.Content(role="model", parts=[types.Part.from_text(text=text or "(empty reply)")]),
+        print("Step 2 reply lacked usable flash dispatches; retrying JSON once. Reply began:",
+              repr(json_text[:300]))
+        retry_contents = [
+            types.Content(role="user", parts=[types.Part.from_text(text=format_prompt)]),
+            types.Content(role="model", parts=[types.Part.from_text(text=json_text or "(empty reply)")]),
             types.Content(
                 role="user",
                 parts=[types.Part.from_text(
-                    text="Using the search results you already found, reply now with only the "
-                         "JSON object described above, with 8 to 10 flash items."
+                    text="Reply now with ONLY the valid JSON object matching the schema, "
+                         "using URLs copied verbatim from VERIFIED SOURCE URLS."
                 )],
             ),
         ]
-        r2 = client.models.generate_content(model=MODEL, contents=contents, config=retry_config)
-        record_usage(r2)
-        text = r2.text or ""
-        print(f"Second reply: finish_reason={finish_of(r2)}, {len(text)} characters of text.")
-        data = parse(text)
+        r3 = client.models.generate_content(model=MODEL, contents=retry_contents, config=json_config)
+        record_usage(r3)
+        json_text = r3.text or ""
+        print(f"Step 2 retry (JSON): finish_reason={finish_of(r3)}, {len(json_text)} characters of text.")
+        data = parse(json_text)
 
     print(f"Retrieved {len(url_lookup)} distinct pages; model proposed "
           f"{len(data.get('flash', []))} dispatches.")
+    report_cost(stats, model=MODEL, has_search=True)
     data = sanitize(data, url_lookup, redirect_map, redirect_cache)
     data["watchlist"] = merge_watchlist(data.get("watchlist", []), today_dt)
     data["policy_tracker"] = update_policy_tracker(data.get("policy_tracker", []), today_dt.isoformat())
@@ -775,9 +906,7 @@ def fetch():
         data["search_suggestions"] = suggestions_html
     data["date"] = today_dt.isoformat()
     data["generated"] = current.strftime("%Y-%m-%d %H:%M BJT")
-    report_cost(stats, model=MODEL, has_search=True)
     return data
-
 
 def fetch_weekly():
     """Synthesize the past 7 saved daily JSON briefs with Google Search disabled."""
