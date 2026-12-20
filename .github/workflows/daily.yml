@@ -27,8 +27,8 @@ jobs:
 
       - name: Build the brief
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           MAX_SEARCHES: ${{ vars.MAX_SEARCHES }}
           TZ: Asia/Shanghai
         run: python build.py
