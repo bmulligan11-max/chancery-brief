@@ -1,0 +1,78 @@
+{
+  "headline": "Week in Beijing: G20 Xi-Trump Chip Accord Collides with Bipartisan U.S. Legislative Controls",
+  "executive_summary": "Following the G20 summit and a private dinner in Miami, Xi Jinping and Donald Trump reached tactical understandings to cooperate on chips and extend their trade truce. However, this diplomatic détente faces severe strain as the U.S. Senate passes a bipartisan export control package and Beijing strongly protests Japan's defense document revisions.",
+  "themes": [
+    {
+      "title": "US-China Summitry and Technology Friction",
+      "summary": "Presidents Xi Jinping and Donald Trump met in Miami following the G20 summit, where state media reported agreements to cooperate on semiconductors and extend tariff-capping arrangements. This executive-level pragmatism contrasts sharply with Capitol Hill, where the U.S. Senate overwhelmingly passed a robust bipartisan export-control legislative package targeting advanced artificial intelligence tools and chips.",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.japantimes.co.jp/news/2026/12/17/world/politics/china-trump-chips-xi-dinner/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia"
+        }
+      ]
+    },
+    {
+      "title": "Regional Security and Japan Friction",
+      "summary": "Beijing issued vehement protests following Tokyo's formal revision of its three key security documents, condemning record-breaking defense increases and warning of reviving militarism. Meanwhile, Taiwan's Ministry of National Defense tracked ongoing PLAN naval vessels and maritime assets operating in the vicinity of the island alongside carrier aviation exercises.",
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261219/edc5a0de829649d8972d15754287452a/c.html"
+        },
+        {
+          "name": "Taiwan MND",
+          "url": "https://www.aninews.in/news/world/asia/taiwan-detects-5-chinese-naval-vessels-1-official-ship-around-island20261221065234/"
+        }
+      ]
+    },
+    {
+      "title": "Multilateral Technology Governance",
+      "summary": "Foreign Minister Wang Yi attended the Plenary Session of the Council of the World Artificial Intelligence Cooperation Organization in Shanghai, using the platform to advocate for international technology standard-setting and multilateral frameworks. Beijing continues to leverage these channels to counter Western containment and court developing economy partners.",
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/mfa_eng/"
+        }
+      ]
+    }
+  ],
+  "policy_moves": [
+    {
+      "date": "2026-12-18",
+      "title": "Japan Security Documents Revision Protest",
+      "status": "Active Protest",
+      "note": "Beijing issued formal diplomatic condemnations against Tokyo's defense policy shift."
+    }
+  ],
+  "terms_recap": [
+    {
+      "zh": "战略稳定",
+      "pinyin": "zhànlüè wěnding",
+      "meaning": "Strategic stability"
+    }
+  ],
+  "week_ahead": [
+    {
+      "date": "2026-12-29",
+      "event": "MOFCOM and GAC export controls on certain legged robots and related technologies take effect."
+    },
+    {
+      "date": "2026-12-31",
+      "event": "Expected unveiling of the EU's new trade defence instrument before end of year."
+    },
+    {
+      "date": "2027-01-10",
+      "event": "Existing US-China trade truce and Affiliates Rule suspension are set to expire unless extended."
+    }
+  ],
+  "caveats": "Data compiled using verified primary records as of December 21, 2026.",
+  "week_start": "2026-11-19",
+  "week_end": "2026-12-21",
+  "days_covered": 7,
+  "generated": "2026-12-21 09:29 BJT"
+}
