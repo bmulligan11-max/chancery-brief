@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "date": "2026-07-10",
+    "category": "Trade & Tariffs",
+    "title": "US-China Busan Agreement Extension",
+    "zh_title": "美中釜山协议延期",
+    "status": "Active / Extended",
+    "sources": [
+      {
+        "name": "Reuters",
+        "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"
+      }
+    ]
+  }
+]
