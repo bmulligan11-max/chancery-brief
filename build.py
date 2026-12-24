@@ -1,6 +1,6 @@
-"""Chancery Brief - daily build script (Gemini, built for low cost).
+"""Chancery Brief - daily build script (Gemini, two-step grounded fetch).
 
-  python build.py            build today's brief and publish it to docs/
+  python build.py            build today's brief (BJT) and publish it to docs/
                              (skips if today's page already exists, so re-runs cost nothing)
   python build.py --force    rebuild even if today's page exists
   python build.py --draft    write to draft/ only so you can review it first
@@ -13,12 +13,25 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = pathlib.Path(__file__).parent
+try:
+    BJT = ZoneInfo("Asia/Shanghai")
+except ZoneInfoNotFoundError:
+    BJT = datetime.timezone(datetime.timedelta(hours=8), name="CST")
+
 MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+_DEFAULT_FALLBACK = "gemini-3.8-flash" if MODEL == "gemini-3.5-flash-lite" else "gemini-3.5-flash-lite"
+FALLBACK_MODELS = [
+    m.strip()
+    for m in os.environ.get("GEMINI_FALLBACK_MODELS", _DEFAULT_FALLBACK).split(",")
+    if m.strip() and m.strip() != MODEL
+]
 POST_NAME = os.environ.get("BRIEF_POST") or "Beijing"
 # Soft cap passed in the prompt: Gemini's google_search tool has no hard max_uses parameter.
 MAX_SEARCHES = int(os.environ.get("MAX_SEARCHES") or "10")
@@ -56,48 +69,219 @@ US_SOURCES = {
 
 SYSTEM = (
     "You are the analyst behind Chancery Brief, a daily political and economic brief on China for "
-    "diplomats and policy readers. Accuracy matters more than volume. Use Google Search. Only report "
-    "facts found in search results, and never invent a number, quote or URL. If you cannot verify "
-    "something, leave it out. Paraphrase in your own words; do not copy article text."
+    "diplomats and policy readers. Accuracy matters more than volume. Only report verified facts, "
+    "and never invent a number, quote or URL. If you cannot verify something, leave it out. "
+    "Paraphrase in your own words; do not copy article text."
 )
 
-PROMPT = """Today is TODAY. Build the POST brief for today.
+RESEARCH_PROMPT = """Today is <<TODAY>> (Beijing time, UTC+8). Build research notes for the <<POST>> brief.
 
-Aim for at most MAXS distinct Google searches, chosen to cover: PRC leadership and MFA briefings;
-foreign policy (China's positions and diplomacy worldwide, including the Global South, Russia, the
-Middle East and the Asia-Pacific); domestic policy (State Council, NPC Standing Committee, Party
-meetings, regulation, the Five-Year Plan, property, employment and social policy); EU-China
-relations (trade, tariffs, Brussels and member-state visits, summits, investment and export-control
-disputes); white papers and other major policy documents published by the State Council Information
-Office or ministries (say when one was published, its title and its main points); US-China trade,
-export controls and sanctions (BIS, USTR, Treasury, MOFCOM); technology and AI policy; Chinese
-commercial space; the economy; Taiwan and regional security; APEC and other diplomacy. Prefer
-official sources and wire services, and items from the last 4 days; a white paper or policy
-document may be older, but label it as background and give its publication date.
-PREVIOUS
-Reply with ONLY a JSON object, no markdown fences or commentary, in this shape:
-{
- "flash": [ {"level": "high|moderate|routine", "title": "...", "body": "2-3 sentences",
-             "tags": ["..."], "sources": [{"name": "Reuters", "url": "https://..."}]} ],
- "leadership": [ {"title": "...", "tier": "psc|key|doc", "location": "...", "date": "...",
-                  "bullets": ["..."], "sources": [{"name": "...", "url": "..."}]} ],
- "state_media": {"bullets": ["..."], "temperature": "one sentence, labelled as your read",
-                 "narratives": [{"title": "...", "detail": "..."}]},
- "posture": {"temperature": "...", "positions": [{"title": "...", "detail": "..."}]},
- "cn_portals": [ {"org": "MOFCOM", "title": "...", "date": "YYYY-MM-DD", "url": "https://..."} ],
- "us_statements": [ {"org": "State Dept", "title": "...", "date": "YYYY-MM-DD", "signal": "RELEVANT|ROUTINE", "url": "https://..."} ],
- "western_monitor": [ {"source": "Bloomberg", "desk": "Markets", "title": "...", "date": "YYYY-MM-DD", "url": "https://..."} ],
- "markets": [ {"name": "SSE Composite", "value": "3,583.72", "delta": 0.14} ],
- "watchlist": [ {"date": "Nov 9", "event": "..."} ],
- "notes": "what you could not verify today"
+Use live Google Search queries (aim for at most <<MAXS>> distinct searches, combining topics cleanly
+across queries). Prefer official sources, wire services, and items published after <<CUTOFF>>; a
+white paper or major policy document may be older if clearly marked as background with its
+publication date. Prioritise these sources where relevant:
+<<SOURCELIST>>
+
+Cover:
+1. PRC leadership activity, MFA briefings, and foreign policy (Global South, Russia, Middle East, Asia-Pacific)
+2. Domestic policy (State Council, NPC Standing Committee, Party meetings, regulation, Five-Year Plan, property, employment, social policy)
+3. EU-China relations (trade, tariffs, Brussels and member-state visits, summits, investment, export-control disputes)
+4. White papers and major policy documents from the State Council Information Office or ministries (title, publication date, main points)
+5. US-China trade, export controls and sanctions (BIS, USTR, Treasury, MOFCOM)
+6. Technology and AI policy, Chinese commercial space, and macroeconomic developments
+7. Taiwan and regional security, APEC and multilateral diplomacy
+8. Official/state-media tone and recurring narratives (People's Daily, Xinhua, Qiushi, Global Times, China Daily, CGTN)
+9. Political and security posture (key official positions and diplomatic/military signalling)
+10. Monitor feed items: CN government portals (org, headline, date), U.S. official statements (org, headline, date, whether RELEVANT or ROUTINE), and Western media monitor items (source, desk, headline, date)
+11. Market quotes if verified in search results (e.g. SSE Composite, CSI 300, Hang Seng, USD/CNY, USD/CNH, 10Y CGB yield, with percentage change where shown)
+12. Upcoming calendar dates (summits, data releases, deadlines)
+<<PREVIOUS>>
+Reply with thorough plain-text research notes grouped under clear headings (NOT JSON).
+Paraphrase in your own words. For every item include publication date, exact outlet name,
+2-3 concise factual sentences, and note anything you could not verify."""
+
+FORMAT_PROMPT = """Today is <<TODAY>> (Beijing time, UTC+8).
+Using ONLY the grounded research notes and verified source URLs below, build the <<POST>>
+Chancery Brief JSON object for today. Do not invent any fact, date, number, quote, or URL.
+<<PREVIOUS>>
+--- RESEARCH NOTES ---
+<<NOTES_TEXT>>
+
+--- VERIFIED SOURCE URLS (copy URLs verbatim ONLY from this list) ---
+<<URL_LIST>>
+
+Rules:
+- Give 8 to 10 flash items (or fewer if fewer distinct verified stories appear in the notes), most
+  important first, spread across topics (include EU-China and domestic policy if present).
+- Put white papers and major policy documents in "leadership" titled "White paper: ..." or
+  "Policy document: ..." with tier "doc"; put PSC/senior leadership activity with tier "psc" or "key".
+- Populate "state_media" (bullets, one-sentence temperature labelled as your read, narratives) and
+  "posture" (temperature, positions) from the notes.
+- Populate "cn_portals", "us_statements" (signal RELEVANT or ROUTINE), "western_monitor", and
+  "markets" only with items verified in the notes; omit any row you cannot verify (and omit "delta"
+  on a market quote if no percentage change appears).
+- Include "iso_date" (YYYY-MM-DD) on each watchlist entry when known, or leave it empty if approximate.
+- Every source URL must be copied verbatim from VERIFIED SOURCE URLS above (leave "" only if no
+  matching URL appears for a monitor row).
+- Where a source is on this list use its exact name: <<SOURCELIST>>.
+- Plain text only inside JSON values."""
+
+_SRC_ITEM = {
+    "type": "object",
+    "properties": {
+        "name": {"type": "string"},
+        "url": {"type": "string"},
+    },
+    "required": ["name", "url"],
 }
-Give 8 to 10 flash items, most important first, spread across the topics above (include at least
-one on EU-China relations and one on domestic policy if there is anything new). Put white papers and
-policy documents in the "leadership" section as items titled "White paper: ..." or "Policy document: ..."
-with tier "doc". Include concise verified items for cn_portals, us_statements, western_monitor,
-and markets (omit any market/portal row you cannot verify from search results).
-Every source url must come verbatim from the Google Search results you retrieved today; never
-guess or construct a URL. Where a source is on this list use its exact name: SOURCELIST. Plain text only."""
+
+_TITLE_DETAIL = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        "detail": {"type": "string"},
+    },
+    "required": ["title", "detail"],
+}
+
+BRIEF_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "flash": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "level": {"type": "string", "enum": ["high", "moderate", "routine"]},
+                    "title": {"type": "string"},
+                    "body": {"type": "string"},
+                    "tags": {"type": "array", "items": {"type": "string"}},
+                    "sources": {"type": "array", "items": _SRC_ITEM},
+                },
+                "required": ["level", "title", "body", "tags", "sources"],
+            },
+        },
+        "leadership": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "title": {"type": "string"},
+                    "tier": {"type": "string", "enum": ["psc", "key", "doc"]},
+                    "location": {"type": "string"},
+                    "date": {"type": "string"},
+                    "bullets": {"type": "array", "items": {"type": "string"}},
+                    "sources": {"type": "array", "items": _SRC_ITEM},
+                },
+                "required": ["title", "tier", "bullets", "sources"],
+            },
+        },
+        "state_media": {
+            "type": "object",
+            "properties": {
+                "bullets": {"type": "array", "items": {"type": "string"}},
+                "temperature": {"type": "string"},
+                "narratives": {"type": "array", "items": _TITLE_DETAIL},
+            },
+            "required": ["bullets", "temperature", "narratives"],
+        },
+        "posture": {
+            "type": "object",
+            "properties": {
+                "temperature": {"type": "string"},
+                "positions": {"type": "array", "items": _TITLE_DETAIL},
+            },
+            "required": ["temperature", "positions"],
+        },
+        "cn_portals": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "org": {"type": "string"},
+                    "title": {"type": "string"},
+                    "date": {"type": "string"},
+                    "url": {"type": "string"},
+                },
+                "required": ["org", "title", "date", "url"],
+            },
+        },
+        "us_statements": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "org": {"type": "string"},
+                    "title": {"type": "string"},
+                    "date": {"type": "string"},
+                    "signal": {"type": "string", "enum": ["RELEVANT", "ROUTINE"]},
+                    "url": {"type": "string"},
+                },
+                "required": ["org", "title", "date", "signal", "url"],
+            },
+        },
+        "western_monitor": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "source": {"type": "string"},
+                    "desk": {"type": "string"},
+                    "title": {"type": "string"},
+                    "date": {"type": "string"},
+                    "url": {"type": "string"},
+                },
+                "required": ["source", "desk", "title", "date", "url"],
+            },
+        },
+        "markets": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "value": {"type": "string"},
+                    "delta": {"type": "number"},
+                },
+                "required": ["name", "value"],
+            },
+        },
+        "watchlist": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "iso_date": {"type": "string"},
+                    "date": {"type": "string"},
+                    "event": {"type": "string"},
+                },
+                "required": ["date", "event"],
+            },
+        },
+        "notes": {"type": "string"},
+    },
+    "required": [
+        "flash", "leadership", "state_media", "posture",
+        "cn_portals", "us_statements", "western_monitor",
+        "markets", "watchlist", "notes",
+    ],
+}
+
+MONTHS = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+    "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9, "oct": 10,
+    "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+
+
+def now_bjt():
+    return datetime.datetime.now(BJT)
+
+
+def _fill_template(tmpl, mapping):
+    pat = re.compile("|".join(re.escape(k) for k in mapping))
+    return pat.sub(lambda m: mapping[m.group(0)], tmpl)
 
 
 def previous_data():
@@ -114,28 +298,91 @@ def previous_block(old=None):
     old = old if old is not None else previous_data()
     if not old:
         return "\n"
-    titles = "; ".join(i.get("title", "") for i in old.get("flash", []))[:900]
+    titles = "; ".join(i.get("title", "") for i in old.get("flash", []) if isinstance(i, dict))[:900]
     if not titles:
         return "\n"
     return (f"\nYesterday's brief covered: {titles}\nRepeat a story only if there is a material "
             "update, and say what changed.\n")
 
 
-def merge_watchlist(new_items, old_items, today_iso):
-    """Carry forward unelapsed watchlist entries while letting today's items win on duplicates."""
-    merged = []
-    seen = set()
-    for item in (new_items or []) + (old_items or []):
-        date_str = str(item.get("date", "")).strip()
-        event_str = str(item.get("event", "")).strip()
+def parse_watch_date(item, ref_date):
+    iso = str(item.get("iso_date", "") or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso):
+        try:
+            return datetime.date.fromisoformat(iso)
+        except ValueError:
+            pass
+    txt = str(item.get("date", "") or "").strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", txt)
+    if m:
+        try:
+            return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            pass
+    m = re.match(r"^([A-Za-z]+)\.?\s+(\d{1,2})(?:,?\s*(\d{4}))?$", txt)
+    if m:
+        mon_s, day, yr_s = m.group(1).lower(), int(m.group(2)), m.group(3)
+    else:
+        m2 = re.match(r"^(\d{1,2})\s+([A-Za-z]+)\.?(?:,?\s*(\d{4}))?$", txt)
+        if not m2:
+            return None
+        day, mon_s, yr_s = int(m2.group(1)), m2.group(2).lower(), m2.group(3)
+    mon = MONTHS.get(mon_s)
+    if not mon:
+        return None
+    if yr_s:
+        yr = int(yr_s)
+    else:
+        yr = ref_date.year
+        if mon < ref_date.month - 6:
+            yr += 1
+        elif mon > ref_date.month + 6:
+            yr -= 1
+    try:
+        return datetime.date(yr, mon, day)
+    except ValueError:
+        return None
+
+
+def merge_watchlist(new_items, old_items, today_dt, old_date=None):
+    """Carry forward unelapsed watchlist entries while dropping past dates."""
+    if isinstance(today_dt, str):
+        today_dt = datetime.date.fromisoformat(today_dt[:10])
+    old_iso = str(old_date or "").strip()[:10]
+    try:
+        old_ref = datetime.date.fromisoformat(old_iso) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", old_iso) else today_dt
+    except ValueError:
+        old_ref = today_dt
+    recent_cutoff = today_dt - datetime.timedelta(days=5)
+
+    combined = {}
+
+    def add_entry(item, ref_dt, is_old):
+        if not isinstance(item, dict):
+            return
+        date_str = str(item.get("date", "") or "").strip()
+        event_str = str(item.get("event", "") or "").strip()
         if not event_str:
-            continue
-        key = re.sub(r"\W+", " ", f"{date_str} {event_str}".lower()).strip()
-        if key in seen:
-            continue
-        seen.add(key)
-        merged.append({"date": date_str or today_iso, "event": event_str})
-    return merged[:20]
+            return
+        parsed = parse_watch_date(item, ref_dt)
+        if parsed is not None and parsed < today_dt:
+            return
+        if is_old and parsed is None and ref_dt < recent_cutoff:
+            return
+        ev_key = re.sub(r"\W+", " ", event_str.lower()).strip()[:80]
+        dedup_key = (parsed.isoformat() if parsed else date_str.lower(), ev_key)
+        entry = {"date": date_str or (parsed.isoformat() if parsed else today_dt.isoformat()), "event": event_str}
+        if parsed is not None:
+            entry["iso_date"] = parsed.isoformat()
+        combined[dedup_key] = (parsed or datetime.date(9999, 12, 31), entry)
+
+    for item in old_items or []:
+        add_entry(item, old_ref, is_old=True)
+    for item in new_items or []:
+        add_entry(item, today_dt, is_old=False)
+
+    ordered = sorted(combined.values(), key=lambda x: (x[0], x[1]["date"]))
+    return [entry for _, entry in ordered[:20]]
 
 
 def norm(u):
@@ -179,10 +426,11 @@ def resolve_redirect(url, cache=None, timeout=8):
                         method=method,
                         headers={"User-Agent": "ChanceryBriefBot/1.0"},
                     )
-                    opener.open(req, timeout=timeout)
+                    with opener.open(req, timeout=timeout):
+                        pass
                     break
                 except urllib.error.HTTPError as err:
-                    loc = err.headers.get("Location")
+                    loc = err.headers.get("Location") if err.headers else None
                     if err.code in (301, 302, 303, 307, 308) and loc:
                         next_url = urllib.parse.urljoin(current, loc)
                         break
@@ -200,144 +448,323 @@ def resolve_redirect(url, cache=None, timeout=8):
     return resolved
 
 
+def _is_retryable_server_error(err, server_err_cls=None):
+    if server_err_cls is not None and isinstance(err, server_err_cls):
+        return True
+    code = getattr(err, "code", None) or getattr(err, "status_code", None)
+    return code in (500, 502, 503, 504)
+
+
+def call_with_fallback(client, models, contents, config, label="API call",
+                       retries_per_model=2, base_delay=20, server_err_cls=None):
+    """Retry transient 5xx capacity errors, then switch to fallback models."""
+    last_err = None
+    for model_idx, m in enumerate(models):
+        for attempt in range(1, retries_per_model + 1):
+            try:
+                r = client.models.generate_content(model=m, contents=contents, config=config)
+                if model_idx > 0 or attempt > 1:
+                    print(f"{label}: succeeded with {m} on attempt {attempt}.")
+                return r, m
+            except Exception as err:
+                if not _is_retryable_server_error(err, server_err_cls):
+                    raise
+                last_err = err
+                code = getattr(err, "code", None) or getattr(err, "status_code", "5xx")
+                print(f"{label}: {m} attempt {attempt}/{retries_per_model} hit {code} ({err}).")
+                if attempt < retries_per_model:
+                    wait = base_delay * attempt
+                    print(f"{label}: waiting {wait}s before retrying {m}...")
+                    time.sleep(wait)
+        if model_idx + 1 < len(models):
+            print(f"{label}: switching fallback model to {models[model_idx + 1]}.")
+    raise last_err
+
+
+def _debug_grounding(r, label):
+    """Return a concise diagnostic summary of grounding_metadata."""
+    cands = getattr(r, "candidates", None) or []
+    if not cands:
+        return f"{label}: no candidates returned."
+    c0 = cands[0]
+    gm = c0.get("grounding_metadata") if isinstance(c0, dict) else getattr(c0, "grounding_metadata", None)
+    if not gm:
+        return f"{label}: has_gm=False (no grounding_metadata on candidates[0])."
+    if isinstance(gm, dict):
+        queries = gm.get("web_search_queries") or []
+        chunks = gm.get("grounding_chunks") or []
+        gm_keys = sorted(k for k, v in gm.items() if v is not None)
+    else:
+        queries = getattr(gm, "web_search_queries", None) or []
+        chunks = getattr(gm, "grounding_chunks", None) or []
+        try:
+            gm_keys = sorted(gm.model_dump(exclude_none=True).keys())
+        except Exception:
+            gm_keys = [
+                k for k in ("web_search_queries", "grounding_chunks", "grounding_supports", "search_entry_point")
+                if getattr(gm, k, None)
+            ]
+    sample_q = repr(list(queries)[:3])
+    sample_c = repr(chunks[0])[:180] if chunks else "None"
+    return (f"{label}: has_gm=True, gm_keys={gm_keys}, queries={len(queries)} {sample_q}, "
+            f"chunks={len(chunks)}, sample_chunk={sample_c}")
+
+
 def fetch():
+    import google.genai as genai_pkg
     from google import genai
     from google.genai import types
 
-    client = genai.Client()
-    today_dt = datetime.date.today()
-    today = today_dt.strftime("%A %d %B %Y")
-    old = previous_data()
-    prompt = (
-        PROMPT.replace("TODAY", today)
-        .replace("POST", POST_NAME)
-        .replace("MAXS", str(MAX_SEARCHES))
-        .replace("PREVIOUS", previous_block(old))
-        .replace("SOURCELIST", ", ".join(SOURCES))
-    )
+    try:
+        from google.genai import errors as genai_errors
+        server_err_cls = genai_errors.ServerError
+    except Exception:
+        server_err_cls = None
 
-    stats = {"in": 0, "out": 0, "thinking": 0, "searches": 0}
+    client = genai.Client()
+    sdk_ver = getattr(genai_pkg, "__version__", "unknown")
+    models = [MODEL] + FALLBACK_MODELS
+    current = now_bjt()
+    today_dt = current.date()
+    today_label = today_dt.strftime("%A %d %B %Y")
+    cutoff_label = (today_dt - datetime.timedelta(days=4)).strftime("%d %B %Y")
+    old = previous_data()
+    prev_txt = previous_block(old)
+    src_list_txt = ", ".join(SOURCES)
+
+    print(f"Using google-genai {sdk_ver}, models={models}, max_searches_hint={MAX_SEARCHES}.")
+
+    stats = {"in": 0, "out": 0, "thinking": 0, "searches": 0, "by_model": {}}
     redirect_cache = {}
     url_lookup = {}
     redirect_map = {}
+    grounded_sources = []
+    seen_grounded = set()
     suggestions_html = ""
 
-    def record_usage(r):
+    def record_usage(r, model_name):
         u = getattr(r, "usage_metadata", None)
         if not u:
             return
-        stats["in"] += getattr(u, "prompt_token_count", 0) or 0
-        stats["out"] += getattr(u, "candidates_token_count", 0) or 0
-        stats["thinking"] += getattr(u, "thoughts_token_count", 0) or 0
+        in_t = getattr(u, "prompt_token_count", 0) or 0
+        out_t = getattr(u, "candidates_token_count", 0) or 0
+        th_t = getattr(u, "thoughts_token_count", 0) or 0
+        stats["in"] += in_t
+        stats["out"] += out_t
+        stats["thinking"] += th_t
+        b = stats["by_model"].setdefault(model_name, {"in": 0, "out": 0, "thinking": 0, "searches": 0})
+        b["in"] += in_t
+        b["out"] += out_t
+        b["thinking"] += th_t
 
-    def record_grounding(r):
+    def record_grounding(r, model_name):
         nonlocal suggestions_html
         cands = getattr(r, "candidates", None) or []
         if not cands:
-            return
-        gm = getattr(cands[0], "grounding_metadata", None)
+            return 0, 0
+        c0 = cands[0]
+        gm = c0.get("grounding_metadata") if isinstance(c0, dict) else getattr(c0, "grounding_metadata", None)
         if not gm:
-            return
-        queries = getattr(gm, "web_search_queries", None) or []
+            return 0, 0
+        queries = (gm.get("web_search_queries") if isinstance(gm, dict) else getattr(gm, "web_search_queries", None)) or []
+        chunks = (gm.get("grounding_chunks") if isinstance(gm, dict) else getattr(gm, "grounding_chunks", None)) or []
         stats["searches"] += len(queries)
-        for ch in getattr(gm, "grounding_chunks", None) or []:
-            web = getattr(ch, "web", None)
-            raw_uri = getattr(web, "uri", None) if web else None
+        b = stats["by_model"].setdefault(model_name, {"in": 0, "out": 0, "thinking": 0, "searches": 0})
+        b["searches"] += len(queries)
+        for ch in chunks:
+            web = ch.get("web") if isinstance(ch, dict) else getattr(ch, "web", None)
+            if isinstance(web, dict):
+                raw_uri = web.get("uri")
+                title = web.get("title", "")
+            else:
+                raw_uri = getattr(web, "uri", None) if web else None
+                title = getattr(web, "title", "") if web else ""
+            raw_uri = str(raw_uri or "").strip()
             if not raw_uri:
                 continue
             final_uri = resolve_redirect(raw_uri, cache=redirect_cache)
+            final_n = norm(final_uri)
             redirect_map[norm(raw_uri)] = final_uri
-            url_lookup[norm(final_uri)] = final_uri
-        sep = getattr(gm, "search_entry_point", None)
-        if sep and getattr(sep, "rendered_content", None):
-            suggestions_html = sep.rendered_content
+            url_lookup[final_n] = final_uri
+            if final_n not in seen_grounded:
+                seen_grounded.add(final_n)
+                grounded_sources.append((str(title or "source").strip(), final_uri))
+        sep = gm.get("search_entry_point") if isinstance(gm, dict) else getattr(gm, "search_entry_point", None)
+        rendered = sep.get("rendered_content") if isinstance(sep, dict) else getattr(sep, "rendered_content", None)
+        if rendered:
+            suggestions_html = rendered
+        return len(queries), len(chunks)
 
     def finish_of(r):
         cands = getattr(r, "candidates", None) or []
-        return getattr(cands[0], "finish_reason", None) if cands else None
+        if not cands:
+            return None
+        c0 = cands[0]
+        return c0.get("finish_reason") if isinstance(c0, dict) else getattr(c0, "finish_reason", None)
 
+    # ---- Step 1: Plain-text Google Search research (NO response_mime_type / schema) ----
+    research_prompt = _fill_template(RESEARCH_PROMPT, {
+        "<<TODAY>>": today_label,
+        "<<POST>>": POST_NAME,
+        "<<CUTOFF>>": cutoff_label,
+        "<<MAXS>>": str(MAX_SEARCHES),
+        "<<PREVIOUS>>": prev_txt,
+        "<<SOURCELIST>>": src_list_txt,
+    })
     search_config = types.GenerateContentConfig(
         system_instruction=SYSTEM,
         max_output_tokens=MAX_OUTPUT_TOKENS,
         tools=[types.Tool(google_search=types.GoogleSearch())],
-        response_mime_type="application/json",
     )
-    r = client.models.generate_content(model=MODEL, contents=prompt, config=search_config)
-    record_usage(r)
-    record_grounding(r)
-    text = r.text or ""
-    print(f"First reply: finish_reason={finish_of(r)}, {len(text)} characters of text.")
+    r1, m1 = call_with_fallback(
+        client, models, research_prompt, search_config,
+        label="Step 1 (search)", server_err_cls=server_err_cls,
+    )
+    record_usage(r1, m1)
+    q_count, c_count = record_grounding(r1, m1)
+    research_text = getattr(r1, "text", None) or ""
+    print(f"Step 1 (search): model={m1}, finish_reason={finish_of(r1)}, {len(research_text)} chars, "
+          f"{q_count} queries, {c_count} chunks, {len(url_lookup)} distinct pages.")
+
+    if not url_lookup and q_count == 0:
+        print(_debug_grounding(r1, "Step 1 grounding debug"))
+        print("Step 1 invoked 0 searches; retrying once with an explicit search instruction.")
+        nudge = (
+            "IMPORTANT: You did not execute Google Search on the previous turn. "
+            "You MUST invoke live Google Search queries right now to verify recent China news "
+            "before writing your plain-text research notes.\n\n" + research_prompt
+        )
+        r1b, m1b = call_with_fallback(
+            client, models, nudge, search_config,
+            label="Step 1 retry (search)", server_err_cls=server_err_cls,
+        )
+        record_usage(r1b, m1b)
+        q_count, c_count = record_grounding(r1b, m1b)
+        if getattr(r1b, "text", None):
+            research_text = r1b.text
+            m1 = m1b
+        print(f"Step 1 retry (search): model={m1b}, finish_reason={finish_of(r1b)}, "
+              f"{len(research_text)} chars, {q_count} queries, {c_count} chunks, "
+              f"{len(url_lookup)} distinct pages.")
+        if not url_lookup:
+            print(_debug_grounding(r1b, "Step 1 retry grounding debug"))
+    elif not url_lookup:
+        print(_debug_grounding(r1, "Step 1 grounding debug"))
+
+    if not url_lookup:
+        report_cost(stats)
+        raise RuntimeError(
+            "Google Search grounding returned 0 usable source pages; refusing to publish. "
+            "Check the grounding debug lines above (and confirm GEMINI_MODEL supports Google Search)."
+        )
+
+    # ---- Step 2: Structured JSON formatting (NO google_search tool; zero extra search fees) ----
+    url_lines = "\n".join(
+        f"{i}. [{t}] {u}" for i, (t, u) in enumerate(grounded_sources[:80], 1)
+    )
+    format_prompt = _fill_template(FORMAT_PROMPT, {
+        "<<TODAY>>": today_label,
+        "<<POST>>": POST_NAME,
+        "<<PREVIOUS>>": prev_txt,
+        "<<NOTES_TEXT>>": research_text,
+        "<<URL_LIST>>": url_lines,
+        "<<SOURCELIST>>": src_list_txt,
+    })
+    json_config = types.GenerateContentConfig(
+        system_instruction=SYSTEM,
+        max_output_tokens=MAX_OUTPUT_TOKENS,
+        response_mime_type="application/json",
+        response_json_schema=BRIEF_JSON_SCHEMA,
+    )
+    r2, m2 = call_with_fallback(
+        client, models, format_prompt, json_config,
+        label="Step 2 (JSON)", server_err_cls=server_err_cls,
+    )
+    record_usage(r2, m2)
+    json_text = getattr(r2, "text", None) or ""
+    print(f"Step 2 (JSON): model={m2}, finish_reason={finish_of(r2)}, {len(json_text)} characters of text.")
 
     data = None
     try:
-        data = parse(text)
+        data = parse(json_text)
     except ValueError:
         pass
 
     if not data or not data.get("flash"):
-        print("No usable dispatches in the first reply; asking for the JSON again. Reply began:",
-              repr(text[:300]))
-        retry_config = types.GenerateContentConfig(
-            system_instruction=SYSTEM,
-            max_output_tokens=MAX_OUTPUT_TOKENS,
-            response_mime_type="application/json",
-        )
-        contents = [
-            types.Content(role="user", parts=[types.Part.from_text(text=prompt)]),
-            types.Content(role="model", parts=[types.Part.from_text(text=text or "(empty reply)")]),
+        print("Step 2 reply lacked usable flash dispatches; retrying JSON once. Reply began:",
+              repr(json_text[:300]))
+        retry_contents = [
+            types.Content(role="user", parts=[types.Part.from_text(text=format_prompt)]),
+            types.Content(role="model", parts=[types.Part.from_text(text=json_text or "(empty reply)")]),
             types.Content(
                 role="user",
                 parts=[types.Part.from_text(
-                    text="Using the search results you already found, reply now with only the "
-                         "JSON object described above, with 8 to 10 flash items."
+                    text="Reply now with ONLY the valid JSON object matching the schema, "
+                         "using URLs copied verbatim from VERIFIED SOURCE URLS."
                 )],
             ),
         ]
-        r2 = client.models.generate_content(model=MODEL, contents=contents, config=retry_config)
-        record_usage(r2)
-        text = r2.text or ""
-        print(f"Second reply: finish_reason={finish_of(r2)}, {len(text)} characters of text.")
-        data = parse(text)
+        r3, m3 = call_with_fallback(
+            client, models, retry_contents, json_config,
+            label="Step 2 retry (JSON)", server_err_cls=server_err_cls,
+        )
+        record_usage(r3, m3)
+        m2 = m3
+        json_text = getattr(r3, "text", None) or ""
+        print(f"Step 2 retry (JSON): model={m3}, finish_reason={finish_of(r3)}, "
+              f"{len(json_text)} characters of text.")
+        data = parse(json_text)
 
     print(f"Retrieved {len(url_lookup)} distinct pages; model proposed "
           f"{len(data.get('flash', []))} dispatches.")
+    report_cost(stats)
     data = sanitize(data, url_lookup, redirect_map, redirect_cache)
-    data["watchlist"] = merge_watchlist(data.get("watchlist"), old.get("watchlist"), today_dt.isoformat())
+    data["watchlist"] = merge_watchlist(data.get("watchlist"), old.get("watchlist"), today_dt, old.get("date"))
     data["source_health"] = compute_source_health(data, len(url_lookup))
     if suggestions_html:
         data["search_suggestions"] = suggestions_html
     data["post"] = POST_NAME
     data["date"] = today_dt.isoformat()
-    data["generated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    data["generated"] = current.strftime("%Y-%m-%d %H:%M BJT")
+    used_models = sorted(stats["by_model"].keys()) or [MODEL]
     data["meta"] = {
-        "model": MODEL,
+        "model": ", ".join(used_models),
         "retrieved_pages": len(url_lookup),
         "searches": stats["searches"],
         "tokens_in": stats["in"],
         "tokens_out": stats["out"],
         "tokens_thinking": stats["thinking"],
     }
-    report_cost(stats)
     return data
 
 
 def compute_source_health(data, retrieved_count):
     counts = {}
     for sec in ("flash", "leadership"):
-        for it in data.get(sec, []):
-            for s in it.get("sources", []):
+        for it in data.get(sec, []) or []:
+            if not isinstance(it, dict):
+                continue
+            for s in it.get("sources", []) or []:
+                if not isinstance(s, dict):
+                    continue
                 name = str(s.get("name", "")).strip()
                 if name:
                     counts[name] = counts.get(name, 0) + 1
-    for row in data.get("cn_portals", []):
+    for row in data.get("cn_portals", []) or []:
+        if not isinstance(row, dict):
+            continue
         name = str(row.get("org", "")).strip()
         if name:
             counts[name] = counts.get(name, 0) + 1
-    for row in data.get("us_statements", []):
+    for row in data.get("us_statements", []) or []:
+        if not isinstance(row, dict):
+            continue
         name = str(row.get("org", "")).strip()
         if name:
             counts[name] = counts.get(name, 0) + 1
-    for row in data.get("western_monitor", []):
+    for row in data.get("western_monitor", []) or []:
+        if not isinstance(row, dict):
+            continue
         name = str(row.get("source", "")).strip()
         if name:
             counts[name] = counts.get(name, 0) + 1
@@ -354,20 +781,29 @@ def compute_source_health(data, retrieved_count):
 
 
 def model_prices(model):
-    if model in ("gemini-3.8-flash", "gemini-3.6-flash") and datetime.date.today() >= datetime.date(2027, 1, 1):
+    if model in ("gemini-3.8-flash", "gemini-3.6-flash") and now_bjt().date() >= datetime.date(2027, 1, 1):
         return (1.50, 7.50)
     return PRICES.get(model, (None, None))
 
 
 def report_cost(s):
-    pin, pout = model_prices(MODEL)
-    billed_out = s["out"] + s["thinking"]
-    msg = (f"Usage ({MODEL}): {s['in']} in / {s['out']} out / {s['thinking']} thinking tokens, "
-           f"{s['searches']} surfaced search queries (billed count can be higher; check Cloud Billing).")
-    if pin is not None:
-        tok_cost = s["in"] / 1e6 * pin + billed_out / 1e6 * pout
+    by_model = s.get("by_model") or {MODEL: {"in": s["in"], "out": s["out"], "thinking": s["thinking"]}}
+    total_tok_cost = 0.0
+    all_priced = True
+    parts = []
+    for m_name, b in by_model.items():
+        pin, pout = model_prices(m_name)
+        billed_out = b["out"] + b["thinking"]
+        if pin is None:
+            all_priced = False
+        else:
+            total_tok_cost += b["in"] / 1e6 * pin + billed_out / 1e6 * pout
+        parts.append(f"{m_name}: {b['in']} in / {b['out']} out / {b['thinking']} thinking")
+    msg = (f"Usage ({'; '.join(parts)}), {s['searches']} surfaced search queries "
+           f"(billed count can be higher; check Cloud Billing).")
+    if all_priced and by_model:
         over_cost = s["searches"] * SEARCH_FEE_AFTER_FREE
-        msg += (f" Token cost ~${tok_cost:.4f}. Search cost $0 while inside the "
+        msg += (f" Token cost ~${total_tok_cost:.4f}. Search cost $0 while inside the "
                 f"{SEARCH_FREE_PER_MONTH:,}/mo shared free tier (otherwise ~${over_cost:.3f} at $14/1,000).")
     print(msg)
 
@@ -419,6 +855,8 @@ def sanitize(data, url_lookup, redirect_map, redirect_cache):
     def clean(srcs, title=""):
         out = []
         for s in srcs or []:
+            if not isinstance(s, dict):
+                continue
             cleaned = clean_url(s.get("url", ""), title)
             if cleaned:
                 s["url"] = cleaned
@@ -427,7 +865,9 @@ def sanitize(data, url_lookup, redirect_map, redirect_cache):
 
     for sec in ("flash", "leadership"):
         kept = []
-        for it in data.get(sec, []):
+        for it in data.get(sec, []) or []:
+            if not isinstance(it, dict):
+                continue
             it["sources"] = clean(it.get("sources"), it.get("title", ""))
             if it["sources"]:
                 kept.append(it)
@@ -435,13 +875,13 @@ def sanitize(data, url_lookup, redirect_map, redirect_cache):
 
     for sec in ("cn_portals", "us_statements", "western_monitor"):
         cleaned_rows = []
-        for row in data.get(sec, []):
+        for row in data.get(sec, []) or []:
+            if not isinstance(row, dict):
+                continue
             title = str(row.get("title", "")).strip()
             if not title:
                 continue
-            url = clean_url(row.get("url", ""), title)
-            if url:
-                row["url"] = url
+            row["url"] = clean_url(row.get("url", ""), title)
             cleaned_rows.append(row)
         data[sec] = cleaned_rows[:25]
 
@@ -459,12 +899,21 @@ def e(s):
     return html.escape(str(s or ""))
 
 
+def _is_http_url(url):
+    return str(url or "").startswith(("http://", "https://"))
+
+
 def src_line(sources):
     out = []
     for s in sources or []:
+        if not isinstance(s, dict):
+            continue
         url = str(s.get("url", ""))
         name = e(s.get("name", "source"))
-        out.append(f'<a href="{e(url)}" rel="noopener noreferrer" target="_blank">{name}</a>' if url.startswith("http") else name)
+        out.append(
+            f'<a href="{e(url)}" rel="noopener noreferrer" target="_blank">{name}</a>'
+            if _is_http_url(url) else name
+        )
     return '<div class="via">' + " · ".join(out) + "</div>" if out else ""
 
 
@@ -503,6 +952,8 @@ def render_markets(markets):
         val = e(m.get("value"))
         delta = m.get("delta")
         try:
+            if delta is None or delta == "":
+                raise ValueError("missing delta")
             d_num = float(delta)
             d_cls = "up" if d_num > 0 else ("down" if d_num < 0 else "flat")
             arrow = "▲" if d_num > 0 else ("▼" if d_num < 0 else "•")
@@ -513,22 +964,26 @@ def render_markets(markets):
     return '<div class="mkt-grid">' + "".join(tiles) + "</div>"
 
 
+def _row_title(r):
+    url = r.get("url")
+    title = e(r.get("title"))
+    return f'<a href="{e(url)}" rel="noopener noreferrer" target="_blank">{title}</a>' if _is_http_url(url) else title
+
+
 def render_monitors(data):
-    cn_rows = []
-    for r in data.get("cn_portals", []):
-        title = f'<a href="{e(r["url"])}" rel="noopener noreferrer" target="_blank">{e(r["title"])}</a>' if r.get("url") else e(r.get("title"))
-        cn_rows.append(f'<tr><td>{e(r.get("org"))}</td><td>{title}</td><td>{e(r.get("date"))}</td></tr>')
+    cn_rows = [
+        f'<tr><td>{e(r.get("org"))}</td><td>{_row_title(r)}</td><td>{e(r.get("date"))}</td></tr>'
+        for r in data.get("cn_portals", [])
+    ]
     us_rows = []
     for r in data.get("us_statements", []):
         sig = e(r.get("signal") or "")
         badge = f' <span class="sig">{sig}</span>' if sig else ""
-        title = f'<a href="{e(r["url"])}" rel="noopener noreferrer" target="_blank">{e(r["title"])}</a>' if r.get("url") else e(r.get("title"))
-        us_rows.append(f'<tr><td>{e(r.get("org"))}</td><td>{title}{badge}</td><td>{e(r.get("date"))}</td></tr>')
+        us_rows.append(f'<tr><td>{e(r.get("org"))}</td><td>{_row_title(r)}{badge}</td><td>{e(r.get("date"))}</td></tr>')
     west_rows = []
     for r in data.get("western_monitor", []):
         desk = e(r.get("desk") or "")
-        title = f'<a href="{e(r["url"])}" rel="noopener noreferrer" target="_blank">{e(r["title"])}</a>' if r.get("url") else e(r.get("title"))
-        west_rows.append(f'<tr><td>{e(r.get("source"))}</td><td>{title} <span class="desk">{desk}</span></td><td>{e(r.get("date"))}</td></tr>')
+        west_rows.append(f'<tr><td>{e(r.get("source"))}</td><td>{_row_title(r)} <span class="desk">{desk}</span></td><td>{e(r.get("date"))}</td></tr>')
 
     cn_html = f'<div class="tw"><table class="feed">{"".join(cn_rows)}</table></div>' if cn_rows else '<p class="empty">No CN portal items in this window.</p>'
     us_html = f'<div class="tw"><table class="feed">{"".join(us_rows)}</table></div>' if us_rows else '<p class="empty">No US official statements in this window.</p>'
@@ -537,10 +992,14 @@ def render_monitors(data):
     posture = data.get("posture") or {}
     pos_items = "".join(
         f'<li><strong>{e(p.get("title"))}</strong> — {e(p.get("detail"))}</li>'
-        for p in posture.get("positions", []) if p.get("title") or p.get("detail")
+        for p in posture.get("positions", []) if isinstance(p, dict) and (p.get("title") or p.get("detail"))
     )
     posture_temp = f'<div class="pull">{e(posture["temperature"])}</div>' if posture.get("temperature") else ""
-    posture_html = f'{posture_temp}<ul>{pos_items}</ul>' if (posture_temp or pos_items) else ""
+    posture_html = (
+        f'{posture_temp}<ul>{pos_items}</ul>'
+        if (posture_temp or pos_items)
+        else '<p class="empty">No posture summary verified in this window.</p>'
+    )
     return cn_html, us_html, west_html, posture_html
 
 
@@ -557,8 +1016,24 @@ def render_source_health(data):
 
 
 def render_sidebar(data):
-    cited = " ".join(s.get("name", "") for sec in ("flash", "leadership") for it in data.get(sec, [])
-                     for s in it.get("sources", [])).lower()
+    parts = []
+    for sec in ("flash", "leadership"):
+        for it in data.get(sec, []) or []:
+            if not isinstance(it, dict):
+                continue
+            for s in it.get("sources", []) or []:
+                if isinstance(s, dict) and s.get("name"):
+                    parts.append(str(s["name"]))
+    for row in data.get("cn_portals", []) or []:
+        if isinstance(row, dict) and row.get("org"):
+            parts.append(str(row["org"]))
+    for row in data.get("us_statements", []) or []:
+        if isinstance(row, dict) and row.get("org"):
+            parts.append(str(row["org"]))
+    for row in data.get("western_monitor", []) or []:
+        if isinstance(row, dict) and row.get("source"):
+            parts.append(str(row["source"]))
+    cited = " ".join(parts).lower()
     rows, used = [], 0
     for name in SOURCES:
         pat = r"(?<![a-z0-9])" + re.escape(name.lower()) + r"(?![a-z0-9])"
@@ -572,21 +1047,24 @@ def render(data):
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     sidebar, used = render_sidebar(data)
     sh = data.get("source_health") or compute_source_health(data, 0)
-    sm = data.get("state_media", {})
+    sm = data.get("state_media", {}) or {}
     sm_html = "".join(f"<li>{e(b)}</li>" for b in sm.get("bullets", []))
     sm_temp = f'<div class="pull">{e(sm["temperature"])}</div>' if sm.get("temperature") else ""
     narr_items = "".join(
         f'<li><strong>{e(n.get("title"))}</strong> — {e(n.get("detail"))}</li>'
-        for n in sm.get("narratives", []) if n.get("title") or n.get("detail")
+        for n in sm.get("narratives", []) if isinstance(n, dict) and (n.get("title") or n.get("detail"))
     )
     sm_narr = f'<ul class="narratives">{narr_items}</ul>' if narr_items else ""
 
     cn_html, us_html, west_html, posture_html = render_monitors(data)
-    watch = "".join(f"<tr><td>{e(w.get('date'))}</td><td>{e(w.get('event'))}</td></tr>" for w in data.get("watchlist", []))
+    watch = "".join(
+        f"<tr><td>{e(w.get('date'))}</td><td>{e(w.get('event'))}</td></tr>"
+        for w in data.get("watchlist", []) if isinstance(w, dict)
+    )
     sug_raw = data.get("search_suggestions", "")
     sug_html = f'<div class="suggestions">{sug_raw}</div>' if sug_raw else ""
 
-    date_iso = data.get("date") or datetime.date.today().isoformat()
+    date_iso = data.get("date") or now_bjt().date().isoformat()
     date_fmt = datetime.date.fromisoformat(date_iso).strftime("%A %d %B %Y")
     meta = data.get("meta") or {}
     meta_line = (
@@ -665,7 +1143,7 @@ def main():
         data = json.loads((ROOT / "data" / "latest.json").read_text(encoding="utf-8"))
         write_site(data, ROOT / "docs", archive=True)
         return
-    today = datetime.date.today().isoformat()
+    today = now_bjt().date().isoformat()
     if "--force" not in args and "--draft" not in args and (ROOT / "docs" / "archive" / f"{today}.html").exists():
         print(f"Today's brief ({today}) already exists; nothing to do. Use --force to rebuild.")
         return
