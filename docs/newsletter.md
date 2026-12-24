@@ -1,37 +1,32 @@
 # Chancery Brief — Beijing, Thursday 24 December 2026
 
-**Phrase to watch:** 战略稳定 (Zhànlüè Wěnding) — Strategic stable / Strategic stability
-Frequently invoked in high-level readouts following G20 exchanges and trade dialogues, this term signifies Beijing’s preferred baseline for managing relations with Washington—implying that the U.S. must respect China's core red lines on technology and Taiwan to maintain overall bilateral equilibrium.
+**1. US and China Formalize Six-Month Trade Truce Extension**
+The Trump administration and the Chinese Ministry of Commerce officially confirmed a six-month extension of the U.S.-China trade truce under the Busan agreement framework through July 10, 2027. This update changes yesterday's baseline by locking in a formal six-month timeline instead of a short-term rollover, maintaining low tariff rates and easing rare earth restrictions temporarily.
+Sources: [Bloomberg](https://africa.businessinsider.com/local/markets/us-and-china-extend-trade-truce-by-six-months-as-beijings-trade-with-africa-heads/kv4kefp), [Treasury](https://www.nprillinois.org/2026-12-24/u-s-and-china-agree-to-extend-their-trade-truce-for-6-months)
 
-**1. US and China Extend Trade Truce by Six Months (美中延长贸易休战六个月)**
-US Treasury Secretary Scott Bessent and U.S. Trade Representative Jamieson Greer announced a joint six-month extension of the US-China trade truce, moving the Busan Agreement expiration date from January 10, 2027, to July 10, 2027. The extension freezes further tariff escalation and pauses bilateral rare earth export controls, though tech decoupling pressures persist as Congress advances chip export restrictions.
-_Why it matters:_ Averts an immediate near-term trade shock and grants both economies breathing room, though underlying semiconductor and technology decoupling risks remain acute.
-Sources: [Reuters](https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says), [Bloomberg](https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce)
+**2. US Congress Passes Export Controls Modernization Act of 2026**
+The U.S. Congress unanimously passed the Export Controls Modernization Act on December 21, codifying strict restrictions on advanced AI chips and remote cloud computing access for D:5 and Macau entities. Beijing has threatened countermeasures, warning that legislative curbs could trigger friction despite the executive trade truce.
+Sources: [Politico](https://www.sidley.com/en/insights/newsupdates/2026/12/congress-passes-new-ai-chip-export-controls-five-key-takeaways)
 
-**2. World Bank Upgrades China 2026 Growth Forecast to 4.5 Percent (世界银行调高2026年中国经济增长预期至4.5%)**
-The World Bank released its latest China Economic Update, raising the full-year 2026 GDP growth forecast to 4.5% based on resilient high-tech manufacturing and technology exports. However, the report cautions that sluggish domestic demand, a prolonged property correction, and soft household consumption will temper growth to 4.3% in 2027 and 4.2% in 2028.
-_Why it matters:_ External demand for high-tech goods has cushioned the economy, but structural consumption and fiscal reforms remain vital for long-term stabilization.
-Sources: [Xinhua](https://english.www.gov.cn/news/202612/22/content_WS6b29df2ec6d00ca5f9a0f133.html), [China Daily](https://www.chinadailyasia.com/article/644536)
+**3. Taiwan Coast Guard Protests Chinese Maritime Law Enforcement Operation**
+Taiwan's Coast Guard officially rejected and protested a Chinese maritime law enforcement operation east of Taiwan on December 24, characterizing it as an explicit attempt to unilaterally alter the cross-Strait status quo.
+Sources: [Taiwan MND](https://www.taiwannews.com.tw/news/6492575)
 
-**3. Wang Yi Chairs Seventh China-Central Asia Foreign Ministers Meeting (中国同中亚国家外长会晤在福建泉州举行)**
-Chinese Foreign Minister Wang Yi chaired the seventh China-Central Asia Foreign Ministers Meeting in Quanzhou, Fujian province, with counterparts from Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan, and Turkmenistan. Discussions centered on strengthening regional connectivity, trade facilitation, green minerals, and preparing the political foundation for the upcoming third China-Central Asia Summit.
-_Why it matters:_ Institutionalizes Beijing's expanding security and economic footprint across Central Asia ahead of next year's leader-level summit.
-Sources: [Xinhua](https://english.www.gov.cn/news/202612/22/content_WS6b29df2ec6d00ca5f9a0f133.html)
+**4. National Bureau of Statistics Reports Declining Means of Production Prices**
+The National Bureau of Statistics reported that prices fell across most surveyed critical production goods for mid-December 2026, with ferrous and nonferrous items such as electrolytic copper and aluminum ingots experiencing notable downward adjustments.
+Sources: [NBS](https://www.stats.gov.cn/english/PressRelease/202612/t20261223_1966147.html)
 
-**4. Wang Yi Delivers Remarks at World AI Cooperation Organization Plenary (王毅在世界人工智能合作组织理事会全体会议上的讲话)**
-Foreign Minister Wang Yi addressed the inaugural plenary session of the Council of the World Artificial Intelligence Cooperation Organization in Shanghai, calling for open, inclusive global AI governance. Wang urged nations to reject technological iron curtains and construct secure, controllable systems that support the Global South.
-_Why it matters:_ Highlights Beijing's ongoing campaign to position itself as an inclusive rule-maker for global AI governance in opposition to Western tech restrictions.
-Sources: [MFA](https://www.fmprc.gov.cn/eng/wjbzhd/202612/t20261219_12082985.html)
+**5. MFA Regular Press Conference Addresses Trade and Bilateral Relations**
+Foreign Ministry Spokesperson Guo Jiakun addressed bilateral trade developments during the December 24 press conference, stating that Beijing hopes Washington will work in the same direction to implement presidential common understandings while halting wrongful measures that harm Chinese interests.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261224_12085881.html)
 
-## The official voice
+**6. EU-China Trade and Regulatory Friction Persists Over Advanced Tech**
+Brussels continues to weigh defensive trade instruments and stricter oversight regarding Chinese electric vehicles and advanced tech imports, focusing on export volume management and artificial intelligence governance divergence.
+Sources: [SCMP](https://theedgemalaysia.com/node/829728)
 
-- Domestic media prominently featured the World Bank's upward revision of China's 2026 GDP growth to project economic resilience and confidence.
-- State outlets highlighted multilateral diplomatic outcomes such as the China-Central Asia Foreign Ministers' Meeting to demonstrate leadership within the Global South.
-- External English-language channels emphasized criticism of unilateral Western chip restrictions and technology curbs.
-
-_Domestic vs. external framing:_ Domestic channels focused on positive macroeconomic updates and regional cooperation milestones, while external channels targeted foreign technology export controls.
-
-_Temperature:_ Steady and assertive
+**7. Domestic Economic Headwinds Constrain Fourth-Quarter Performance**
+Macroeconomic updates note that while third-quarter 2026 GDP growth steadied at 4.5%, fourth-quarter performance continues to grapple with weak domestic consumption, an ongoing property correction, and subdued November retail sales growth of 0.5% year-on-year.
+Sources: [Bloomberg](https://www.bbvaresearch.com/en/publicaciones/china-economic-outlook-december-2026/)
 
 ## Calendar ahead
 
@@ -49,5 +44,6 @@ _Temperature:_ Steady and assertive
 - **January 10, 2027**: Expiration of the current U.S.-China tariff-capping agreement (Busan trade truce extension deadline).
 - **Jan 25**: Scheduled hearing on the proposed US Section 301 tariffs.
 - **July 10, 2027**: Newly extended expiration deadline for the U.S.-China Busan trade truce agreement.
+- **July 10, 2027**: Expiration date of the newly extended U.S.-China six-month trade truce (Busan agreement extension).
 
 _AI-generated and published without human review; verify critical items at the source._
