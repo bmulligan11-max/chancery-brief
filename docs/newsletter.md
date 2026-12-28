@@ -1,39 +1,35 @@
-# Chancery Brief — Beijing, Thursday 24 December 2026
+# Chancery Brief — Beijing, Monday 28 December 2026
 
-**1. US and China Formalize Six-Month Trade Truce Extension**
-The Trump administration and the Chinese Ministry of Commerce officially confirmed a six-month extension of the U.S.-China trade truce under the Busan agreement framework through July 10, 2027. This update changes yesterday's baseline by locking in a formal six-month timeline instead of a short-term rollover, maintaining low tariff rates and easing rare earth restrictions temporarily.
-Sources: [Bloomberg](https://africa.businessinsider.com/local/markets/us-and-china-extend-trade-truce-by-six-months-as-beijings-trade-with-africa-heads/kv4kefp), [Treasury](https://www.nprillinois.org/2026-12-24/u-s-and-china-agree-to-extend-their-trade-truce-for-6-months)
+**1. U.S. President Trump Permits Export Controls Modernization Act to Take Effect**
+President Donald Trump announced he will not officially sign the congressional export control package but will allow the bill to automatically become law on January 1, 2027, as he chooses neither to sign nor veto it within the constitutional window.
+Sources: [PBS](https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him), [Al Jazeera](https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china)
 
-**2. US Congress Passes Export Controls Modernization Act of 2026**
-The U.S. Congress unanimously passed the Export Controls Modernization Act on December 21, codifying strict restrictions on advanced AI chips and remote cloud computing access for D:5 and Macau entities. Beijing has threatened countermeasures, warning that legislative curbs could trigger friction despite the executive trade truce.
-Sources: [Politico](https://www.sidley.com/en/insights/newsupdates/2026/12/congress-passes-new-ai-chip-export-controls-five-key-takeaways)
+**2. Beijing Weighs Rare Earth Export Restrictions in Response to U.S. Chip Measures**
+Following President Trump's statements and U.S. semiconductor constraints, Reuters reported that Beijing’s Ministry of Commerce is weighing broad or outright export bans on critical rare-earth elements as a countermeasure.
+Sources: [Bloomberg](https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/)
 
-**3. Taiwan Coast Guard Protests Chinese Maritime Law Enforcement Operation**
-Taiwan's Coast Guard officially rejected and protested a Chinese maritime law enforcement operation east of Taiwan on December 24, characterizing it as an explicit attempt to unilaterally alter the cross-Strait status quo.
-Sources: [Taiwan MND](https://www.taiwannews.com.tw/news/6492575)
+**3. China Initiates Second Consecutive Maritime Law Enforcement Operation East of Taiwan**
+China has launched a second consecutive series of maritime law enforcement operations in waters east of Taiwan, explicitly linking the actions to opposition against regional boundary negotiations involving Japan and the Philippines.
+Sources: [The Defense Post](https://thedefensepost.com/2026/12/25/china-stages-second-maritime-law-enforcement-operation-east-of-taiwan/)
 
-**4. National Bureau of Statistics Reports Declining Means of Production Prices**
-The National Bureau of Statistics reported that prices fell across most surveyed critical production goods for mid-December 2026, with ferrous and nonferrous items such as electrolytic copper and aluminum ingots experiencing notable downward adjustments.
-Sources: [NBS](https://www.stats.gov.cn/english/PressRelease/202612/t20261223_1966147.html)
+**4. State Planners Target Industrial Overcapacity for Solar and Batteries in 2027**
+Economic ministries and state planners are drafting policy guidelines for 2027 to manage industrial overcapacity, focusing specifically on solar panel and lithium-ion battery manufacturing output capacities.
+Sources: [Mining.com](https://www.mining.com/web/china-plans-controls-for-solar-battery-output-capacity-in-2027/)
 
-**5. MFA Regular Press Conference Addresses Trade and Bilateral Relations**
-Foreign Ministry Spokesperson Guo Jiakun addressed bilateral trade developments during the December 24 press conference, stating that Beijing hopes Washington will work in the same direction to implement presidential common understandings while halting wrongful measures that harm Chinese interests.
-Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261224_12085881.html)
+**5. MFA Marks 10th Anniversary of Lancang-Mekong Cooperation**
+Foreign Ministry Spokesperson Guo Jiakun noted at a regular press conference that trade between China and the five Mekong nations has surpassed $500 billion, marking a 150% increase over a decade of Lancang-Mekong Cooperation.
+Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261225_12086533.html)
 
-**6. EU-China Trade and Regulatory Friction Persists Over Advanced Tech**
-Brussels continues to weigh defensive trade instruments and stricter oversight regarding Chinese electric vehicles and advanced tech imports, focusing on export volume management and artificial intelligence governance divergence.
-Sources: [SCMP](https://theedgemalaysia.com/node/829728)
-
-**7. Domestic Economic Headwinds Constrain Fourth-Quarter Performance**
-Macroeconomic updates note that while third-quarter 2026 GDP growth steadied at 4.5%, fourth-quarter performance continues to grapple with weak domestic consumption, an ongoing property correction, and subdued November retail sales growth of 0.5% year-on-year.
-Sources: [Bloomberg](https://www.bbvaresearch.com/en/publicaciones/china-economic-outlook-december-2026/)
+**6. EU-China Trade Friction Persists Over Industrial Overcapacity and Trade Surplus**
+European business lobbies and member-state capitals remain focused on China's expanding trade surplus, with firms caught between Washington compliance pressures and Beijing retaliatory risks as officials weigh defensive measures.
+Sources: [Bloomberg](https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/)
 
 ## Calendar ahead
 
-- **December 27–29, 2026**: Premier Li Qiang and Thai Prime Minister Anutin Charnvirakul co-chair the 5th Lancang-Mekong Cooperation Leaders' Meeting in Guilin, Guangxi.
 - **Dec 29**: MOFCOM and GAC export controls on certain legged robots and related technologies take effect.
 - **Dec 31**: US-China tariff exclusions and China's exclusion process are referenced through this date in US and Chinese notices.
 - **Dec 31**: Expected unveiling of the EU's new trade defence instrument before end of year, as sought by Paris and Berlin.
+- **January 1, 2027**: Statutory deadline for the Export Controls Modernization Act of 2026 to automatically take effect.
 - **Jan 5**: Public comment closes on the proposed US Section 301 tariffs.
 - **Jan 9**: US Section 301 product exclusions on Chinese goods expire unless extended.
 - **Jan 10**: MOFCOM suspensions of rare-earth export controls and the 16-entity export control measures lapse unless extended.
@@ -45,5 +41,6 @@ Sources: [Bloomberg](https://www.bbvaresearch.com/en/publicaciones/china-economi
 - **Jan 25**: Scheduled hearing on the proposed US Section 301 tariffs.
 - **July 10, 2027**: Newly extended expiration deadline for the U.S.-China Busan trade truce agreement.
 - **July 10, 2027**: Expiration date of the newly extended U.S.-China six-month trade truce (Busan agreement extension).
+- **July 10, 2027**: Expiration date of the extended U.S.-China trade truce (Busan Agreement extension).
 
 _AI-generated and published without human review; verify critical items at the source._

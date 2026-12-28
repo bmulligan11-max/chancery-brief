@@ -2,216 +2,187 @@
   "flash": [
     {
       "level": "high",
-      "title": "US and China Formalize Six-Month Trade Truce Extension",
-      "body": "The Trump administration and the Chinese Ministry of Commerce officially confirmed a six-month extension of the U.S.-China trade truce under the Busan agreement framework through July 10, 2027. This update changes yesterday's baseline by locking in a formal six-month timeline instead of a short-term rollover, maintaining low tariff rates and easing rare earth restrictions temporarily.",
+      "title": "U.S. President Trump Permits Export Controls Modernization Act to Take Effect",
+      "body": "President Donald Trump announced he will not officially sign the congressional export control package but will allow the bill to automatically become law on January 1, 2027, as he chooses neither to sign nor veto it within the constitutional window.",
       "tags": [
-        "US-China",
-        "Trade Truce",
-        "MOFCOM"
+        "Semiconductors",
+        "Export Controls",
+        "US-China"
       ],
       "sources": [
         {
-          "name": "Bloomberg",
-          "url": "https://africa.businessinsider.com/local/markets/us-and-china-extend-trade-truce-by-six-months-as-beijings-trade-with-africa-heads/kv4kefp"
+          "name": "PBS",
+          "url": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him"
         },
         {
-          "name": "Treasury",
-          "url": "https://www.nprillinois.org/2026-12-24/u-s-and-china-agree-to-extend-their-trade-truce-for-6-months"
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china"
         }
       ]
     },
     {
       "level": "high",
-      "title": "US Congress Passes Export Controls Modernization Act of 2026",
-      "body": "The U.S. Congress unanimously passed the Export Controls Modernization Act on December 21, codifying strict restrictions on advanced AI chips and remote cloud computing access for D:5 and Macau entities. Beijing has threatened countermeasures, warning that legislative curbs could trigger friction despite the executive trade truce.",
+      "title": "Beijing Weighs Rare Earth Export Restrictions in Response to U.S. Chip Measures",
+      "body": "Following President Trump's statements and U.S. semiconductor constraints, Reuters reported that Beijing’s Ministry of Commerce is weighing broad or outright export bans on critical rare-earth elements as a countermeasure.",
       "tags": [
-        "Export Controls",
-        "Technology",
-        "Sanctions"
-      ],
-      "sources": [
-        {
-          "name": "Politico",
-          "url": "https://www.sidley.com/en/insights/newsupdates/2026/12/congress-passes-new-ai-chip-export-controls-five-key-takeaways"
-        }
-      ]
-    },
-    {
-      "level": "moderate",
-      "title": "Taiwan Coast Guard Protests Chinese Maritime Law Enforcement Operation",
-      "body": "Taiwan's Coast Guard officially rejected and protested a Chinese maritime law enforcement operation east of Taiwan on December 24, characterizing it as an explicit attempt to unilaterally alter the cross-Strait status quo.",
-      "tags": [
-        "Taiwan",
-        "Maritime Security",
-        "Cross-Strait"
-      ],
-      "sources": [
-        {
-          "name": "Taiwan MND",
-          "url": "https://www.taiwannews.com.tw/news/6492575"
-        }
-      ]
-    },
-    {
-      "level": "moderate",
-      "title": "National Bureau of Statistics Reports Declining Means of Production Prices",
-      "body": "The National Bureau of Statistics reported that prices fell across most surveyed critical production goods for mid-December 2026, with ferrous and nonferrous items such as electrolytic copper and aluminum ingots experiencing notable downward adjustments.",
-      "tags": [
-        "NBS",
-        "Economy",
-        "Industrial Pricing"
-      ],
-      "sources": [
-        {
-          "name": "NBS",
-          "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261223_1966147.html"
-        }
-      ]
-    },
-    {
-      "level": "routine",
-      "title": "MFA Regular Press Conference Addresses Trade and Bilateral Relations",
-      "body": "Foreign Ministry Spokesperson Guo Jiakun addressed bilateral trade developments during the December 24 press conference, stating that Beijing hopes Washington will work in the same direction to implement presidential common understandings while halting wrongful measures that harm Chinese interests.",
-      "tags": [
-        "MFA",
-        "Foreign Policy",
-        "US-China"
-      ],
-      "sources": [
-        {
-          "name": "MFA",
-          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261224_12085881.html"
-        }
-      ]
-    },
-    {
-      "level": "routine",
-      "title": "EU-China Trade and Regulatory Friction Persists Over Advanced Tech",
-      "body": "Brussels continues to weigh defensive trade instruments and stricter oversight regarding Chinese electric vehicles and advanced tech imports, focusing on export volume management and artificial intelligence governance divergence.",
-      "tags": [
-        "EU-China",
-        "Trade",
-        "Technology"
-      ],
-      "sources": [
-        {
-          "name": "SCMP",
-          "url": "https://theedgemalaysia.com/node/829728"
-        }
-      ]
-    },
-    {
-      "level": "routine",
-      "title": "Domestic Economic Headwinds Constrain Fourth-Quarter Performance",
-      "body": "Macroeconomic updates note that while third-quarter 2026 GDP growth steadied at 4.5%, fourth-quarter performance continues to grapple with weak domestic consumption, an ongoing property correction, and subdued November retail sales growth of 0.5% year-on-year.",
-      "tags": [
-        "Economy",
-        "GDP",
-        "Retail Sales"
+        "Rare Earths",
+        "MOFCOM",
+        "Trade Retaliation"
       ],
       "sources": [
         {
           "name": "Bloomberg",
-          "url": "https://www.bbvaresearch.com/en/publicaciones/china-economic-outlook-december-2026/"
+          "url": "https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "China Initiates Second Consecutive Maritime Law Enforcement Operation East of Taiwan",
+      "body": "China has launched a second consecutive series of maritime law enforcement operations in waters east of Taiwan, explicitly linking the actions to opposition against regional boundary negotiations involving Japan and the Philippines.",
+      "tags": [
+        "Taiwan",
+        "Maritime Security",
+        "Gray Zone"
+      ],
+      "sources": [
+        {
+          "name": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/25/china-stages-second-maritime-law-enforcement-operation-east-of-taiwan/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "State Planners Target Industrial Overcapacity for Solar and Batteries in 2027",
+      "body": "Economic ministries and state planners are drafting policy guidelines for 2027 to manage industrial overcapacity, focusing specifically on solar panel and lithium-ion battery manufacturing output capacities.",
+      "tags": [
+        "Overcapacity",
+        "Solar",
+        "Batteries",
+        "Economic Planning"
+      ],
+      "sources": [
+        {
+          "name": "Mining.com",
+          "url": "https://www.mining.com/web/china-plans-controls-for-solar-battery-output-capacity-in-2027/"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "MFA Marks 10th Anniversary of Lancang-Mekong Cooperation",
+      "body": "Foreign Ministry Spokesperson Guo Jiakun noted at a regular press conference that trade between China and the five Mekong nations has surpassed $500 billion, marking a 150% increase over a decade of Lancang-Mekong Cooperation.",
+      "tags": [
+        "MFA",
+        "Lancang-Mekong",
+        "Regional Diplomacy"
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261225_12086533.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "EU-China Trade Friction Persists Over Industrial Overcapacity and Trade Surplus",
+      "body": "European business lobbies and member-state capitals remain focused on China's expanding trade surplus, with firms caught between Washington compliance pressures and Beijing retaliatory risks as officials weigh defensive measures.",
+      "tags": [
+        "EU-China",
+        "Trade Friction",
+        "Surplus"
+      ],
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/"
         }
       ]
     }
   ],
   "leadership": [
     {
-      "title": "Policy document: Background frameworks on global AI governance and human rights action plans",
-      "tier": "doc",
+      "title": "MFA Regular Press Conference on Foreign Policy and Trade",
+      "tier": "key",
+      "date": "December 25, 2026",
       "bullets": [
-        "No major new State Council Information Office white papers were formally released or published between December 20 and December 24, 2026.",
-        "Background policy documents remain anchored by previously issued frameworks concerning global AI governance and human rights action plans."
+        "Spokesperson Guo Jiakun addressed the 10th anniversary of the Lancang-Mekong Cooperation, highlighting trade exceeding $500 billion.",
+        "Warned that U.S. chip legislation would represent a serious departure from presidential understandings and economic consultations, severely jeopardizing bilateral ties."
       ],
       "sources": [
         {
           "name": "MFA",
-          "url": "https://www.fmprc.gov.cn/eng/wjbzhd/202612/t20261219_12082985.html"
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261225_12086533.html"
         }
       ]
     }
   ],
   "state_media": {
     "bullets": [
-      "State media highlights China's commitment to multilateral trade stability, mutually beneficial Global South partnerships with African and Central Asian states, and technological self-reliance.",
-      "Outlets frame the extended U.S.-China trade truce as a pragmatic outcome while sharply criticizing unilateral U.S. legislative actions on semiconductor export controls."
+      "State media outlets including People's Daily, Xinhua, and Global Times emphasize strategic resolve against U.S. trade pressure.",
+      "Portray U.S. legislative actions as unilateral weaponization of trade and economic coercion.",
+      "Highlight Beijing's readiness to execute firm countermeasures while projecting China as a stable anchor for Global South development."
     ],
-    "temperature": "State media coverage blends guarded optimism over the extended trade truce with stern criticism of U.S. legislative semiconductor restrictions and resolute defense of territorial claims.",
+    "temperature": "Firm and defiant, framing foreign trade restrictions as unilateral coercion while highlighting domestic industrial resilience and Global South partnerships.",
     "narratives": [
       {
-        "title": "Multilateral Trade Stability",
-        "detail": "Emphasizing China's ongoing dedication to stable international commerce, multilateral engagement, and expanding economic ties with Global South partners."
+        "title": "Weaponization of Trade",
+        "detail": "Framing Washington's advanced semiconductor export controls as a destructive departure from prior understandings that harms global trade."
       },
       {
-        "title": "Technological Self-Reliance",
-        "detail": "Framing domestic tech and robotics market growth as proof of resilience against U.S. technological decoupling and unilateral export curbs."
+        "title": "Anchor of Stability",
+        "detail": "Promoting multilateral frameworks across Southeast Asia and Central Asia as evidence of China's reliable leadership in the Global South."
       }
     ]
   },
   "posture": {
-    "temperature": "Beijing maintains a dual posture of welcoming economic channels with Washington while preparing countermeasures against technological decoupling and enforcing territorial sovereignty.",
+    "temperature": "Confrontational on tech controls, cooperative on regional supply chains, and resolute on retaliatory options.",
     "positions": [
       {
-        "title": "Economic Pragmatism",
-        "detail": "Willingness to extend bilateral trade truces and engage constructively provided Washington halts measures that harm Chinese core interests."
+        "title": "Bilateral Economic Responsibility",
+        "detail": "Maintains that Washington bears full responsibility for any breakdown in economic cooperative frameworks resulting from advanced tech restrictions."
       },
       {
-        "title": "Sovereignty Defense",
-        "detail": "Firm resolve to counter perceived collusion between Taipei and external actors through maritime law enforcement and regional military readiness."
+        "title": "Extraterritorial Warning",
+        "detail": "Continues warning European and Asian partners against adopting extraterritorial export restrictions that undermine multilateral trade rules."
       }
     ]
   },
   "cn_portals": [
     {
-      "org": "NBS",
-      "title": "Market Prices of Important Means of Production in Circulation, December 11-20, 2026",
-      "date": "December 24, 2026",
-      "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261223_1966147.html"
+      "org": "Ministry of Foreign Affairs",
+      "title": "Foreign Ministry Spokesperson Guo Jiakun's Regular Press Conference",
+      "date": "December 25, 2026",
+      "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261225_12086533.html"
     }
   ],
   "us_statements": [
     {
-      "org": "Treasury",
-      "title": "U.S. and China Agree to Extend Trade Truce for Six Months through July 2027",
-      "date": "December 23, 2026",
+      "org": "White House",
+      "title": "Statement on Export Controls Modernization Act of 2026",
+      "date": "December 27, 2026",
       "signal": "RELEVANT",
-      "url": "https://www.nprillinois.org/2026-12-24/u-s-and-china-agree-to-extend-their-trade-truce-for-6-months"
+      "url": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him"
     }
   ],
   "western_monitor": [
     {
-      "source": "Bloomberg",
-      "desk": "Asia Finance/Markets",
-      "title": "US and China Agree to Extend Trade Truce by Another Six Months",
-      "date": "December 23, 2026",
-      "url": "https://africa.businessinsider.com/local/markets/us-and-china-extend-trade-truce-by-six-months-as-beijings-trade-with-africa-heads/kv4kefp"
+      "source": "Reuters",
+      "desk": "Beijing/Washington",
+      "title": "China weighs broader rare earth export curbs in showdown over U.S. chip bill, sources say",
+      "date": "December 23-25, 2026",
+      "url": "https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/"
     }
   ],
   "markets": [
     {
-      "name": "Shanghai Composite Index",
-      "value": "Edged down near multi-month lows",
-      "delta": -0.1
-    },
-    {
-      "name": "CSI 300 Index",
-      "value": "Slipped by midday",
-      "delta": -0.2
-    },
-    {
-      "name": "Hang Seng Index",
-      "value": "Up in morning trade",
-      "delta": 0.4
+      "name": "Chinese Equity Markets (Chipmakers)",
+      "value": "Downward pressure due to U.S. export controls"
     }
   ],
   "watchlist": [
-    {
-      "date": "December 27–29, 2026",
-      "event": "Premier Li Qiang and Thai Prime Minister Anutin Charnvirakul co-chair the 5th Lancang-Mekong Cooperation Leaders' Meeting in Guilin, Guangxi.",
-      "iso_date": "2026-12-27"
-    },
     {
       "date": "Dec 29",
       "event": "MOFCOM and GAC export controls on certain legged robots and related technologies take effect.",
@@ -226,6 +197,11 @@
       "date": "Dec 31",
       "event": "Expected unveiling of the EU's new trade defence instrument before end of year, as sought by Paris and Berlin.",
       "iso_date": "2026-12-31"
+    },
+    {
+      "date": "January 1, 2027",
+      "event": "Statutory deadline for the Export Controls Modernization Act of 2026 to automatically take effect.",
+      "iso_date": "2027-01-01"
     },
     {
       "date": "Jan 5",
@@ -281,54 +257,67 @@
       "date": "July 10, 2027",
       "event": "Expiration date of the newly extended U.S.-China six-month trade truce (Busan agreement extension).",
       "iso_date": "2027-07-10"
+    },
+    {
+      "date": "July 10, 2027",
+      "event": "Expiration date of the extended U.S.-China trade truce (Busan Agreement extension).",
+      "iso_date": "2027-07-10"
     }
   ],
-  "notes": "Verified sources and grounded research notes utilized exclusively for today's brief.",
+  "notes": "Exact real-time quantitative figures for major indices were unavailable due to weekend market closures and holiday schedules as of Monday, December 28, 2026.",
   "source_health": {
-    "retrieved_pages": 17,
-    "cn_mentions": 4,
-    "us_mentions": 6,
+    "retrieved_pages": 15,
+    "cn_mentions": 2,
+    "us_mentions": 3,
     "counts": [
       {
         "name": "Bloomberg",
-        "count": 3
+        "count": 2
       },
       {
         "name": "MFA",
         "count": 2
       },
       {
-        "name": "NBS",
-        "count": 2
-      },
-      {
-        "name": "Treasury",
-        "count": 2
-      },
-      {
-        "name": "Politico",
+        "name": "Al Jazeera",
         "count": 1
       },
       {
-        "name": "SCMP",
+        "name": "Mining.com",
         "count": 1
       },
       {
-        "name": "Taiwan MND",
+        "name": "Ministry of Foreign Affairs",
+        "count": 1
+      },
+      {
+        "name": "PBS",
+        "count": 1
+      },
+      {
+        "name": "Reuters",
+        "count": 1
+      },
+      {
+        "name": "The Defense Post",
+        "count": 1
+      },
+      {
+        "name": "White House",
         "count": 1
       }
     ]
   },
-  "search_suggestions": "<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n<a class=\"chip\" href=\"https://www.google.com/search?q=Taiwan+Strait+regional+security+China+December+2026&client=app-vertex-grounding&safesearch=active\">Taiwan Strait regional security China December 2026</a>\n<a class=\"chip\" href=\"https://www.google.com/search?q=China+economy+market+quotes+December+2026&client=app-vertex-grounding&safesearch=active\">China economy market quotes December 2026</a>\n<a class=\"chip\" href=\"https://www.google.com/search?q=China+Ministry+of+Foreign+Affairs+December+2026&client=app-vertex-grounding&safesearch=active\">China Ministry of Foreign Affairs December 2026</a>\n<a class=\"chip\" href=\"https://www.google.com/search?q=China+US+trade+export+controls+December+2026&client=app-vertex-grounding&safesearch=active\">China US trade export controls December 2026</a>\n  </div>\n</div>",
+  "search_suggestions": "<style>\n.container {\n  align-items: center;\n  border-radius: 8px;\n  display: flex;\n  font-family: Google Sans, Roboto, sans-serif;\n  font-size: 14px;\n  line-height: 20px;\n  padding: 8px 12px;\n}\n.chip {\n  display: inline-block;\n  border: solid 1px;\n  border-radius: 16px;\n  min-width: 14px;\n  padding: 5px 16px;\n  text-align: center;\n  user-select: none;\n  margin: 0 8px;\n  -webkit-tap-highlight-color: transparent;\n}\n.carousel {\n  overflow: auto;\n  scrollbar-width: none;\n  white-space: nowrap;\n  margin-right: -12px;\n}\n.headline {\n  display: flex;\n  margin-right: 4px;\n}\n.gradient-container {\n  position: relative;\n}\n.gradient {\n  position: absolute;\n  transform: translate(3px, -9px);\n  height: 36px;\n  width: 9px;\n}\n@media (prefers-color-scheme: light) {\n  .container {\n    background-color: #fafafa;\n    box-shadow: 0 0 0 1px #0000000f;\n  }\n  .headline-label {\n    color: #1f1f1f;\n  }\n  .chip {\n    background-color: #ffffff;\n    border-color: #d2d2d2;\n    color: #5e5e5e;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #f2f2f2;\n  }\n  .chip:focus {\n    background-color: #f2f2f2;\n  }\n  .chip:active {\n    background-color: #d8d8d8;\n    border-color: #b6b6b6;\n  }\n  .logo-dark {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #fafafa 15%, #fafafa00 100%);\n  }\n}\n@media (prefers-color-scheme: dark) {\n  .container {\n    background-color: #1f1f1f;\n    box-shadow: 0 0 0 1px #ffffff26;\n  }\n  .headline-label {\n    color: #fff;\n  }\n  .chip {\n    background-color: #2c2c2c;\n    border-color: #3c4043;\n    color: #fff;\n    text-decoration: none;\n  }\n  .chip:hover {\n    background-color: #353536;\n  }\n  .chip:focus {\n    background-color: #353536;\n  }\n  .chip:active {\n    background-color: #464849;\n    border-color: #53575b;\n  }\n  .logo-light {\n    display: none;\n  }\n  .gradient {\n    background: linear-gradient(90deg, #1f1f1f 15%, #1f1f1f00 100%);\n  }\n}\n</style>\n<div class=\"container\">\n  <div class=\"headline\">\n    <svg class=\"logo-light\" width=\"18\" height=\"18\" viewBox=\"9 9 35 35\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M42.8622 27.0064C42.8622 25.7839 42.7525 24.6084 42.5487 23.4799H26.3109V30.1568H35.5897C35.1821 32.3041 33.9596 34.1222 32.1258 35.3448V39.6864H37.7213C40.9814 36.677 42.8622 32.2571 42.8622 27.0064V27.0064Z\" fill=\"#4285F4\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 43.8555C30.9659 43.8555 34.8687 42.3195 37.7213 39.6863L32.1258 35.3447C30.5898 36.3792 28.6306 37.0061 26.3109 37.0061C21.8282 37.0061 18.0195 33.9811 16.6559 29.906H10.9194V34.3573C13.7563 39.9841 19.5712 43.8555 26.3109 43.8555V43.8555Z\" fill=\"#34A853\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.6559 29.8904C16.3111 28.8559 16.1074 27.7588 16.1074 26.6146C16.1074 25.4704 16.3111 24.3733 16.6559 23.3388V18.8875H10.9194C9.74388 21.2072 9.06992 23.8247 9.06992 26.6146C9.06992 29.4045 9.74388 32.022 10.9194 34.3417L15.3864 30.8621L16.6559 29.8904V29.8904Z\" fill=\"#FBBC05\"/>\n      <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M26.3109 16.2386C28.85 16.2386 31.107 17.1164 32.9095 18.8091L37.8466 13.8719C34.853 11.082 30.9659 9.3736 26.3109 9.3736C19.5712 9.3736 13.7563 13.245 10.9194 18.8875L16.6559 23.3388C18.0195 19.2636 21.8282 16.2386 26.3109 16.2386V16.2386Z\" fill=\"#EA4335\"/>\n    </svg>\n    <svg class=\"logo-dark\" width=\"18\" height=\"18\" viewBox=\"0 0 48 48\" xmlns=\"http://www.w3.org/2000/svg\">\n      <circle cx=\"24\" cy=\"23\" fill=\"#FFF\" r=\"22\"/>\n      <path d=\"M33.76 34.26c2.75-2.56 4.49-6.37 4.49-11.26 0-.89-.08-1.84-.29-3H24.01v5.99h8.03c-.4 2.02-1.5 3.56-3.07 4.56v.75l3.91 2.97h.88z\" fill=\"#4285F4\"/>\n      <path d=\"M15.58 25.77A8.845 8.845 0 0 0 24 31.86c1.92 0 3.62-.46 4.97-1.31l4.79 3.71C31.14 36.7 27.65 38 24 38c-5.93 0-11.01-3.4-13.45-8.36l.17-1.01 4.06-2.85h.8z\" fill=\"#34A853\"/>\n      <path d=\"M15.59 20.21a8.864 8.864 0 0 0 0 5.58l-5.03 3.86c-.98-2-1.53-4.25-1.53-6.64 0-2.39.55-4.64 1.53-6.64l1-.22 3.81 2.98.22 1.08z\" fill=\"#FBBC05\"/>\n      <path d=\"M24 14.14c2.11 0 4.02.75 5.52 1.98l4.36-4.36C31.22 9.43 27.81 8 24 8c-5.93 0-11.01 3.4-13.45 8.36l5.03 3.85A8.86 8.86 0 0 1 24 14.14z\" fill=\"#EA4335\"/>\n    </svg>\n    <div class=\"gradient-container\"><div class=\"gradient\"></div></div>\n  </div>\n  <div class=\"carousel\">\n<a class=\"chip\" href=\"https://www.google.com/search?q=China+economy+news+December+2026+Reuters+Bloomberg&client=app-vertex-grounding&safesearch=active\">China economy news December 2026 Reuters Bloomberg</a>\n<a class=\"chip\" href=\"https://www.google.com/search?q=China+Ministry+of+Foreign+Affairs+press+conference+December+2026&client=app-vertex-grounding&safesearch=active\">China Ministry of Foreign Affairs press conference December 2026</a>\n<a class=\"chip\" href=\"https://www.google.com/search?q=US+China+trade+export+controls+December+2026&client=app-vertex-grounding&safesearch=active\">US China trade export controls December 2026</a>\n<a class=\"chip\" href=\"https://www.google.com/search?q=Taiwan+Strait+military+security+December+2026&client=app-vertex-grounding&safesearch=active\">Taiwan Strait military security December 2026</a>\n  </div>\n</div>",
   "post": "Beijing",
-  "date": "2026-12-24",
-  "generated": "2026-12-24 23:31 BJT",
+  "date": "2026-12-28",
+  "generated": "2026-12-28 10:17 BJT",
   "meta": {
     "model": "gemini-3.5-flash-lite",
-    "retrieved_pages": 17,
+    "retrieved_pages": 15,
     "searches": 4,
-    "tokens_in": 3775,
-    "tokens_out": 4315,
+    "tokens_in": 3664,
+    "tokens_out": 4002,
     "tokens_thinking": 0
   }
 }
