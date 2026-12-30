@@ -1408,12 +1408,18 @@ def _editions(current=None, include_current=False):
     return [(d, by_date[d]) for d in sorted(by_date, reverse=True)]
 
 
-def _aux_page(title, heading, body_html):
+def _aux_page(title, heading, body_html, path="", description=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-<meta name="description" content="Chancery Brief: a weekday political and economic brief on China for missions and policy readers.">
+<meta name="description" content="{e(description or 'Chancery Brief: a weekday political and economic brief on China for missions and policy readers.')}">
+<link rel="canonical" href="{SITE_URL}/{path}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Chancery Brief">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description or 'Weekday political and economic brief on China for missions and policy readers.')}">
+<meta property="og:url" content="{SITE_URL}/{path}">
+<meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="Chancery Brief" href="{SITE_URL}/feed.xml">
 <link rel="icon" type="image/svg+xml" href="{SITE_URL}/favicon.svg">
 <style>:root{{--bg:#f6f1e7;--panel:#fffdf8;--ink:#1d2433;--mute:#6a6f7c;--line:#ddd5c4;--acc:#0b5d5e;--acc2:#a4571b}}
@@ -1431,10 +1437,129 @@ td.dt{{white-space:nowrap;color:var(--acc2);font-weight:600}} .via{{font:12px sy
 footer{{font:12px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}}</style></head>
 <body><header class="top"><div class="eyebrow">Beijing · Daily brief</div><h1>Chancery Brief</h1>
 <p class="tag">Political and economic developments in China, for missions and policy readers</p></header>
-<nav class="nav"><a href="{SITE_URL}/">Latest brief</a><a href="{SITE_URL}/archive/">Archive</a><a href="{SITE_URL}/leadership.html">Leadership</a><a href="{SITE_URL}/about.html">About &amp; method</a><a href="{SITE_URL}/feed.xml">RSS</a><a href="{SITE_URL}/#subscribe">Subscribe</a></nav>
+<nav class="nav"><a href="{SITE_URL}/">Latest brief</a><a href="{SITE_URL}/archive/">Archive</a><a href="{SITE_URL}/leadership.html">Leadership</a><a href="{SITE_URL}/rare-earths.html">Rare earths</a><a href="{SITE_URL}/export-controls.html">Export controls</a><a href="{SITE_URL}/about.html">About &amp; method</a><a href="{SITE_URL}/feed.xml">RSS</a><a href="{SITE_URL}/#subscribe">Subscribe</a></nav>
 <main><h2>{e(heading)}</h2>{body_html}
 <footer>AI-generated and published automatically without human review; verify critical items at the source.</footer>
 </main></body></html>"""
+
+
+# --- Topic dossiers: regenerated each edition from the archive JSON ---
+DOSSIERS = [
+    {
+        "file": "rare-earths.html",
+        "title": "China rare earth export controls — timeline | Chancery Brief",
+        "heading": "China rare earth export controls: timeline",
+        "description": "Timeline of China's rare-earth export controls and suspensions, key actors and upcoming deadlines, updated each weekday from Chancery Brief editions.",
+        "intro": "China's rare-earth export controls are Beijing's principal counter-lever in the "
+                 "technology contest with Washington: licensing requirements and suspensions are "
+                 "tightened or eased in step with US semiconductor measures and trade-truce deadlines. "
+                 "This page tracks what Chancery Brief has reported, edition by edition, with sources.",
+        "keywords": ["rare earth", "rare-earth"],
+        "actors": [
+            ("MOFCOM (Ministry of Commerce)", "Issues and suspends rare-earth export-control measures; licensing authority."),
+            ("General Administration of Customs (GAC)", "Enforces controls at the border alongside MOFCOM."),
+            ("MFA", "Frames controls publicly as lawful, non-discriminatory export management."),
+            ("US BIS / Congress", "US chip controls are the measures Beijing's curbs answer."),
+            ("EU institutions & member states", "Major downstream consumers seeking supply assurances."),
+        ],
+        "watch": ["Whether MOFCOM suspensions lapse or are extended at each truce deadline",
+                  "Licensing pace for magnet/oxide shipments to US, EU and Japanese buyers",
+                  "Any move from licensing to outright bans on specific elements or end-users"],
+    },
+    {
+        "file": "export-controls.html",
+        "title": "US–China export controls — timeline | Chancery Brief",
+        "heading": "US–China export controls: timeline",
+        "description": "Timeline of US and Chinese export controls on chips, AI technology and dual-use goods, key actors and upcoming deadlines, updated each weekday.",
+        "intro": "Export controls are now the central instrument of US–China technology competition: "
+                 "Washington restricts advanced AI chips, tools and cloud access; Beijing answers with "
+                 "its own dual-use lists and countermeasure threats. This page tracks both sides, "
+                 "edition by edition, with sources.",
+        "keywords": ["export control", "export-control", "chip curbs", "affiliates rule"],
+        "actors": [
+            ("US Bureau of Industry and Security (BIS)", "Administers US export controls, entity lists and the affiliates rule."),
+            ("US Congress", "Legislates chip/AI restrictions (e.g. Export Controls Modernization Act)."),
+            ("MOFCOM + GAC", "Issue China's dual-use export-control lists and licensing rules."),
+            ("MFA", "Protests US measures; warns of countermeasures."),
+            ("Netherlands / EU / Japan", "Allied controls on lithography and semiconductor equipment."),
+        ],
+        "watch": ["Effective dates and implementing rules for new US legislation",
+                  "Affiliates-rule and trade-truce expiry/extension decisions",
+                  "Additions to China's dual-use list and Beijing countermeasures",
+                  "Licensing decisions for advanced AI chips and data-centre operators"],
+    },
+]
+
+
+def _dossier_items(editions, keywords):
+    """Archive items matching a dossier, newest first, deduplicated by title."""
+    seen, out = set(), []
+    for date_iso, d in editions:
+        for sec in ("flash", "leadership", "posture"):
+            for it in d.get(sec, []) or []:
+                if not isinstance(it, dict):
+                    continue
+                title = (it.get("title") or "").strip()
+                body = (it.get("body") or "").strip()
+                if not title or title.lower() in seen:
+                    continue
+                if any(k in (title + " " + body).lower() for k in keywords):
+                    seen.add(title.lower())
+                    out.append((date_iso, title, body, it.get("sources") or []))
+    return out
+
+
+def _dossier_watch(editions, keywords):
+    """Upcoming watchlist entries matching a dossier, from the latest edition."""
+    if not editions:
+        return []
+    rows, seen = [], set()
+    for w in editions[0][1].get("watchlist", []) or []:
+        ev = (w.get("event") or "").strip()
+        if ev and ev.lower() not in seen and any(k in ev.lower() for k in keywords):
+            seen.add(ev.lower())
+            rows.append((w.get("date", ""), ev))
+    return rows
+
+
+def write_dossiers(outdir, editions):
+    subscribe = (
+        '<h2>Subscribe</h2><p>Get the brief by email, free, Monday to Friday by 06:30 '
+        'Beijing time. Unsubscribe anytime.</p>'
+        '<form action="https://buttondown.com/api/emails/embed-subscribe/chancerybrief" method="post">'
+        '<label for="bd-email">Email address</label> '
+        '<input type="email" name="email" id="bd-email" placeholder="you@example.org" required> '
+        '<input type="hidden" name="embed" value="1"><button type="submit">Subscribe</button></form>')
+    for cfg in DOSSIERS:
+        items = _dossier_items(editions, cfg["keywords"])
+        latest = items[0] if items else None
+        body = f"<p>{e(cfg['intro'])}</p>"
+        if latest:
+            body += (f"<h2>Latest development</h2><p><strong>{e(latest[0])} — {e(latest[1])}.</strong> "
+                     f"{e(latest[2])}</p>")
+        body += "<h2>Timeline (from Chancery Brief editions)</h2><table>"
+        for date_iso, title, text, sources in items:
+            src = " · ".join(
+                f'<a href="{e(s.get("url"))}">{e(canon_source(s.get("name")))}</a>'
+                for s in sources if isinstance(s, dict) and s.get("url"))
+            body += (f'<tr><td class="dt"><a href="{SITE_URL}/archive/{date_iso}.html">{date_iso}</a></td>'
+                     f'<td><strong>{e(title)}</strong><div>{e(text)}</div>'
+                     + (f'<div class="via">Sources: {src}</div>' if src else "") + "</td></tr>")
+        body += "</table>"
+        body += "<h2>Key actors</h2><table>" + "".join(
+            f'<tr><td class="dt">{e(a)}</td><td>{e(r)}</td></tr>' for a, r in cfg["actors"]) + "</table>"
+        watch = _dossier_watch(editions, cfg["keywords"])
+        body += "<h2>Watch next</h2>"
+        if watch:
+            body += "<table>" + "".join(
+                f'<tr><td class="dt">{e(dt)}</td><td>{e(ev)}</td></tr>' for dt, ev in watch) + "</table>"
+        body += "<ul>" + "".join(f"<li>{e(w)}</li>" for w in cfg["watch"]) + "</ul>"
+        body += ('<p class="via">Compiled automatically from Chancery Brief editions; '
+                 'verify consequential claims against the linked sources.</p>' + subscribe)
+        (outdir / cfg["file"]).write_text(
+            _aux_page(cfg["title"], cfg["heading"], body,
+                      path=cfg["file"], description=cfg["description"]),
+            encoding="utf-8")
 
 
 def write_auxiliary(outdir, current=None, include_current=False):
@@ -1480,7 +1605,9 @@ def write_auxiliary(outdir, current=None, include_current=False):
             "url": f"{date_iso}.html",
         })
     archive_body = (f'<p>Every edition, newest first. Follow new briefs by '
-                    f'<a href="{SITE_URL}/feed.xml">RSS</a>.</p>'
+                    f'<a href="{SITE_URL}/feed.xml">RSS</a>. Topic dossiers: '
+                    f'<a href="{SITE_URL}/rare-earths.html">rare earths</a> · '
+                    f'<a href="{SITE_URL}/export-controls.html">export controls</a>.</p>'
                     f'<table>{"".join(rows)}</table>')
     (outdir / "archive" / "index.html").write_text(
         _aux_page("Chancery Brief — Archive", f"All editions ({len(editions)})", archive_body),
@@ -1488,7 +1615,7 @@ def write_auxiliary(outdir, current=None, include_current=False):
     (outdir / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
 
     # Sitemap + robots
-    urls = [f"{SITE_URL}/", f"{SITE_URL}/archive/", f"{SITE_URL}/about.html", f"{SITE_URL}/leadership.html"]
+    urls = [f"{SITE_URL}/", f"{SITE_URL}/archive/", f"{SITE_URL}/about.html", f"{SITE_URL}/leadership.html", f"{SITE_URL}/rare-earths.html", f"{SITE_URL}/export-controls.html"]
     if (outdir / "weekly.html").exists():
         urls.append(f"{SITE_URL}/weekly.html")
     urls += [f"{SITE_URL}/archive/{d}.html" for d, _ in editions]
@@ -1512,6 +1639,8 @@ def write_auxiliary(outdir, current=None, include_current=False):
     (outdir / "leadership.html").write_text(
         _aux_page("Leadership tracker — Chancery Brief", "PRC leadership tracker", tracker_body),
         encoding="utf-8")
+
+    write_dossiers(outdir, editions)
 
     # About + 404 + favicon
     sources = ", ".join(SOURCES)
