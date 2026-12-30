@@ -83,6 +83,14 @@ table.feed td:last-child{white-space:nowrap;color:var(--mute);text-align:right}
 .chip b{margin-left:4px}
 .chip.g{border-color:var(--acc);color:var(--acc);opacity:1}
 .suggestions{margin-top:20px}
+.flash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.flash-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--mute);border-radius:4px;padding:10px 12px;font:14px/1.45 system-ui,sans-serif}
+.flash-card.high{border-left-color:var(--down)}.flash-card.moderate{border-left-color:var(--acc2)}
+.sev{font:700 10px system-ui,sans-serif;letter-spacing:.08em;padding:1px 6px;border-radius:3px;border:1px solid var(--mute);color:var(--mute);margin-right:6px}
+.sev.high{border-color:var(--down);color:var(--down)}.sev.moderate{border-color:var(--acc2);color:var(--acc2)}
+.item .detail{font-size:15px;color:var(--mute)}
+table.tracker td:first-child{white-space:normal;min-width:190px}
+@media(max-width:640px){.flash-grid{grid-template-columns:1fr}}
 footer{font:12px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}
 @media(max-width:640px){.top h1{font-size:32px}.pair{grid-template-columns:1fr}.item{grid-template-columns:34px 1fr}.item.lead h3{font-size:22px}body{font-size:16px}}
 </style>
@@ -94,7 +102,7 @@ footer{font:12px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}
  <h1>Chancery Brief</h1>
  <p class="tag">Political and economic developments in China, for missions and policy readers</p>
 </header>
-<nav class="nav"><a href="https://chancerybrief.org/">Latest brief</a><a href="https://chancerybrief.org/archive/">Archive</a><a href="https://chancerybrief.org/about.html">About &amp; method</a><a href="https://chancerybrief.org/feed.xml">RSS</a><a href="#subscribe">Subscribe</a></nav>
+<nav class="nav"><a href="https://chancerybrief.org/">Latest brief</a><a href="https://chancerybrief.org/archive/">Archive</a><a href="https://chancerybrief.org/leadership.html">Leadership</a><a href="https://chancerybrief.org/about.html">About &amp; method</a><a href="https://chancerybrief.org/feed.xml">RSS</a><a href="#subscribe">Subscribe</a></nav>
 <div class="bar">
   <span><b>{{DATE}}</b></span>
   <span><b>{{ITEMS}}</b> dispatches</span>
@@ -104,8 +112,10 @@ footer{font:12px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}
   <span>Updated <b>{{GENERATED}}</b></span>
 </div>
 <main>
- <div class="contents"><span>In this brief:</span><a href="#dispatches">Dispatches</a><a href="#people">People &amp; documents</a><a href="#official-voice">Official voice</a><a href="#posture">Posture</a><a href="#markets">Markets</a><a href="#monitors">Monitors</a><a href="#calendar">Calendar ahead</a><a href="#method">Method &amp; gaps</a></div>
+ <div class="contents"><span>In this brief:</span><a href="#flash">Flash traffic</a><a href="#dispatches">Dispatches</a><a href="#leadership">Leadership tracker</a><a href="#people">People &amp; documents</a><a href="#official-voice">Official voice</a><a href="#posture">Posture</a><a href="#markets">Markets</a><a href="#monitors">Monitors</a><a href="#calendar">Calendar ahead</a><a href="#method">Method &amp; gaps</a></div>
+ <h2 id="flash">Flash traffic</h2>{{FLASH_TRAFFIC}}
  <h2 id="dispatches">Dispatches</h2>{{FLASH}}
+ <h2 id="leadership">PRC leadership tracker</h2>{{LEADERSHIP_TRACKER}}<p class="empty">Standing tracker, updated each edition. <a href="https://chancerybrief.org/leadership.html">Leadership page</a>.</p>
  <h2 id="people">People, programme and policy documents</h2>{{LEADERSHIP}}
  <h2 id="official-voice">The official voice</h2><ul style="margin-top:0">{{STATE_BULLETS}}</ul>{{STATE_TEMP}}{{STATE_NARRATIVES}}
  <h2 id="posture">Political and security posture</h2><div class="note">{{POSTURE}}</div>

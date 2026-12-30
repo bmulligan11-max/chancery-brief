@@ -1,5 +1,12 @@
 # Chancery Brief — Beijing, Monday 28 December 2026
 
+## Flash traffic
+
+- **HIGH** — U.S. President Trump Permits Export Controls Modernization Act to Take Effect
+- **HIGH** — Beijing Weighs Rare Earth Export Restrictions in Response to U.S. Chip Measures
+- **MODERATE** — China Initiates Second Consecutive Maritime Law Enforcement Operation East of Taiwan
+- **MODERATE** — State Planners Target Industrial Overcapacity for Solar and Batteries in 2027
+
 **1. U.S. President Trump Permits Export Controls Modernization Act to Take Effect**
 President Donald Trump announced he will not officially sign the congressional export control package but will allow the bill to automatically become law on January 1, 2027, as he chooses neither to sign nor veto it within the constitutional window.
 Sources: [PBS](https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him), [Al Jazeera](https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china)
@@ -23,6 +30,20 @@ Sources: [MFA](https://www.fmprc.gov.cn/eng/xw/fyrbt/202612/t20261225_12086533.h
 **6. EU-China Trade Friction Persists Over Industrial Overcapacity and Trade Surplus**
 European business lobbies and member-state capitals remain focused on China's expanding trade surplus, with firms caught between Washington compliance pressures and Beijing retaliatory risks as officials weigh defensive measures.
 Sources: [Bloomberg](https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/)
+
+## Official voice
+
+Temperature: Firm and defiant, framing foreign trade restrictions as unilateral coercion while highlighting domestic industrial resilience and Global South partnerships.
+
+- **Weaponization of Trade** — Framing Washington's advanced semiconductor export controls as a destructive departure from prior understandings that harms global trade.
+- **Anchor of Stability** — Promoting multilateral frameworks across Southeast Asia and Central Asia as evidence of China's reliable leadership in the Global South.
+
+## Markets
+
+- USD/CNY: 6.6726 (-0.16%) — ECB reference via Frankfurter, 2026-12-29
+- EUR/CNY: 7.1143 (-0.30%) — ECB reference via Frankfurter, 2026-12-29
+- GBP/CNY: 8.5288 (-0.15%) — ECB reference via Frankfurter, 2026-12-29
+- Chinese Equity Markets (Chipmakers): Downward pressure due to U.S. export controls
 
 ## Calendar ahead
 

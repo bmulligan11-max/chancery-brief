@@ -35,8 +35,10 @@ FALLBACK_MODELS = [
 ]
 POST_NAME = os.environ.get("BRIEF_POST") or "Beijing"
 SITE_URL = (os.environ.get("SITE_URL") or "https://chancerybrief.org").rstrip("/")
-# Soft cap passed in the prompt: Gemini's google_search tool has no hard max_uses parameter.
-MAX_SEARCHES = int(os.environ.get("MAX_SEARCHES") or "10")
+# Soft cap passed in the prompt per research section: Gemini's google_search
+# tool has no hard max_uses parameter. 7 sections x ~6 = ~42 searches/day,
+# ~900/month on weekdays, inside the 5,000/month free tier.
+MAX_SEARCHES = int(os.environ.get("SEARCHES_PER_SECTION") or os.environ.get("MAX_SEARCHES") or "6")
 # Thinking tokens count toward output tokens, so leave extra headroom above the JSON size.
 MAX_OUTPUT_TOKENS = 16384
 
@@ -57,6 +59,66 @@ SOURCES = [
     "MOFCOM", "MOF", "MIIT", "CAC", "NBS", "BIS", "USTR", "Treasury", "DOJ", "State Dept",
     "White House", "DoD", "Taiwan MND", "Bloomberg", "NYT", "SCMP", "BBC", "Politico",
     "RealClearPolitics", "Sinocism", "Pekingnology", "China in Space", "TechNode", "Reuters",
+]
+
+# Standing leadership roster for the tracker (name, Chinese, role, group).
+LEADERSHIP_ROSTER = [
+    ("Xi Jinping", "习近平", "General Secretary / President / CMC Chairman", "psc"),
+    ("Li Qiang", "李强", "Premier, State Council", "psc"),
+    ("Zhao Leji", "赵乐际", "Chairman, NPC Standing Committee", "psc"),
+    ("Wang Huning", "王沪宁", "Chairman, CPPCC National Committee", "psc"),
+    ("Cai Qi", "蔡奇", "First Secretary, Central Secretariat", "psc"),
+    ("Ding Xuexiang", "丁薛祥", "Executive Vice Premier", "psc"),
+    ("Li Xi", "李希", "Secretary, Central Commission for Discipline Inspection", "psc"),
+    ("Wang Yi", "王毅", "Foreign Minister / Politburo member", "key"),
+    ("He Lifeng", "何立峰", "Vice Premier (economic and financial affairs)", "key"),
+    ("Ma Zhaoxu", "马朝旭", "Executive Vice Foreign Minister", "key"),
+    ("Wang Wentao", "王文涛", "Minister of Commerce", "key"),
+    ("Song Tao", "宋涛", "Director, Taiwan Affairs Office", "key"),
+]
+
+# Phase 1: section-specific research calls. Each gets its own searches,
+# source list and Chinese-language queries; a failed section never kills
+# the edition. (key, heading, cover, sources, chinese_queries, quota)
+RESEARCH_SECTIONS = [
+    ("leadership", "Leadership, people and documents",
+     "PSC and senior leadership activity, meetings, inspections, speeches, personnel moves, "
+     "MFA briefings, white papers and major policy documents (title, date, main points)",
+     "Xinhua, People's Daily, Qiushi, MFA, NPC, CCDI, 12371, SCMP, Reuters",
+     "习近平 活动, 李强 国务院, 王毅 外交部, 白皮书 发布, 人事任免", "4-6 leadership/document items"),
+    ("domestic", "Domestic policy and economy",
+     "State Council, NPC Standing Committee, Party meetings, regulation, Five-Year Plan, "
+     "property, employment, social policy, NBS data releases, PBOC/NDRC/MOF/MIIT/CAC actions",
+     "Xinhua, People's Daily, Qiushi, NPC, MOFCOM, MOF, MIIT, CAC, NBS, China Daily, SCMP, Reuters, Bloomberg",
+     "国务院 常务会议, 国家统计局 数据, 人民银行, 发改委 政策, 房地产 政策", "3-4 dispatches"),
+    ("foreign", "Foreign policy, EU-China and US-China",
+     "EU-China trade/tariffs/visits/summits, US-China trade, export controls and sanctions "
+     "(BIS, USTR, Treasury, MOFCOM), Global South, Russia, Middle East, Asia-Pacific diplomacy",
+     "MFA, MOFCOM, PRC Embassy, BIS, USTR, Treasury, State Dept, White House, Politico, BBC, Reuters, Bloomberg, SCMP",
+     "外交部 发言人, 商务部 出口管制, 中欧 经贸, 中美 经贸", "3-4 dispatches"),
+    ("security", "Taiwan, PLA and regional security",
+     "Taiwan Strait activity, PLA exercises and signalling, MoD briefings, regional security, "
+     "APEC and multilateral diplomacy, political/security posture",
+     "PLA Daily, MoD, TAO, Taiwan MND, Global Times, MFA, DoD, Reuters, SCMP",
+     "解放军 演习, 国防部 发言人, 台湾 事务, 解放军报", "2-3 dispatches plus posture"),
+    ("tech", "Technology, AI and industry",
+     "AI policy and regulation, semiconductors, Chinese commercial space, industrial policy, "
+     "overcapacity, energy transition, company and sector developments",
+     "MIIT, CAC, S&T Daily, China in Space, TechNode, NetEase, Bloomberg, Reuters, SCMP",
+     "人工智能 政策, 芯片 出口管制, 工业和信息化部, 商业航天", "2-3 dispatches"),
+    ("state_media", "State-media tone and narratives",
+     "Official/state-media tone, editorials and recurring narratives; note Chinese headlines "
+     "with English translation and key Chinese terms",
+     "People's Daily, Xinhua, Qiushi, Global Times, China Daily, CGTN",
+     "人民日报 社论, 新华社 通稿, 求是 文章, 环球时报 社评", "temperature plus 3-4 named narratives"),
+    ("monitors", "Monitors and calendar",
+     "Monitor wires: CN government portals (org, headline, date), U.S. official statements "
+     "(org, headline, date, RELEVANT or ROUTINE), Western media monitor (source, desk, headline, "
+     "date); upcoming calendar dates (summits, data releases, deadlines). Only items directly "
+     "relevant to China; skip domestic filler",
+     "MFA, NPC, MIIT, MOFCOM, MOF, CCDI, BIS, USTR, Treasury, DOJ, State Dept, White House, DoD, "
+     "Bloomberg, NYT, SCMP, BBC, Politico, Sinocism, Pekingnology, Reuters",
+     "外交部 例行记者会, 商务部 新闻发布", "about 5 items per monitor plus calendar"),
 ]
 
 CN_SOURCES = {
@@ -102,35 +164,27 @@ SYSTEM = (
     "Paraphrase in your own words; do not copy article text."
 )
 
-RESEARCH_PROMPT = """Today is <<TODAY>> (Beijing time, UTC+8). Build research notes for the <<POST>> brief.
+RESEARCH_PROMPT = """Today is <<TODAY>> (Beijing time, UTC+8). Build research notes for ONE section
+of the <<POST>> brief: <<SECTION>>.
 
-Use live Google Search queries (aim for at most <<MAXS>> distinct searches, combining topics cleanly
-across queries). Prefer official sources, wire services, and items published after <<CUTOFF>>; a
-white paper or major policy document may be older if clearly marked as background with its
-publication date. Prioritise these sources where relevant:
-<<SOURCELIST>>
-
-Cover:
-1. PRC leadership activity, MFA briefings, and foreign policy (Global South, Russia, Middle East, Asia-Pacific)
-2. Domestic policy (State Council, NPC Standing Committee, Party meetings, regulation, Five-Year Plan, property, employment, social policy)
-3. EU-China relations (trade, tariffs, Brussels and member-state visits, summits, investment, export-control disputes)
-4. White papers and major policy documents from the State Council Information Office or ministries (title, publication date, main points)
-5. US-China trade, export controls and sanctions (BIS, USTR, Treasury, MOFCOM)
-6. Technology and AI policy, Chinese commercial space, and macroeconomic developments
-7. Taiwan and regional security, APEC and multilateral diplomacy
-8. Official/state-media tone and recurring narratives (People's Daily, Xinhua, Qiushi, Global Times, China Daily, CGTN)
-9. Political and security posture (key official positions and diplomatic/military signalling)
-10. Monitor feed items: CN government portals (org, headline, date), U.S. official statements (org, headline, date, whether RELEVANT or ROUTINE), and Western media monitor items (source, desk, headline, date)
-11. Market quotes if verified in search results (e.g. SSE Composite, CSI 300, Hang Seng, USD/CNY, USD/CNH, 10Y CGB yield, with percentage change where shown)
-12. Upcoming calendar dates (summits, data releases, deadlines)
+Use live Google Search queries (aim for at most <<MAXS>> distinct searches). Prefer official
+sources and wire services, and items published after <<CUTOFF>>; a white paper or major policy
+document may be older if clearly marked as background with its publication date.
+Cover: <<COVER>>.
+Quota for this section: <<QUOTA>>. If you find fewer verified items, say so explicitly
+("searched, nothing verified") rather than padding with stale or weak items.
+Prioritise these sources where relevant: <<SOURCELIST>>.
+Also run Chinese-language searches where useful, e.g. <<CHINESE>>; give the Chinese headline
+plus an English translation for Chinese-language items.
 <<PREVIOUS>>
-Reply with thorough plain-text research notes grouped under clear headings (NOT JSON).
+Reply with thorough plain-text research notes for this section only (NOT JSON).
 Paraphrase in your own words. For every item include publication date, exact outlet name,
-2-3 concise factual sentences, and note anything you could not verify."""
+2-4 concise factual sentences, why it matters, and note anything you could not verify."""
 
 FORMAT_PROMPT = """Today is <<TODAY>> (Beijing time, UTC+8).
 Using ONLY the grounded research notes and verified source URLs below, build the <<POST>>
 Chancery Brief JSON object for today. Do not invent any fact, date, number, quote, or URL.
+Deduplicate stories that appear in more than one section.
 <<PREVIOUS>>
 --- RESEARCH NOTES ---
 <<NOTES_TEXT>>
@@ -139,15 +193,25 @@ Chancery Brief JSON object for today. Do not invent any fact, date, number, quot
 <<URL_LIST>>
 
 Rules:
-- Give 8 to 10 flash items (or fewer if fewer distinct verified stories appear in the notes), most
-  important first, spread across topics (include EU-China and domestic policy if present).
-- Put white papers and major policy documents in "leadership" titled "White paper: ..." or
-  "Policy document: ..." with tier "doc"; put PSC/senior leadership activity with tier "psc" or "key".
-- Populate "state_media" (bullets, one-sentence temperature labelled as your read, narratives) and
-  "posture" (temperature, positions) from the notes.
-- Populate "cn_portals", "us_statements" (signal RELEVANT or ROUTINE), "western_monitor", and
-  "markets" only with items verified in the notes; omit any row you cannot verify (and omit "delta"
-  on a market quote if no percentage change appears).
+- Give 12 to 15 flash items (or fewer if fewer distinct verified stories appear in the notes),
+  most important first, spread across topics. Set level "high" only for genuinely major items,
+  "moderate" for notable, "routine" otherwise; give 1-3 short topic tags each.
+- For each flash item: "body" is what happened (2-4 sentences); add "what_changed",
+  "so_what" and "watch_next" (one sentence each) only where the notes support them,
+  otherwise leave them empty strings. Never speculate beyond the notes.
+- Give 4 to 6 "leadership" items. Put white papers and major policy documents there titled
+  "White paper: ..." or "Policy document: ..." with tier "doc"; PSC/senior leadership
+  activity with tier "psc" or "key".
+- Populate "leadership_tracker" for any roster official with reported activity in the notes
+  (name exactly as in this list: <<ROSTER>>), with activity, date and sources. Omit officials
+  with no reporting; do not invent activity.
+- Populate "state_media" (bullets, one-sentence temperature labelled as your read, 3-4 named
+  narratives) and "posture" (temperature, positions) from the notes.
+- Populate "cn_portals", "us_statements" (signal RELEVANT or ROUTINE) and "western_monitor"
+  with about 5 verified items each where the notes allow; omit any row you cannot verify.
+  Skip items not relevant to China.
+- "markets": only quotes verified in the notes (name, value, delta % where shown); a separate
+  data feed adds FX rates, so do not guess index levels.
 - Include "iso_date" (YYYY-MM-DD) on each watchlist entry when known, or leave it empty if approximate.
 - Every source URL must be copied verbatim from VERIFIED SOURCE URLS above (leave "" only if no
   matching URL appears for a monitor row).
@@ -183,6 +247,9 @@ BRIEF_JSON_SCHEMA = {
                     "level": {"type": "string", "enum": ["high", "moderate", "routine"]},
                     "title": {"type": "string"},
                     "body": {"type": "string"},
+                    "what_changed": {"type": "string"},
+                    "so_what": {"type": "string"},
+                    "watch_next": {"type": "string"},
                     "tags": {"type": "array", "items": {"type": "string"}},
                     "sources": {"type": "array", "items": _SRC_ITEM},
                 },
@@ -202,6 +269,19 @@ BRIEF_JSON_SCHEMA = {
                     "sources": {"type": "array", "items": _SRC_ITEM},
                 },
                 "required": ["title", "tier", "bullets", "sources"],
+            },
+        },
+        "leadership_tracker": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "activity": {"type": "string"},
+                    "date": {"type": "string"},
+                    "sources": {"type": "array", "items": _SRC_ITEM},
+                },
+                "required": ["name", "activity", "sources"],
             },
         },
         "state_media": {
@@ -649,56 +729,48 @@ def fetch():
         c0 = cands[0]
         return c0.get("finish_reason") if isinstance(c0, dict) else getattr(c0, "finish_reason", None)
 
-    # ---- Step 1: Plain-text Google Search research (NO response_mime_type / schema) ----
-    research_prompt = _fill_template(RESEARCH_PROMPT, {
-        "<<TODAY>>": today_label,
-        "<<POST>>": POST_NAME,
-        "<<CUTOFF>>": cutoff_label,
-        "<<MAXS>>": str(MAX_SEARCHES),
-        "<<PREVIOUS>>": prev_txt,
-        "<<SOURCELIST>>": src_list_txt,
-    })
+    # ---- Step 1: Section-specific grounded research calls ----
+    # One call per section, each with its own searches/sources/Chinese queries.
+    # A failed or empty section is noted and skipped; it never kills the edition.
     search_config = types.GenerateContentConfig(
         system_instruction=SYSTEM,
         max_output_tokens=MAX_OUTPUT_TOKENS,
         tools=[types.Tool(google_search=types.GoogleSearch())],
     )
-    r1, m1 = call_with_fallback(
-        client, models, research_prompt, search_config,
-        label="Step 1 (search)", server_err_cls=server_err_cls,
-    )
-    record_usage(r1, m1)
-    q_count, c_count = record_grounding(r1, m1)
-    research_text = getattr(r1, "text", None) or ""
-    print(f"Step 1 (search): model={m1}, finish_reason={finish_of(r1)}, {len(research_text)} chars, "
-          f"{q_count} queries, {c_count} chunks, {len(url_lookup)} distinct pages.")
-
-    if not url_lookup and q_count == 0:
-        print(_debug_grounding(r1, "Step 1 grounding debug"))
-        print("Step 1 invoked 0 searches; retrying once with an explicit search instruction.")
-        nudge = (
-            "IMPORTANT: You did not execute Google Search on the previous turn. "
-            "You MUST invoke live Google Search queries right now to verify recent China news "
-            "before writing your plain-text research notes.\n\n" + research_prompt
-        )
-        r1b, m1b = call_with_fallback(
-            client, models, nudge, search_config,
-            label="Step 1 retry (search)", server_err_cls=server_err_cls,
-        )
-        record_usage(r1b, m1b)
-        q_count, c_count = record_grounding(r1b, m1b)
-        if getattr(r1b, "text", None):
-            research_text = r1b.text
-            m1 = m1b
-        print(f"Step 1 retry (search): model={m1b}, finish_reason={finish_of(r1b)}, "
-              f"{len(research_text)} chars, {q_count} queries, {c_count} chunks, "
-              f"{len(url_lookup)} distinct pages.")
-        if not url_lookup:
-            print(_debug_grounding(r1b, "Step 1 retry grounding debug"))
-    elif not url_lookup:
-        print(_debug_grounding(r1, "Step 1 grounding debug"))
-
-    if not url_lookup:
+    notes_parts = []
+    section_gaps = []
+    for key, heading, cover, sources, chinese, quota in RESEARCH_SECTIONS:
+        prompt = _fill_template(RESEARCH_PROMPT, {
+            "<<TODAY>>": today_label, "<<POST>>": POST_NAME,
+            "<<CUTOFF>>": cutoff_label, "<<MAXS>>": str(MAX_SEARCHES),
+            "<<SECTION>>": heading, "<<COVER>>": cover, "<<QUOTA>>": quota,
+            "<<SOURCELIST>>": sources, "<<CHINESE>>": chinese,
+            "<<PREVIOUS>>": prev_txt,
+        })
+        try:
+            r, m = call_with_fallback(
+                client, models, prompt, search_config,
+                label=f"Research[{key}]", server_err_cls=server_err_cls,
+                retries_per_model=1, base_delay=10,
+            )
+        except Exception as err:
+            print(f"Research[{key}]: FAILED ({err}); continuing without this section.")
+            section_gaps.append(heading)
+            continue
+        record_usage(r, m)
+        q_count, c_count = record_grounding(r, m)
+        text = getattr(r, "text", None) or ""
+        print(f"Research[{key}]: model={m}, {len(text)} chars, {q_count} queries, "
+              f"{c_count} chunks, {len(url_lookup)} distinct pages so far.")
+        if q_count == 0 or not text.strip():
+            print(_debug_grounding(r, f"Research[{key}] grounding debug"))
+            section_gaps.append(heading)
+        if text.strip():
+            notes_parts.append(f"===== SECTION: {heading} =====\n{text.strip()}")
+    research_text = "\n\n".join(notes_parts)
+    print(f"Step 1 (research): {len(notes_parts)}/{len(RESEARCH_SECTIONS)} sections, "
+          f"{len(research_text)} chars, {len(url_lookup)} distinct pages.")
+    if not url_lookup or not research_text:
         report_cost(stats)
         raise RuntimeError(
             "Google Search grounding returned 0 usable source pages; refusing to publish. "
@@ -707,7 +779,7 @@ def fetch():
 
     # ---- Step 2: Structured JSON formatting (NO google_search tool; zero extra search fees) ----
     url_lines = "\n".join(
-        f"{i}. [{t}] {u}" for i, (t, u) in enumerate(grounded_sources[:80], 1)
+        f"{i}. [{t}] {u}" for i, (t, u) in enumerate(grounded_sources[:160], 1)
     )
     format_prompt = _fill_template(FORMAT_PROMPT, {
         "<<TODAY>>": today_label,
@@ -716,6 +788,7 @@ def fetch():
         "<<NOTES_TEXT>>": research_text,
         "<<URL_LIST>>": url_lines,
         "<<SOURCELIST>>": src_list_txt,
+        "<<ROSTER>>": ", ".join(n for n, _, _, _ in LEADERSHIP_ROSTER),
     })
     json_config = types.GenerateContentConfig(
         system_instruction=SYSTEM,
@@ -767,6 +840,12 @@ def fetch():
     report_cost(stats)
     data = sanitize(data, url_lookup, redirect_map, redirect_cache)
     data["watchlist"] = merge_watchlist(data.get("watchlist"), old.get("watchlist"), today_dt, old.get("date"))
+    if section_gaps:
+        data["notes"] = (str(data.get("notes", "")) +
+                         " Sections with no verified reporting this window: " +
+                         "; ".join(section_gaps) + ".").strip()
+    data["leadership_tracker"] = merge_leadership_tracker(data.get("leadership_tracker"))
+    data["markets"] = merge_markets(fetch_fx_markets(), data.get("markets"))
     data["source_health"] = compute_source_health(data, len(url_lookup))
     # Search-entry-point HTML (raw query links) is deliberately not published.
     data["post"] = POST_NAME
@@ -782,6 +861,69 @@ def fetch():
         "tokens_thinking": stats["thinking"],
     }
     return data
+
+
+def merge_leadership_tracker(reported):
+    """Standing roster + reported activity; silence is shown, not hidden."""
+    by_name = {}
+    for it in reported or []:
+        if isinstance(it, dict) and it.get("name") and it.get("activity"):
+            by_name[str(it["name"]).strip().lower()] = it
+    out = []
+    for name, chinese, role, group in LEADERSHIP_ROSTER:
+        hit = by_name.get(name.lower())
+        out.append({
+            "name": name, "chinese": chinese, "role": role, "group": group,
+            "activity": (hit or {}).get("activity") or "No reporting in current collection window.",
+            "date": (hit or {}).get("date", ""),
+            "sources": (hit or {}).get("sources", []),
+        })
+    return out
+
+
+def fetch_fx_markets():
+    """Deterministic FX from Frankfurter (ECB reference rates, no key needed).
+
+    Returns [] on any failure; never invents figures. Index/commodity quotes
+    remain model-verified-only (Stooq etc. are bot-blocked from Actions).
+    """
+    try:
+        end = now_bjt().date()
+        start = end - datetime.timedelta(days=10)
+        url = (f"https://api.frankfurter.dev/v1/{start.isoformat()}..{end.isoformat()}"
+               "?base=USD&symbols=CNY,EUR,GBP")
+        req = urllib.request.Request(url, headers={"User-Agent": "ChanceryBrief/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        rates = payload.get("rates") or {}
+        days = sorted(rates)
+        if len(days) < 1:
+            return []
+        last, prev = days[-1], (days[-2] if len(days) > 1 else None)
+        def cross(day, sym):
+            r = rates[day]
+            return r["CNY"] if sym == "USD" else r["CNY"] / r[sym]
+        out = []
+        for sym, label in (("USD", "USD/CNY"), ("EUR", "EUR/CNY"), ("GBP", "GBP/CNY")):
+            val = cross(last, sym)
+            row = {"name": label, "value": f"{val:.4f}", "as_of": last,
+                   "source": "ECB reference via Frankfurter"}
+            if prev:
+                row["delta"] = round((val / cross(prev, sym) - 1) * 100, 2)
+            out.append(row)
+        return out
+    except Exception as err:
+        print(f"FX feed unavailable ({err}); markets fall back to verified quotes only.")
+        return []
+
+
+def merge_markets(feed_rows, model_rows):
+    seen = {str(r.get("name", "")).lower() for r in feed_rows}
+    out = list(feed_rows)
+    for r in model_rows or []:
+        if isinstance(r, dict) and r.get("name") and str(r["name"]).lower() not in seen:
+            out.append(r)
+    return out
 
 
 def compute_source_health(data, retrieved_count):
@@ -920,6 +1062,16 @@ def sanitize(data, url_lookup, redirect_map, redirect_cache):
                 kept.append(it)
         data[sec] = kept
 
+    tracker = []
+    roster_names = {n.lower() for n, _, _, _ in LEADERSHIP_ROSTER}
+    for it in data.get("leadership_tracker", []) or []:
+        if not isinstance(it, dict) or str(it.get("name", "")).strip().lower() not in roster_names:
+            continue
+        it["sources"] = clean(it.get("sources"), it.get("activity", ""))
+        if it["sources"] and it.get("activity"):
+            tracker.append(it)
+    data["leadership_tracker"] = tracker
+
     for sec in ("cn_portals", "us_statements", "western_monitor"):
         cleaned_rows = []
         for row in data.get(sec, []) or []:
@@ -967,6 +1119,25 @@ def src_line(sources):
     return '<div class="via">' + " · ".join(out) + "</div>" if out else ""
 
 
+def render_flash_traffic(items):
+    """Top-of-page severity strip: the 4 most important items at a glance."""
+    rank = {"high": 0, "moderate": 1, "routine": 2}
+    top = sorted(items, key=lambda it: rank.get(str(it.get("level", "")).lower(), 2))[:4]
+    if not top:
+        return ""
+    cards = []
+    for it in top:
+        lvl = str(it.get("level", "routine")).lower()
+        if lvl not in rank:
+            lvl = "routine"
+        tags = " · ".join(e(t) for t in it.get("tags", []))
+        cards.append(
+            f'<div class="flash-card {lvl}"><span class="sev {lvl}">{lvl.upper()}</span>'
+            f'<strong>{e(it.get("title"))}</strong>'
+            + (f'<span class="desk">{tags}</span>' if tags else "") + "</div>")
+    return '<div class="flash-grid">' + "".join(cards) + "</div>"
+
+
 def render_flash(items):
     pri = {"high": "Priority", "moderate": "Notable"}
     out = []
@@ -976,9 +1147,30 @@ def render_flash(items):
         tags = " · ".join(e(t) for t in it.get("tags", []))
         cls = ("item lead " if i == 1 else "item ") + (lvl if lvl in pri else "bg")
         kick = label + (" · " + tags if tags else "")
+        detail = ""
+        for field, label2 in (("what_changed", "What changed"), ("so_what", "So what"),
+                              ("watch_next", "Watch next")):
+            if str(it.get(field) or "").strip():
+                detail += f'<p class="detail"><strong>{label2}:</strong> {e(it[field])}</p>'
         out.append(f'<article class="{cls}"><div class="no">{i:02d}</div><div><p class="kicker">{kick}</p>'
-                   f'<h3>{e(it.get("title"))}</h3><p>{e(it.get("body"))}</p>{src_line(it.get("sources"))}</div></article>')
+                   f'<h3>{e(it.get("title"))}</h3><p>{e(it.get("body"))}</p>{detail}{src_line(it.get("sources"))}</div></article>')
     return "".join(out)
+
+
+def render_leadership_tracker(data):
+    rows = data.get("leadership_tracker")
+    if not rows:
+        rows = merge_leadership_tracker([])
+    out = []
+    for r in rows:
+        group = "Politburo Standing Committee" if r.get("group") == "psc" else "Key officials"
+        srcs = src_line(r.get("sources"))
+        date = f' <span class="desk">{e(r["date"])}</span>' if r.get("date") else ""
+        out.append(
+            f'<tr><td>{e(r.get("name"))} <span class="desk">{e(r.get("chinese"))}</span>'
+            f'<div class="via">{e(r.get("role"))} · {group}</div></td>'
+            f'<td>{e(r.get("activity"))}{date}{srcs}</td></tr>')
+    return f'<div class="tw"><table class="feed tracker">{"".join(out)}</table></div>' 
 
 
 def render_leadership(items):
@@ -1010,7 +1202,10 @@ def render_markets(markets):
             d_html = f'<span class="delta {d_cls}">{arrow} {abs(d_num):.2f}%</span>'
         except (TypeError, ValueError):
             d_html = ""
-        tiles.append(f'<div class="mkt"><span class="mkt-name">{name}</span><span class="mkt-val">{val}</span>{d_html}</div>')
+        prov = ""
+        if m.get("as_of") or m.get("source"):
+            prov = f'<span class="via">{e(m.get("source", ""))} · {e(m.get("as_of", ""))}</span>'
+        tiles.append(f'<div class="mkt"><span class="mkt-name">{name}</span><span class="mkt-val">{val}</span>{d_html}{prov}</div>')
     return '<div class="mkt-grid">' + "".join(tiles) + "</div>"
 
 
@@ -1125,6 +1320,8 @@ def render(data):
         "POST": e(data.get("post") or POST_NAME),
         "DATE": date_fmt,
         "FLASH": render_flash(data.get("flash", [])),
+        "FLASH_TRAFFIC": render_flash_traffic(data.get("flash", [])),
+        "LEADERSHIP_TRACKER": render_leadership_tracker(data),
         "LEADERSHIP": render_leadership(data.get("leadership", [])),
         "STATE_BULLETS": sm_html,
         "STATE_TEMP": sm_temp,
@@ -1160,9 +1357,35 @@ def newsletter_md(data):
     """Plain markdown version, ready to paste into an email newsletter tool."""
     date = datetime.date.fromisoformat(data["date"]).strftime("%A %d %B %Y")
     lines = [f"# Chancery Brief — {data.get('post', POST_NAME)}, {date}", ""]
+    top = [i for i in data.get("flash", []) if str(i.get("level", "")).lower() in ("high", "moderate")][:4]
+    if top:
+        lines += ["## Flash traffic", ""] + [
+            f"- **{str(i.get('level')).upper()}** — {i.get('title', '')}" for i in top] + [""]
     for i, it in enumerate(data.get("flash", []), 1):
         links = ", ".join(f"[{s.get('name', 'source')}]({s['url']})" for s in it.get("sources", []))
-        lines += [f"**{i}. {it.get('title', '')}**", it.get("body", ""), f"Sources: {links}", ""]
+        lines += [f"**{i}. {it.get('title', '')}**", it.get("body", "")]
+        for field, label in (("what_changed", "What changed"), ("so_what", "So what"),
+                             ("watch_next", "Watch next")):
+            if str(it.get(field) or "").strip():
+                lines.append(f"*{label}:* {it[field]}")
+        lines += [f"Sources: {links}", ""]
+    sm = data.get("state_media") or {}
+    if sm.get("temperature") or sm.get("narratives"):
+        lines += ["## Official voice", ""]
+        if sm.get("temperature"):
+            lines += [f"Temperature: {sm['temperature']}", ""]
+        lines += [f"- **{n.get('title')}** — {n.get('detail')}"
+                  for n in sm.get("narratives", []) if isinstance(n, dict)] + [""]
+    active = [r for r in (data.get("leadership_tracker") or []) if r.get("sources")]
+    if active:
+        lines += ["## Leadership activity", ""] + [
+            f"- **{r['name']}** ({r.get('chinese', '')}): {r.get('activity', '')}" for r in active] + [""]
+    if data.get("markets"):
+        lines += ["## Markets", ""] + [
+            f"- {m.get('name')}: {m.get('value')}"
+            + (f" ({m['delta']:+.2f}%)" if isinstance(m.get("delta"), (int, float)) else "")
+            + (f" — {m['source']}, {m['as_of']}" if m.get("as_of") else "")
+            for m in data["markets"] if isinstance(m, dict)] + [""]
     if data.get("watchlist"):
         lines += ["## Calendar ahead", ""] + [f"- **{w.get('date')}**: {w.get('event')}" for w in data["watchlist"]] + [""]
     lines.append("_AI-generated and published without human review; verify critical items at the source._")
@@ -1208,7 +1431,7 @@ td.dt{{white-space:nowrap;color:var(--acc2);font-weight:600}} .via{{font:12px sy
 footer{{font:12px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}}</style></head>
 <body><header class="top"><div class="eyebrow">Beijing · Daily brief</div><h1>Chancery Brief</h1>
 <p class="tag">Political and economic developments in China, for missions and policy readers</p></header>
-<nav class="nav"><a href="{SITE_URL}/">Latest brief</a><a href="{SITE_URL}/archive/">Archive</a><a href="{SITE_URL}/about.html">About &amp; method</a><a href="{SITE_URL}/feed.xml">RSS</a><a href="{SITE_URL}/#subscribe">Subscribe</a></nav>
+<nav class="nav"><a href="{SITE_URL}/">Latest brief</a><a href="{SITE_URL}/archive/">Archive</a><a href="{SITE_URL}/leadership.html">Leadership</a><a href="{SITE_URL}/about.html">About &amp; method</a><a href="{SITE_URL}/feed.xml">RSS</a><a href="{SITE_URL}/#subscribe">Subscribe</a></nav>
 <main><h2>{e(heading)}</h2>{body_html}
 <footer>AI-generated and published automatically without human review; verify critical items at the source.</footer>
 </main></body></html>"""
@@ -1265,7 +1488,7 @@ def write_auxiliary(outdir, current=None, include_current=False):
     (outdir / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
 
     # Sitemap + robots
-    urls = [f"{SITE_URL}/", f"{SITE_URL}/archive/", f"{SITE_URL}/about.html"]
+    urls = [f"{SITE_URL}/", f"{SITE_URL}/archive/", f"{SITE_URL}/about.html", f"{SITE_URL}/leadership.html"]
     if (outdir / "weekly.html").exists():
         urls.append(f"{SITE_URL}/weekly.html")
     urls += [f"{SITE_URL}/archive/{d}.html" for d, _ in editions]
@@ -1276,6 +1499,19 @@ def write_auxiliary(outdir, current=None, include_current=False):
         encoding="utf-8")
     (outdir / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+    # Leadership tracker page (from current edition, else latest on file)
+    tracker_data = current if (current and current.get("leadership_tracker")) else (editions[0][1] if editions else {})
+    tracker_date = tracker_data.get("date", "")
+    tracker_body = (
+        f"<p>Standing tracker of the Politburo Standing Committee and key officials. "
+        f"Latest reported activity as of the {e(tracker_date)} edition; "
+        f"\u201cNo reporting\u201d means no verified activity in that collection window — "
+        f"silence is information. Updated each weekday with the brief.</p>"
+        + render_leadership_tracker(tracker_data))
+    (outdir / "leadership.html").write_text(
+        _aux_page("Leadership tracker — Chancery Brief", "PRC leadership tracker", tracker_body),
+        encoding="utf-8")
 
     # About + 404 + favicon
     sources = ", ".join(SOURCES)
