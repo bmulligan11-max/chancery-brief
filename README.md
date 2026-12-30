@@ -45,11 +45,38 @@ python build.py --draft                      # write draft/ for review
 python build.py --publish                    # publish saved draft (no API cost)
 ```
 
+## Email sending (Buttondown)
+
+The subscribe form on the site posts to Buttondown
+(https://buttondown.com/chancerybrief). Sending each edition is handled by
+`send_newsletter.py`, which posts `docs/newsletter.md` to the Buttondown API.
+It does nothing unless `BUTTONDOWN_API_KEY` is set, and creates a **draft**
+unless `BUTTONDOWN_SEND=1`.
+
+Owner steps to switch sending on:
+
+1. In Buttondown: Settings → API, copy the API key. In GitHub: repo
+   Settings → Secrets and variables → Actions → New repository secret,
+   name `BUTTONDOWN_API_KEY`, paste the key. (Never commit the key.)
+2. Paste this step into `.github/workflows/daily.yml`, after the
+   "Publish" step (workflow files can only be edited by the owner):
+
+```yaml
+      - name: Email the brief via Buttondown
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          # Start with "0": creates a draft in Buttondown to check.
+          # Change to "1" once the draft looks right, to send for real.
+          BUTTONDOWN_SEND: "0"
+        run: python send_newsletter.py
+```
+
+
 ## Still to do (owner)
 
-- Email subscriptions (e.g. Buttondown) — the site's Subscribe section
-  currently points readers to RSS until an email provider is connected;
-  `docs/newsletter.md` is generated each run ready to wire in.
+- (Done) Email subscriptions via Buttondown
+  (https://buttondown.com/chancerybrief) — subscribe form is live on the
+  site; see "Email sending" below for the two remaining owner steps.
 - Public publisher identity / contact email for the About page
   (marked TODO in `docs/about.html`).
 - Register the site with Google Search Console / Bing Webmaster Tools
