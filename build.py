@@ -7,6 +7,7 @@
   python build.py --publish  publish the saved draft (no API cost)
 """
 import datetime
+import email.utils
 import html
 import json
 import os
@@ -33,6 +34,7 @@ FALLBACK_MODELS = [
     if m.strip() and m.strip() != MODEL
 ]
 POST_NAME = os.environ.get("BRIEF_POST") or "Beijing"
+SITE_URL = (os.environ.get("SITE_URL") or "https://chancerybrief.org").rstrip("/")
 # Soft cap passed in the prompt: Gemini's google_search tool has no hard max_uses parameter.
 MAX_SEARCHES = int(os.environ.get("MAX_SEARCHES") or "10")
 # Thinking tokens count toward output tokens, so leave extra headroom above the JSON size.
@@ -66,6 +68,32 @@ US_SOURCES = {
     "bis", "ustr", "treasury", "doj", "state dept", "white house", "dod", "bloomberg",
     "nyt", "politico", "realclearpolitics",
 }
+
+SOURCE_ALIASES = {
+    "ministry of foreign affairs": "MFA", "mfa china": "MFA", "china mfa": "MFA",
+    "foreign ministry": "MFA", "ministry of commerce": "MOFCOM",
+    "ministry of finance": "MOF", "ministry of industry and information technology": "MIIT",
+    "ministry of national defense": "MoD", "ministry of national defence": "MoD",
+    "people's daily online": "People's Daily", "peoples daily": "People's Daily",
+    "state department": "State Dept", "u.s. state department": "State Dept",
+    "us state department": "State Dept", "department of state": "State Dept",
+    "department of defense": "DoD", "department of defence": "DoD",
+    "u.s. department of defense": "DoD", "pentagon": "DoD",
+    "department of the treasury": "Treasury", "u.s. treasury": "Treasury",
+    "us treasury": "Treasury", "office of the united states trade representative": "USTR",
+    "office of the u.s. trade representative": "USTR",
+    "bureau of industry and security": "BIS",
+    "south china morning post": "SCMP", "new york times": "NYT",
+    "the new york times": "NYT", "taiwan ministry of national defense": "Taiwan MND",
+    "national bureau of statistics": "NBS", "cyberspace administration of china": "CAC",
+}
+
+
+def canon_source(name):
+    """Merge duplicate source names (e.g. MFA / Ministry of Foreign Affairs)."""
+    n = re.sub(r"\s+", " ", str(name or "")).strip()
+    return SOURCE_ALIASES.get(n.lower(), n)
+
 
 SYSTEM = (
     "You are the analyst behind Chancery Brief, a daily political and economic brief on China for "
@@ -355,7 +383,21 @@ def merge_watchlist(new_items, old_items, today_dt, old_date=None):
         old_ref = today_dt
     recent_cutoff = today_dt - datetime.timedelta(days=5)
 
-    combined = {}
+    stop = {"the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "is",
+            "are", "will", "be", "by", "at", "with", "from", "as", "it", "its",
+            "this", "that", "due", "expected", "scheduled", "set", "date"}
+
+    def tokens(s):
+        return {w for w in re.findall(r"[a-z0-9]+", s.lower())
+                if w not in stop and len(w) > 2}
+
+    def similar(a, b):
+        ta, tb = tokens(a), tokens(b)
+        if not ta or not tb:
+            return False
+        return len(ta & tb) / max(1, min(len(ta), len(tb))) >= 0.55
+
+    entries = []  # list of (parsed_date_or_None, entry_dict)
 
     def add_entry(item, ref_dt, is_old):
         if not isinstance(item, dict):
@@ -366,22 +408,27 @@ def merge_watchlist(new_items, old_items, today_dt, old_date=None):
             return
         parsed = parse_watch_date(item, ref_dt)
         if parsed is not None and parsed < today_dt:
-            return
+            return  # drop past dates
         if is_old and parsed is None and ref_dt < recent_cutoff:
             return
-        ev_key = re.sub(r"\W+", " ", event_str.lower()).strip()[:80]
-        dedup_key = (parsed.isoformat() if parsed else date_str.lower(), ev_key)
-        entry = {"date": date_str or (parsed.isoformat() if parsed else today_dt.isoformat()), "event": event_str}
+        entry = {"date": date_str or (parsed.isoformat() if parsed else today_dt.isoformat()),
+                 "event": event_str}
         if parsed is not None:
             entry["iso_date"] = parsed.isoformat()
-        combined[dedup_key] = (parsed or datetime.date(9999, 12, 31), entry)
+        for i, (p_date, existing) in enumerate(entries):
+            same_date = (p_date == parsed) or (p_date is None and parsed is None)
+            if same_date and similar(existing["event"], event_str):
+                if not is_old:
+                    entries[i] = (parsed, entry)  # newest wording wins
+                return
+        entries.append((parsed, entry))
 
     for item in old_items or []:
         add_entry(item, old_ref, is_old=True)
     for item in new_items or []:
         add_entry(item, today_dt, is_old=False)
 
-    ordered = sorted(combined.values(), key=lambda x: (x[0], x[1]["date"]))
+    ordered = sorted(entries, key=lambda x: (x[0] or datetime.date(9999, 12, 31), x[1]["date"]))
     return [entry for _, entry in ordered[:20]]
 
 
@@ -721,8 +768,7 @@ def fetch():
     data = sanitize(data, url_lookup, redirect_map, redirect_cache)
     data["watchlist"] = merge_watchlist(data.get("watchlist"), old.get("watchlist"), today_dt, old.get("date"))
     data["source_health"] = compute_source_health(data, len(url_lookup))
-    if suggestions_html:
-        data["search_suggestions"] = suggestions_html
+    # Search-entry-point HTML (raw query links) is deliberately not published.
     data["post"] = POST_NAME
     data["date"] = today_dt.isoformat()
     data["generated"] = current.strftime("%Y-%m-%d %H:%M BJT")
@@ -747,25 +793,25 @@ def compute_source_health(data, retrieved_count):
             for s in it.get("sources", []) or []:
                 if not isinstance(s, dict):
                     continue
-                name = str(s.get("name", "")).strip()
+                name = canon_source(s.get("name"))
                 if name:
                     counts[name] = counts.get(name, 0) + 1
     for row in data.get("cn_portals", []) or []:
         if not isinstance(row, dict):
             continue
-        name = str(row.get("org", "")).strip()
+        name = canon_source(row.get("org"))
         if name:
             counts[name] = counts.get(name, 0) + 1
     for row in data.get("us_statements", []) or []:
         if not isinstance(row, dict):
             continue
-        name = str(row.get("org", "")).strip()
+        name = canon_source(row.get("org"))
         if name:
             counts[name] = counts.get(name, 0) + 1
     for row in data.get("western_monitor", []) or []:
         if not isinstance(row, dict):
             continue
-        name = str(row.get("source", "")).strip()
+        name = canon_source(row.get("source"))
         if name:
             counts[name] = counts.get(name, 0) + 1
 
@@ -860,6 +906,7 @@ def sanitize(data, url_lookup, redirect_map, redirect_cache):
             cleaned = clean_url(s.get("url", ""), title)
             if cleaned:
                 s["url"] = cleaned
+                s["name"] = canon_source(s.get("name"))
                 out.append(s)
         return out
 
@@ -882,6 +929,9 @@ def sanitize(data, url_lookup, redirect_map, redirect_cache):
             if not title:
                 continue
             row["url"] = clean_url(row.get("url", ""), title)
+            for key in ("org", "source"):
+                if row.get(key):
+                    row[key] = canon_source(row[key])
             cleaned_rows.append(row)
         data[sec] = cleaned_rows[:25]
 
@@ -1061,8 +1111,6 @@ def render(data):
         f"<tr><td>{e(w.get('date'))}</td><td>{e(w.get('event'))}</td></tr>"
         for w in data.get("watchlist", []) if isinstance(w, dict)
     )
-    sug_raw = data.get("search_suggestions", "")
-    sug_html = f'<div class="suggestions">{sug_raw}</div>' if sug_raw else ""
 
     date_iso = data.get("date") or now_bjt().date().isoformat()
     date_fmt = datetime.date.fromisoformat(date_iso).strftime("%A %d %B %Y")
@@ -1098,7 +1146,10 @@ def render(data):
         "ITEMS": str(len(data.get("flash", []))),
         "GENERATED": e(data.get("generated")),
         "META_LINE": meta_line,
-        "SEARCH_SUGGESTIONS": sug_html,
+        "CANONICAL_URL": f"{SITE_URL}/archive/{date_iso}.html",
+        "SHARE_URL": urllib.parse.quote(f"{SITE_URL}/archive/{date_iso}.html", safe=""),
+        "OG_DESC": e((data.get("flash") or [{}])[0].get("title")
+                     or "Political and economic developments in China, for missions and policy readers."),
     }
     for k, v in values.items():
         tpl = tpl.replace("{{" + k + "}}", v)
@@ -1118,6 +1169,152 @@ def newsletter_md(data):
     return "\n".join(lines)
 
 
+def _editions(current=None, include_current=False):
+    """All dated editions from data/*.json, newest first."""
+    by_date = {}
+    data_dir = ROOT / "data"
+    if data_dir.exists():
+        for f in data_dir.glob("*.json"):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem):
+                try:
+                    by_date[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+                except Exception:
+                    pass
+    if current and include_current and current.get("date"):
+        by_date[current["date"]] = current
+    return [(d, by_date[d]) for d in sorted(by_date, reverse=True)]
+
+
+def _aux_page(title, heading, body_html):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="Chancery Brief: a weekday political and economic brief on China for missions and policy readers.">
+<link rel="alternate" type="application/rss+xml" title="Chancery Brief" href="{SITE_URL}/feed.xml">
+<link rel="icon" type="image/svg+xml" href="{SITE_URL}/favicon.svg">
+<style>:root{{--bg:#f6f1e7;--panel:#fffdf8;--ink:#1d2433;--mute:#6a6f7c;--line:#ddd5c4;--acc:#0b5d5e;--acc2:#a4571b}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#12171f;--panel:#1a212c;--ink:#e9e6df;--mute:#97a0ad;--line:#2d3644;--acc:#5fc2bd;--acc2:#e0a15c}}}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif}}
+a{{color:var(--acc)}} .top{{border-bottom:3px double var(--line);text-align:center;padding:28px 16px 18px}}
+.top .eyebrow{{font:600 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2)}}
+.top h1{{font-size:42px;margin:10px 0 4px}} .tag{{color:var(--mute);font-style:italic;margin:0}}
+.nav{{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font:600 13px system-ui,sans-serif;padding:10px 16px;border-bottom:1px solid var(--line)}}
+.nav a{{text-decoration:none}} main{{max-width:820px;margin:0 auto;padding:18px 18px 40px}}
+h2{{font:700 13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:34px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}}
+table{{width:100%;border-collapse:collapse;font:15px/1.45 system-ui,sans-serif}}
+td{{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}}
+td.dt{{white-space:nowrap;color:var(--acc2);font-weight:600}} .via{{font:12px system-ui,sans-serif;color:var(--mute)}}
+footer{{font:12px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}}</style></head>
+<body><header class="top"><div class="eyebrow">Beijing · Daily brief</div><h1>Chancery Brief</h1>
+<p class="tag">Political and economic developments in China, for missions and policy readers</p></header>
+<nav class="nav"><a href="{SITE_URL}/">Latest brief</a><a href="{SITE_URL}/archive/">Archive</a><a href="{SITE_URL}/about.html">About &amp; method</a><a href="{SITE_URL}/feed.xml">RSS</a><a href="{SITE_URL}/#subscribe">Subscribe</a></nav>
+<main><h2>{e(heading)}</h2>{body_html}
+<footer>AI-generated and published automatically without human review; verify critical items at the source.</footer>
+</main></body></html>"""
+
+
+def write_auxiliary(outdir, current=None, include_current=False):
+    """Regenerate feed, archive index, sitemap, robots, about, 404, search, favicon."""
+    editions = _editions(current, include_current)
+    (outdir / "archive").mkdir(exist_ok=True)
+
+    # RSS feed (correct chancerybrief.org links)
+    items = []
+    for date_iso, d in editions[:20]:
+        flash = d.get("flash", []) or []
+        lead = flash[0].get("title", "Chancery Brief") if flash else "Chancery Brief"
+        desc = "".join(f"<li><b>{e(i.get('title'))}</b>: {e(i.get('body'))}</li>"
+                       for i in flash if isinstance(i, dict))
+        url = f"{SITE_URL}/archive/{date_iso}.html"
+        pub = email.utils.format_datetime(
+            datetime.datetime.fromisoformat(date_iso + "T06:30:00").replace(tzinfo=BJT))
+        items.append(f"<item><title>{e(date_iso)} — {e(lead)}</title><link>{url}</link>"
+                     f"<guid>{url}</guid><pubDate>{pub}</pubDate>"
+                     f"<description>{e('<ul>' + desc + '</ul>')}</description></item>")
+    (outdir / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        f"<title>Chancery Brief — {e(POST_NAME)}</title><link>{SITE_URL}/</link>"
+        "<description>Weekday political and economic brief on China for missions and policy readers.</description>"
+        "<language>en</language>" + "".join(items) + "</channel></rss>\n",
+        encoding="utf-8")
+
+    # Archive index + search index
+    rows, search = [], []
+    for date_iso, d in editions:
+        flash = [i for i in (d.get("flash", []) or []) if isinstance(i, dict)]
+        lead = flash[0].get("title", "") if flash else ""
+        rows.append(f'<tr><td class="dt"><a href="{date_iso}.html">{date_iso}</a></td>'
+                    f'<td><strong><a href="{date_iso}.html">{e(lead)}</a></strong>'
+                    f'<div class="via">{len(flash)} dispatches</div></td></tr>')
+        search.append({
+            "date": date_iso, "lead": lead,
+            "lead_body": flash[0].get("body", "") if flash else "", "term": "",
+            "tags": sorted({t for i in flash for t in i.get("tags", [])}),
+            "sources": sorted({canon_source(s.get("name")) for i in flash
+                               for s in i.get("sources", []) if isinstance(s, dict)}),
+            "titles": [i.get("title", "") for i in flash],
+            "url": f"{date_iso}.html",
+        })
+    archive_body = (f'<p>Every edition, newest first. Follow new briefs by '
+                    f'<a href="{SITE_URL}/feed.xml">RSS</a>.</p>'
+                    f'<table>{"".join(rows)}</table>')
+    (outdir / "archive" / "index.html").write_text(
+        _aux_page("Chancery Brief — Archive", f"All editions ({len(editions)})", archive_body),
+        encoding="utf-8")
+    (outdir / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
+
+    # Sitemap + robots
+    urls = [f"{SITE_URL}/", f"{SITE_URL}/archive/", f"{SITE_URL}/about.html"]
+    if (outdir / "weekly.html").exists():
+        urls.append(f"{SITE_URL}/weekly.html")
+    urls += [f"{SITE_URL}/archive/{d}.html" for d, _ in editions]
+    (outdir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n",
+        encoding="utf-8")
+    (outdir / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+    # About + 404 + favicon
+    sources = ", ".join(SOURCES)
+    about_body = f"""
+<p>Chancery Brief is a weekday political and economic brief on China, written for
+missions and policy readers. A new edition is published Monday to Friday by
+06:30 Beijing time.</p>
+<h2>Method</h2>
+<p>Each edition is researched from live web sources, prioritising official
+publications and wire reporting. Summaries are written in our own words and
+every dispatch links to its sources. Cited links that cannot be matched to a
+page actually retrieved that day are removed, and an edition is not published
+if fewer than three verified dispatches remain.</p>
+<h2>Sources monitored</h2><p>{e(sources)}.</p>
+<h2>AI disclosure</h2>
+<p>This brief is generated by an AI model from the sources cited in each
+edition and is published automatically without human review. Verify
+consequential claims against the linked sources before acting on them.</p>
+<h2>Corrections</h2>
+<p>If you spot an error, please check the linked source first; a correction
+contact address will be published here shortly. <!-- TODO(owner): add public contact email and publisher identity --></p>
+<h2>Subscribe</h2>
+<p>An email edition is launching soon. Until then, follow by
+<a href="{SITE_URL}/feed.xml">RSS</a> or read the <a href="{SITE_URL}/archive/">archive</a>.</p>"""
+    (outdir / "about.html").write_text(
+        _aux_page("About & method — Chancery Brief", "About & method", about_body),
+        encoding="utf-8")
+    (outdir / "404.html").write_text(
+        _aux_page("Page not found — Chancery Brief", "Page not found",
+                  f'<p>That page does not exist. Read the <a href="{SITE_URL}/">latest brief</a> '
+                  f'or browse the <a href="{SITE_URL}/archive/">archive</a>.</p>'),
+        encoding="utf-8")
+    (outdir / "favicon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<rect width="64" height="64" fill="#0b5d5e"/>'
+        '<text x="32" y="44" font-family="Georgia,serif" font-size="36" '
+        'fill="#f6f1e7" text-anchor="middle">C</text></svg>\n', encoding="utf-8")
+
+
 def write_site(data, outdir, archive=False):
     outdir.mkdir(exist_ok=True)
     page = render(data)
@@ -1126,6 +1323,7 @@ def write_site(data, outdir, archive=False):
     if archive:
         (outdir / "archive").mkdir(exist_ok=True)
         (outdir / "archive" / f"{data['date']}.html").write_text(page, encoding="utf-8")
+    write_auxiliary(outdir, current=data, include_current=archive)
     print("Wrote", outdir / "index.html")
 
 
@@ -1139,6 +1337,8 @@ def save(data):
 
 def main():
     args = sys.argv[1:]
+    if "--weekly" in args:
+        print("--weekly is no longer supported; building a normal edition instead.")
     if "--publish" in args:
         data = json.loads((ROOT / "data" / "latest.json").read_text(encoding="utf-8"))
         write_site(data, ROOT / "docs", archive=True)

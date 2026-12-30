@@ -1,64 +1,62 @@
-# Chancery Brief — daily build with Claude
+# Chancery Brief — weekday China brief
 
-Files: `build.py` (the script), `template.html` (page design), `requirements.txt`,
-and `.github/workflows/daily.yml` (the daily schedule).
+Chancery Brief (https://chancerybrief.org/) is a political and economic brief
+on China for missions and policy readers, published **Monday to Friday by
+06:30 Beijing time**.
 
-## One-time setup
+Files: `build.py` (the build script), `template.html` (page design),
+`requirements.txt`, `.github/workflows/daily.yml` (the schedule), `docs/`
+(the GitHub Pages site) and `data/` (one JSON file per edition).
 
-1. **Get an API key.** On the Claude Platform (platform.claude.com) add a few dollars of credit
-   and create an API key. Copy it.
-2. **Create a GitHub repository** and upload everything, including the `docs` folder and
-   the `.github/workflows/daily.yml` path. Make it **public**: on a free GitHub account, Pages
-   only works from public repositories, and the site itself is public either way.
-3. **Add your key as a secret.** In the repo: Settings > Secrets and variables > Actions >
-   New repository secret. Name it `ANTHROPIC_API_KEY` and paste the key.
-4. **Turn on the website.** Settings > Pages > Build and deployment > "Deploy from a branch",
-   branch `main`, folder `/docs`, then Save.
-5. **Run it once by hand.** Actions tab > "Daily Chancery Brief" > Run workflow.
-   When it finishes (a few minutes), your site appears at the address shown in Settings > Pages.
-6. **From then on it runs by itself** every day at 22:30 UTC (06:30 Beijing).
-   Change the time in `daily.yml` (the `cron` line).
+## How it runs
 
-## Your own domain (later)
+- GitHub Actions runs `build.py` at 22:30 UTC Sunday–Thursday
+  (= 06:30 Beijing, Monday–Friday), or manually via
+  Actions → "Daily Chancery Brief" → Run workflow (`force` rebuilds today).
+- The build uses **Gemini** (`gemini-3.5-flash-lite` by default, with a
+  fallback model) in two steps: grounded Google Search research across
+  40 monitored sources, then structured JSON formatting from those notes only.
+- It writes `docs/index.html`, a dated copy in `docs/archive/`,
+  `docs/newsletter.md` (email-ready markdown), `docs/feed.xml` (RSS),
+  `docs/archive/index.html`, `docs/sitemap.xml`, `docs/robots.txt`,
+  `docs/about.html`, `docs/404.html`, `docs/search.json`, and commits
+  `docs/` + `data/` back to `main`; GitHub Pages serves `docs/`.
+- Cited links that were not actually retrieved are stripped, unsourced items
+  are dropped, and the build refuses to publish with fewer than three
+  verified dispatches (the previous edition stays live).
+- If a scheduled run fails, the workflow opens a GitHub issue.
+- Re-runs skip quietly if today's edition already exists, so they cost nothing.
 
-In Settings > Pages add your custom domain, then point your domain's DNS at GitHub as the
-page there instructs.
+## Setup
 
-## What each run does
+1. Add the `GEMINI_API_KEY` secret (Settings → Secrets and variables →
+   Actions). Optional variables: `GEMINI_MODEL`, `GEMINI_WEEKLY_MODEL`,
+   `MAX_SEARCHES`, `SITE_URL` (defaults to `https://chancerybrief.org`).
+2. Settings → Pages: deploy from branch `main`, folder `/docs`, custom
+   domain `chancerybrief.org` (see `docs/CNAME`).
 
-- Searches the web through Claude, builds `docs/index.html`, a dated copy in `docs/archive/`,
-  and `docs/newsletter.md` (plain text to paste into an email tool).
-- Removes any link Claude cites that it did not actually retrieve, and refuses to publish if
-  fewer than three verified items remain (the previous page simply stays up).
-- Prints the token and search usage and an estimated cost in the run log.
-- Skips quietly if today's page already exists, so a re-run costs nothing.
+## Local use
 
-## Keeping costs low
+```bash
+pip install -r requirements.txt
+GEMINI_API_KEY=... python build.py           # build + publish to docs/
+python build.py --force                      # rebuild today
+python build.py --draft                      # write draft/ for review
+python build.py --publish                    # publish saved draft (no API cost)
+```
 
-- Default model is `claude-haiku-5-5` and 8 searches a day. Expect roughly $0.10 a day
-  (about $3 a month), most of it the $0.01-per-search fee. These are estimates; check the log.
-- To change the model or search count without editing code: Settings > Secrets and variables >
-  Actions > Variables, then add `CLAUDE_MODEL` (for example `claude-sonnet-5-5`) or `MAX_SEARCHES`.
-- Haiku's low price applies to prompts up to 100K tokens; above that it is billed at 5x.
-  Keep `MAX_SEARCHES` at 8 or below. The log warns you if a run gets close.
+## Still to do (owner)
 
-## Review before publishing (optional)
+- Email subscriptions (e.g. Buttondown) — the site's Subscribe section
+  currently points readers to RSS until an email provider is connected;
+  `docs/newsletter.md` is generated each run ready to wire in.
+- Public publisher identity / contact email for the About page
+  (marked TODO in `docs/about.html`).
+- Register the site with Google Search Console / Bing Webmaster Tools
+  (sitemap: https://chancerybrief.org/sitemap.xml).
 
-Automatic publishing has no human check. To review first, run locally:
-`python build.py --draft`, open `draft/index.html`, then `python build.py --publish`.
+## Disclosure
 
-## If you see "File not found" (GitHub Pages 404)
-
-Work through these in order:
-
-1. **Check the publishing source.** Settings > Pages must say branch `main` and folder `/docs`
-   (not `/ (root)`). The page must find `index.html` at the top of that folder.
-2. **Check the file exists.** In the repo's Code tab open the `docs` folder. You should see
-   `index.html`. If `docs` is missing, the upload dropped it; upload the `docs` folder again.
-3. **Check the Action ran.** Actions tab > "Daily Chancery Brief". A green tick means a brief was
-   published. A red cross means it failed: open the run and read the red lines. Usual causes are
-   a missing or misspelled secret (`ANTHROPIC_API_KEY`), no credit on the API account, or
-   "Too few verified items" (just run it again).
-4. **Check the web address.** A project site lives at `https://USERNAME.github.io/REPO-NAME/`.
-   The address without `/REPO-NAME/` shows this same error.
-5. **Wait a minute or two** after the first successful run for the site to update.
+The brief is AI-generated from the sources cited in each edition and is
+published automatically without human review; verify consequential claims
+against the linked sources.
