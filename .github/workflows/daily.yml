@@ -2,21 +2,18 @@ name: Daily Chancery Brief
 
 on:
   schedule:
-    # 22:30 UTC = 06:30 Beijing time (Monday and Thursday mornings BJT)
-    - cron: '30 22 * * 0,3'
+    # 22:30 UTC Sun-Thu = 06:30 Beijing Mon-Fri mornings
+    - cron: '30 22 * * 0-4'
   workflow_dispatch:
     inputs:
       force:
         description: "Rebuild today's brief even if it already exists"
         type: boolean
         default: false
-      weekly:
-        description: "Only generate Week in Beijing digest"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-brief
@@ -45,9 +42,7 @@ jobs:
           USE_RESPONSE_SCHEMA: ${{ vars.USE_RESPONSE_SCHEMA }}
           TZ: Asia/Shanghai
         run: |
-          if [ "${{ inputs.weekly }}" = "true" ]; then
-            python build.py --weekly
-          elif [ "${{ inputs.force }}" = "true" ]; then
+          if [ "${{ inputs.force }}" = "true" ]; then
             python build.py --force
           else
             python build.py
@@ -61,3 +56,12 @@ jobs:
           git add -A docs data
           git diff --cached --quiet || git commit -m "Daily brief ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
           git push
+
+      - name: Open an issue if the build failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Daily brief build failed ($(TZ=Asia/Shanghai date +%Y-%m-%d))" \
+            --body "The scheduled Chancery Brief build failed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} — the previous edition remains live at https://chancerybrief.org/ until a run succeeds."
