@@ -56,11 +56,13 @@ jobs:
           git add -A docs data
           git diff --cached --quiet || git commit -m "Daily brief ($(TZ=Asia/Shanghai date +%Y-%m-%d))"
           git push
-- name: Email the brief via Buttondown
-  env:
-    BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-    BUTTONDOWN_SEND: "0"
-  run: python send_newsletter.py
+
+      - name: Email the brief via Buttondown
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BUTTONDOWN_SEND: "0"
+        run: python send_newsletter.py
+
       - name: Open an issue if the build failed
         if: failure()
         env:
