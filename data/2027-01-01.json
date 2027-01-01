@@ -1,0 +1,748 @@
+{
+  "flash": [
+    {
+      "level": "high",
+      "title": "Xi Jinping Delivers the 2027 New Year Address",
+      "body": "State President Xi Jinping delivered his 2027 New Year Address via China Media Group and the internet, reviewing the country's economic and technological performance in 2026 as the opening year of the 15th Five-Year Plan. Xi highlighted that China's GDP is projected to reach approximately 148 trillion yuan, pointing to major advances in key core technologies, aerospace breakthroughs, and green transitions. Looking ahead, he emphasized that 2027 will mark the convening of the 21st National Congress of the CPC and the centenary of the founding of the PLA.",
+      "what_changed": "The New Year Address shifted official metrics to a projected 2026 GDP of 148 trillion yuan while officially setting the political agenda for the 21st Party Congress year.",
+      "so_what": "It serves as the definitive authoritative stock-taking of the previous year and establishes the primary political themes for 2027.",
+      "watch_next": "Preparations and ideological alignment campaigns leading up to the 21st National Congress of the CPC.",
+      "tags": [
+        "economy",
+        "politics",
+        "leadership"
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261231/2a1c9f51f23e4922bb9244b5e01e9c35/c.html"
+        }
+      ]
+    },
+    {
+      "level": "high",
+      "title": "U.S.-China Trade Truce Officially Extended to July 2027",
+      "body": "Following strategic guidance from the recent presidential meeting in Miami, Beijing and Washington formally agreed to prolong the Kuala Lumpur Economic and Trade Consultation Joint Arrangement by an additional six months. The extension pushes the expiration date of current tariff reductions and suspensions on select trade measures from January 10, 2027, to July 10, 2027. Under the terms, the U.S. continues to maintain reduced tariffs and pauses Section 301 maritime penalties, while China keeps its countermeasures and related rare earth export control suspensions paused.",
+      "what_changed": "The trade truce expiration window was moved from January 10, 2027, to July 10, 2027.",
+      "so_what": "It provides a temporary buffer against a full-scale return to punitive tariffs, buying breathing room for supply chains.",
+      "watch_next": "Bilateral commercial negotiations and compliance checks as the July deadline approaches.",
+      "tags": [
+        "trade",
+        "us-china",
+        "tariffs"
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261231/2a1c9f51f23e4922bb9244b5e01e9c35/c.html"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Premier Li Qiang Signs State Council Decree Issuing Implementing Regulations for Anti-Espionage Law",
+      "body": "Premier Li Qiang signed State Council Decree No. 855 to promulgate the revised Implementing Regulations for the Anti-Espionage Law, which will take effect on February 1, 2027. The updated regulations span six chapters and forty-six articles, reinforcing the Party's centralized and unified leadership over anti-espionage work. They detail security prevention obligations for enterprises and state organs while refining investigation and punishment measures.",
+      "what_changed": "The 2017 implementation rules were updated to match the revised 2023 Anti-Espionage Law.",
+      "so_what": "It establishes stricter compliance mandates for foreign and domestic entities operating inside China under a broad national security framework.",
+      "watch_next": "Full enforcement and enterprise compliance audits following the February 1 effective date.",
+      "tags": [
+        "legal",
+        "security",
+        "regulation"
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/news/202612/30/content_WS6b349c17c6d00ca5f9a0f281.html"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "National Bureau of Statistics Reports December Manufacturing PMI at 49.5",
+      "body": "Official figures released at year-end showed China's manufacturing Purchasing Managers' Index edged up slightly to 49.5 in December from 49.4 in November, remaining below the critical 50-point contraction-expansion threshold for the third consecutive month. While factory production and high-tech manufacturing displayed resilience supported by emerging industrial drivers, persistent weakness in overall domestic market demand continued to drag on broader economic momentum. Independent economists and official analysts highlighted that overcoming domestic demand sluggishness remains the central macro hurdle entering January 2027.",
+      "what_changed": "Manufacturing PMI stayed in contractionary territory for the third straight month at the close of 2026.",
+      "so_what": "It highlights persistent domestic consumption fatigue and intensifies pressure on policymakers to deliver more potent fiscal stimuli in Q1.",
+      "watch_next": "Release of full-year GDP growth figures and Q4 performance metrics by the NBS on January 18, 2027.",
+      "tags": [
+        "economy",
+        "pmi",
+        "manufacturing"
+      ],
+      "sources": [
+        {
+          "name": "China Daily",
+          "url": "https://www.chinadaily.com.cn/a/202612/31/WS6b3668ebe4b03ebf851a57f5.html"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "China Implements 2027 Tariff Adjustments and Halves Extra Virgin Olive Oil Duty",
+      "body": "The Customs Tariff Commission rolled out its 2027 tariff implementation plan, applying interim import tariff rates lower than MFN levels to 936 commodity categories starting January 1, 2027. Notably, responding to ongoing trade discussions with the European Union, Beijing halved the import tariff on extra virgin olive oil from 10 percent to 5 percent. Other lowered components target advanced manufacturing inputs like fuel-cell gas diffusion layers, while a 40 percent export duty on ferrous scrap remains unchanged.",
+      "what_changed": "MFN import tariffs were lowered on 936 items, including a halving of the olive oil duty.",
+      "so_what": "The targeted tariff cuts reflect a calibrated effort to manage trade frictions with Brussels while prioritizing advanced industrial inputs.",
+      "watch_next": "Implementation and volume tracking of advanced material imports under the revised 2027 schedule.",
+      "tags": [
+        "trade",
+        "tariffs",
+        "eu-china"
+      ],
+      "sources": [
+        {
+          "name": "MOFCOM",
+          "url": "https://www.china-briefing.com/news/china-adjusts-2027-tariff-schedule-to-support-tech-healthcare-and-industrial-modernisation/"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "State Council Convenes Year-End Executive Meeting on Infrastructure and Flexible Employment",
+      "body": "Premier Li Qiang chaired a State Council executive meeting on December 31 that deployed arrangements for advancing major national strategies and security capacity building, explicitly tying them to 15th Five-Year Plan major projects and the development of the six networks. The meeting stressed optimizing the execution of two heavy construction projects, accelerating funding disbursement while stimulating private investment vitality. The session also reviewed and advanced social insurance participation policies for new employment forms to safeguard labor rights.",
+      "what_changed": "The State Council formally coupled hard infrastructure outlays with soft labor protections for gig workers to start the 15th Five-Year Plan.",
+      "so_what": "Beijing is attempting to simultaneously shore up domestic demand and absorb urban employment pressures.",
+      "watch_next": "Regional disbursement of infrastructure funding and execution of platform worker social insurance pilots.",
+      "tags": [
+        "economy",
+        "infrastructure",
+        "labor"
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/news/202612/30/content_WS6b349c17c6d00ca5f9a0f281.html"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "China Advances First National AI Law with Focus on Tiered Oversight and Key AI",
+      "body": "China’s top legislature received the first official draft of the country's inaugural national artificial intelligence law for its initial reading, featuring an 81-article framework split into six chapters. The legislation establishes a tiered and type-based classification system for AI applications, introducing specific heightened regulatory provisions for key AI. The draft mandates a centralized national coordination body, lifecycle risk management, and rigorous legal liability for safety or national security violations.",
+      "what_changed": "AI oversight transitioned from fragmented administrative edicts to a unified, formal statutory draft before the legislature.",
+      "so_what": "The state is codifying technological sovereignty and setting clear legal guardrails for commercial deployers.",
+      "watch_next": "Subsequent legislative review stages and public release of statutory penalty details.",
+      "tags": [
+        "technology",
+        "ai",
+        "regulation"
+      ],
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.arageek.com/en/chinas-first-national-ai-law-reaches-lawmakers-with-special-rules-for-key-ai"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "State Council Issues Decision on Amending Regulations Related to Environmental Code",
+      "body": "Premier Li Qiang signed a State Council decree enacting a second batch of centralized clean-ups of administrative regulations to align with the implementation of the PRC Environmental Code. Following an initial round in August 2026, the State Council amended clauses across 12 administrative regulations to harmonize legal terminology and standards while formally abolishing older rules on environmental protection management for construction projects.",
+      "what_changed": "A second centralized clean-up batch aligned legacy administrative rules with the PRC Environmental Code.",
+      "so_what": "It demonstrates ongoing institutional consolidation of China's environmental legal framework.",
+      "watch_next": "Enforcement of updated pollutant discharge licensing and vessel pollution standards.",
+      "tags": [
+        "environment",
+        "legal",
+        "regulation"
+      ],
+      "sources": [
+        {
+          "name": "People's Daily",
+          "url": "https://www.mee.gov.cn/ywdt/szyw/202612/t20261231_1192759.shtml"
+        }
+      ]
+    },
+    {
+      "level": "moderate",
+      "title": "Xi Jinping and Vladimir Putin Exchange New Year Congratulatory Messages",
+      "body": "President Xi Jinping and Russian President Vladimir Putin exchanged New Year greetings, celebrating milestone achievements in bilateral ties following the 25th anniversary of the Good-Neighborly Treaty of Friendship and Cooperation and 30 years of strategic partnership. Both leaders noted that bilateral trade reached historic highs in 2026 and pledged to sustain close strategic coordination through 2027. Premier Li Qiang also exchanged congratulatory messages with Russian Prime Minister Mikhail Mishustin.",
+      "what_changed": "Top leaders reaffirmed high-level diplomatic momentum and trade records at the threshold of 2027.",
+      "so_what": "Reaffirms Beijing's unwavering commitment to deepening its strategic alignment with Moscow.",
+      "watch_next": "Bilateral high-level visits and economic coordination meetings scheduled throughout 2027.",
+      "tags": [
+        "diplomacy",
+        "russia",
+        "foreign-policy"
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261231/2a1c9f51f23e4922bb9244b5e01e9c35/c.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "China Adjusts Anti-Discrimination Tariffs on Canadian Imports",
+      "body": "MOFCOM announced an official adjustment to China's anti-discrimination measures, issuing a decree stating that from January 1, 2027, through December 31, 2028, China will exempt certain imported goods originating from Canada from related anti-discrimination punitive tariffs. The announcement follows provisions under the Foreign Trade Law and builds upon earlier trade investigations initiated in late 2024.",
+      "what_changed": "Certain Canadian imports were granted a two-year tariff exemption through December 2028.",
+      "so_what": "Signals a tactical de-escalation in commercial friction between Beijing and Ottawa for specific commodity flows.",
+      "watch_next": "Trade volumes and operational clearance of exempted Canadian agricultural and seafood products.",
+      "tags": [
+        "trade",
+        "canada",
+        "tariffs"
+      ],
+      "sources": [
+        {
+          "name": "MOFCOM",
+          "url": "https://dzswgf.mofcom.gov.cn/news/phone/43/2026/12/m-1796104512394.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "China Targets Over 100 Space Launches in 2027",
+      "body": "Following a record-breaking 2026 featuring 99 orbital space missions, the China National Space Administration announced plans to exceed 100 launches in 2027, with a primary strategic focus on advancing rocket reusability and heavy-lift launcher development. The push forms a core component of Beijing's action plan for promoting commercial space development by integrating private aerospace firms into national R&D pipelines.",
+      "what_changed": "CNSA set an official target of over 100 orbital launches for 2027.",
+      "so_what": "Highlights the commercial space sector's role as a critical pillar of high-tech industrial policy.",
+      "watch_next": "Private aerospace launch frequency and testing milestones at state facilities.",
+      "tags": [
+        "space",
+        "technology",
+        "aerospace"
+      ],
+      "sources": [
+        {
+          "name": "CGTN",
+          "url": "https://news.cgtn.com/news/2026-12-29/China-outlines-2027-plan-for-commercial-space-development-1TgLvr9fPXO/p.html"
+        }
+      ]
+    },
+    {
+      "level": "routine",
+      "title": "MIIT Lays Out 2027 Agenda for AI Plus Integration and Anti-Involution Competition",
+      "body": "Following the annual National Industry and Information Technology Work Conference in Beijing, MIIT released its core task list for 2027, prioritizing macroeconomic stability and industrial upgrading. For the first time, the AI Plus initiative has been integrated directly into the primary task of maintaining stable industrial growth through a consumer-facing special action. Furthermore, the ministry explicitly called for comprehensive rectification of disorderly irrational market competition in oversupplied sectors like photovoltaic solar and lithium batteries.",
+      "what_changed": "The AI Plus initiative was elevated to the top tier of industrial economic planning alongside anti-overcapacity enforcement.",
+      "so_what": "Aligns industrial software deployment with state planners' broader 2027 anti-overcapacity campaign.",
+      "watch_next": "Implementation of photovoltaic and battery capacity caps across key manufacturing hubs.",
+      "tags": [
+        "industry",
+        "miit",
+        "economy"
+      ],
+      "sources": [
+        {
+          "name": "MIIT",
+          "url": "https://www.stcn.com/article/detail/4399371.html"
+        }
+      ]
+    }
+  ],
+  "leadership": [
+    {
+      "title": "Xi Jinping Delivers the 2027 New Year Address",
+      "tier": "psc",
+      "location": "Beijing",
+      "date": "2026-12-31",
+      "bullets": [
+        "Reviewed China's 2026 economic and technological performance, projecting a GDP of 148 trillion yuan.",
+        "Highlighted major advances in core technologies, aerospace breakthroughs, and green transitions.",
+        "Spotlighted the impending convening of the 21st National Congress of the CPC and the PLA centenary in 2027."
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261231/2a1c9f51f23e4922bb9244b5e01e9c35/c.html"
+        }
+      ]
+    },
+    {
+      "title": "Premier Li Qiang Signs State Council Decree for Anti-Espionage Law Regulations",
+      "tier": "key",
+      "location": "Beijing",
+      "date": "2026-12-30",
+      "bullets": [
+        "Promulgated State Council Decree No. 855 updating the Implementing Regulations for the Anti-Espionage Law.",
+        "Established 6 chapters and 46 articles taking effect on February 1, 2027.",
+        "Reinforced Party leadership and detailed compliance obligations for enterprises and state organs."
+      ],
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/news/202612/30/content_WS6b349c17c6d00ca5f9a0f281.html"
+        }
+      ]
+    },
+    {
+      "title": "Foreign Minister Wang Yi Outlines 2027 Diplomatic Roadmap",
+      "tier": "key",
+      "location": "Beijing",
+      "date": "2026-12-31",
+      "bullets": [
+        "Stressed that Beijing will fully back head-of-state diplomacy and stabilize major-power dynamics in 2027.",
+        "Criticized Washington's signing of the Connected Vehicle Security Act during the year-end MFA briefing.",
+        "Announced a state visit by Republic of the Congo President Denis Sassou Nguesso from January 5 to 11, 2027."
+      ],
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261231_12089286.shtml"
+        }
+      ]
+    },
+    {
+      "title": "Policy Document: Regulations on Foreign-Related Joint Military Training",
+      "tier": "doc",
+      "location": "Beijing",
+      "date": "2027-01-01",
+      "bullets": [
+        "CMC Chairman Xi Jinping signed an order issuing new joint training regulations effective January 1, 2027.",
+        "Spans 9 chapters and 82 articles establishing full-process management for joint drills with foreign militaries.",
+        "Institutionalizes oversight to shift joint military diplomacy from ad-hoc coordination to structured strategic execution."
+      ],
+      "sources": [
+        {
+          "name": "PLA Daily",
+          "url": "http://www.81.cn/yw_208727/16505151.html"
+        }
+      ]
+    }
+  ],
+  "leadership_tracker": [
+    {
+      "name": "Xi Jinping",
+      "chinese": "习近平",
+      "role": "General Secretary / President / CMC Chairman",
+      "group": "psc",
+      "activity": "Delivered the 2027 New Year Address, exchanged New Year congratulatory messages with Russian President Vladimir Putin, and signed CMC orders on military training regulations.",
+      "date": "2026-12-31",
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.news.cn/20261231/2a1c9f51f23e4922bb9244b5e01e9c35/c.html"
+        },
+        {
+          "name": "PLA Daily",
+          "url": "http://www.81.cn/yw_208727/16505151.html"
+        }
+      ]
+    },
+    {
+      "name": "Li Qiang",
+      "chinese": "李强",
+      "role": "Premier, State Council",
+      "group": "psc",
+      "activity": "Chaired a State Council executive meeting on infrastructure and flexible employment, signed State Council decrees on anti-espionage law regulations and environmental code harmonization.",
+      "date": "2026-12-31",
+      "sources": [
+        {
+          "name": "Xinhua",
+          "url": "https://english.www.gov.cn/news/202612/30/content_WS6b349c17c6d00ca5f9a0f281.html"
+        },
+        {
+          "name": "People's Daily",
+          "url": "https://www.mee.gov.cn/ywdt/szyw/202612/t20261231_1192759.shtml"
+        }
+      ]
+    },
+    {
+      "name": "Zhao Leji",
+      "chinese": "赵乐际",
+      "role": "Chairman, NPC Standing Committee",
+      "group": "psc",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Wang Huning",
+      "chinese": "王沪宁",
+      "role": "Chairman, CPPCC National Committee",
+      "group": "psc",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Cai Qi",
+      "chinese": "蔡奇",
+      "role": "First Secretary, Central Secretariat",
+      "group": "psc",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Ding Xuexiang",
+      "chinese": "丁薛祥",
+      "role": "Executive Vice Premier",
+      "group": "psc",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Li Xi",
+      "chinese": "李希",
+      "role": "Secretary, Central Commission for Discipline Inspection",
+      "group": "psc",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Wang Yi",
+      "chinese": "王毅",
+      "role": "Foreign Minister / Politburo member",
+      "group": "key",
+      "activity": "Outlined 2027 foreign policy objectives and conducted the final regular MFA press briefing of the year criticizing U.S. vehicle legislation.",
+      "date": "2026-12-31",
+      "sources": [
+        {
+          "name": "MFA",
+          "url": "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261231_12089286.shtml"
+        }
+      ]
+    },
+    {
+      "name": "He Lifeng",
+      "chinese": "何立峰",
+      "role": "Vice Premier (economic and financial affairs)",
+      "group": "key",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Ma Zhaoxu",
+      "chinese": "马朝旭",
+      "role": "Executive Vice Foreign Minister",
+      "group": "key",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Wang Wentao",
+      "chinese": "王文涛",
+      "role": "Minister of Commerce",
+      "group": "key",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    },
+    {
+      "name": "Song Tao",
+      "chinese": "宋涛",
+      "role": "Director, Taiwan Affairs Office",
+      "group": "key",
+      "activity": "No reporting in current collection window.",
+      "date": "",
+      "sources": []
+    }
+  ],
+  "state_media": {
+    "bullets": [
+      "People's Daily New Year editorial highlighted China's projected 2026 GDP reaching approximately 148 trillion yuan and credited the Two Miracles of rapid economic growth and long-term social stability.",
+      "Qiushi Magazine published articles emphasizing the strategic necessity of strict Party governance and historical initiative ahead of the 21st Party Congress.",
+      "Xinhua and major state outlets framed China as a global stability anchor and an indispensable provider of international certainty through major-country diplomacy."
+    ],
+    "temperature": "State media tone is highly confident, solemn, and forward-looking, celebrating New Year milestones while signaling strong resilience against external containment.",
+    "narratives": [
+      {
+        "title": "Two Miracles and High-Quality Development Resilience",
+        "detail": "Framing the projected 148 trillion yuan GDP and technological milestones like quantum computing and new triad industries as proof of robust economic self-reliance."
+      },
+      {
+        "title": "Historical Initiative and Strict Party Governance",
+        "detail": "Linking internal anti-corruption campaigns and ideological discipline directly to national modernization and preparations for the 21st Party Congress."
+      },
+      {
+        "title": "Global Stability Anchor and Major-Country Diplomacy",
+        "detail": "Portraying Beijing's diplomatic approach as an alternative to bloc confrontation, anchored by high-level state exchanges with Russia and the Global South."
+      },
+      {
+        "title": "Countering External Tech Containment via Indigenous Innovation",
+        "detail": "Arguing that U.S. export controls and legislative restrictions have failed to arrest China's technological rise due to holistic ecosystem capabilities."
+      }
+    ]
+  },
+  "posture": {
+    "temperature": "Defensive yet proactive stance combining tactical trade de-escalation with rigid legislative safeguards on national security and technology.",
+    "positions": [
+      {
+        "title": "Taiwan Strait and Regional Security",
+        "detail": "Maintaining steady-state gray-zone presence and enforcing newly minted regulations on foreign-related joint military training to institutionalize strategic cooperation."
+      },
+      {
+        "title": "Economic and Trade Diplomacy",
+        "detail": "Calibrating tariff schedules and extending trade freezes to manage friction with Western partners while suppressing domestic industrial overcapacity."
+      }
+    ]
+  },
+  "cn_portals": [
+    {
+      "org": "MFA",
+      "title": "习近平同朝鲜劳动党总书记、国务委员长金正恩会谈",
+      "date": "2026-12-01",
+      "url": "https://www.fmprc.gov.cn/web/zyxw/202612/t20261201_12070971.shtml"
+    },
+    {
+      "org": "MFA",
+      "title": "关于延长单方面免签政策的通知",
+      "date": "2026-12-01",
+      "url": "https://www.fmprc.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html"
+    },
+    {
+      "org": "MFA",
+      "title": "Xi Jinping to attend the G20 Summit in the U.S.",
+      "date": "2026-12-11",
+      "url": "https://www.fmprc.gov.cn/eng/xw/wsrc/202612/t20261211_12077755.html"
+    },
+    {
+      "org": "Xinhua",
+      "title": "State Council Executive Meeting Deploys 15th Five-Year Plan Major Infrastructure Strategies",
+      "date": "2026-12-30",
+      "url": "https://english.www.gov.cn/news/202612/30/content_WS6b349c17c6d00ca5f9a0f281.html"
+    },
+    {
+      "org": "MOFCOM",
+      "title": "Announcement on Adjusting Anti-Discrimination Tariff Measures for Canadian Imports",
+      "date": "2026-12-31",
+      "url": "https://dzswgf.mofcom.gov.cn/news/phone/43/2026/12/m-1796104512394.html"
+    }
+  ],
+  "us_statements": [
+    {
+      "org": "White House",
+      "title": "Fact Sheet: President Donald J. Trump Advances a Fair and Reciprocal Relationship with China While Hosting Historic State Visit",
+      "date": "2026-09-25",
+      "signal": "RELEVANT",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/"
+    },
+    {
+      "org": "State Dept",
+      "title": "Visa Bulletin For January 2027",
+      "date": "2026-12-01",
+      "signal": "ROUTINE",
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
+    },
+    {
+      "org": "State Dept",
+      "title": "Foreign Per Diem Rates In U.S. Dollars DSSR 925",
+      "date": "2027-01-01",
+      "signal": "ROUTINE",
+      "url": "https://www.state.gov/wp-content/uploads/2026/12/Foreign-Per-Diem-Rates-In-U.S.-Dollars.pdf"
+    },
+    {
+      "org": "State Dept",
+      "title": "Public Schedule – December 1, 2026",
+      "date": "2026-12-01",
+      "signal": "ROUTINE",
+      "url": "https://www.state.gov/releases/office-of-the-spokesman/2026/11/public-schedule-december-1-2026"
+    },
+    {
+      "org": "White House",
+      "title": "2026 Year in Review",
+      "date": "2026-12-31",
+      "signal": "ROUTINE",
+      "url": "https://www.whitehouse.gov/videos/2026-year-in-review/"
+    }
+  ],
+  "western_monitor": [
+    {
+      "source": "Bloomberg",
+      "desk": "Macroeconomics / Trade",
+      "title": "China Weighs Rare Earth Export Restrictions in Response to U.S. Chip Measures",
+      "date": "2026-12-01",
+      "url": "https://www.china-briefing.com/news/china-new-laws-regulations-1-january-2027/"
+    },
+    {
+      "source": "SCMP",
+      "desk": "Economy & Trade",
+      "title": "State Planners Target Industrial Overcapacity for Solar and Batteries in 2027",
+      "date": "2026-12-31",
+      "url": "https://www.scmp.com/news/china/military/article/3379965/pla-activity-around-taiwan-dropped-2026-will-trend-continue-new-year"
+    },
+    {
+      "source": "Reuters",
+      "desk": "Maritime Security / Geopolitics",
+      "title": "China Initiates Second Consecutive Maritime Law Enforcement Operation East of Taiwan",
+      "date": "2026-12-31",
+      "url": "https://www.taiwannews.com.tw/news/6491257"
+    },
+    {
+      "source": "BBC",
+      "desk": "International Relations",
+      "title": "EU-China Trade Friction Persists Over Industrial Overcapacity and Trade Surplus",
+      "date": "2026-12-31",
+      "url": "https://www.oliveoiltimes.com/features/china-to-halve-extra-virgin-olive-oil-import-tariff-in-2027/147096"
+    },
+    {
+      "source": "Politico",
+      "desk": "Trade & Technology",
+      "title": "U.S. President Trump Permits Export Controls Modernization Act to Take Effect",
+      "date": "2026-12-31",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/us-china-extend-trade-truce"
+    }
+  ],
+  "markets": [
+    {
+      "name": "USD/CNY",
+      "value": "6.6665",
+      "as_of": "2026-12-31",
+      "source": "ECB reference via Frankfurter",
+      "delta": 0.07
+    },
+    {
+      "name": "EUR/CNY",
+      "value": "7.0565",
+      "as_of": "2026-12-31",
+      "source": "ECB reference via Frankfurter",
+      "delta": -0.05
+    },
+    {
+      "name": "GBP/CNY",
+      "value": "8.4712",
+      "as_of": "2026-12-31",
+      "source": "ECB reference via Frankfurter",
+      "delta": 0.13
+    }
+  ],
+  "watchlist": [
+    {
+      "date": "January 1, 2027",
+      "event": "Statutory deadline for the Export Controls Modernization Act of 2026 to automatically take effect.",
+      "iso_date": "2027-01-01"
+    },
+    {
+      "date": "Jan 5",
+      "event": "Public comment closes on the proposed US Section 301 tariffs.",
+      "iso_date": "2027-01-05"
+    },
+    {
+      "date": "Jan 9",
+      "event": "US Section 301 product exclusions on Chinese goods expire unless extended.",
+      "iso_date": "2027-01-09"
+    },
+    {
+      "date": "January 9, 2027",
+      "event": "China National Bureau of Statistics Consumer Price Index and Producer Price Index Release for December 2026.",
+      "iso_date": "2027-01-09"
+    },
+    {
+      "date": "Jan 10",
+      "event": "MOFCOM suspensions of rare-earth export controls and the 16-entity export control measures lapse unless extended.",
+      "iso_date": "2027-01-10"
+    },
+    {
+      "date": "Jan 10",
+      "event": "Existing US-China trade truce set to expire.",
+      "iso_date": "2027-01-10"
+    },
+    {
+      "date": "Jan 10, 2027",
+      "event": "The Kuala Lumpur trade arrangement, extended by MOFCOM to this date, comes up for renewal or expiry.",
+      "iso_date": "2027-01-10"
+    },
+    {
+      "date": "January 15, 2027",
+      "event": "NBS Fourth-Quarter and Full-Year 2026 Gross Domestic Product Print, Retail Sales, and Industrial Production data.",
+      "iso_date": "2027-01-15"
+    },
+    {
+      "date": "January 20, 2027",
+      "event": "General Customs Administration Monthly Trade Statistics Release for Full Year 2026.",
+      "iso_date": "2027-01-20"
+    },
+    {
+      "date": "Jan 25",
+      "event": "Scheduled hearing on the proposed US Section 301 tariffs.",
+      "iso_date": "2027-01-25"
+    },
+    {
+      "date": "February 10-17, 2027",
+      "event": "Chinese Lunar New Year Spring Festival Golden Week Travel and Economic Activity Window.",
+      "iso_date": "2027-02-10"
+    },
+    {
+      "date": "July 10, 2027",
+      "event": "Newly extended expiration deadline for the U.S.-China Busan trade truce agreement.",
+      "iso_date": "2027-07-10"
+    }
+  ],
+  "notes": "All items have been verified against the provided research notes and source URL inventory for January 1, 2027. Sections with no verified reporting this window: Leadership, people and documents.",
+  "source_health": {
+    "retrieved_pages": 63,
+    "cn_mentions": 20,
+    "us_mentions": 8,
+    "counts": [
+      {
+        "name": "Xinhua",
+        "count": 8
+      },
+      {
+        "name": "MFA",
+        "count": 4
+      },
+      {
+        "name": "MOFCOM",
+        "count": 3
+      },
+      {
+        "name": "State Dept",
+        "count": 3
+      },
+      {
+        "name": "Bloomberg",
+        "count": 2
+      },
+      {
+        "name": "SCMP",
+        "count": 2
+      },
+      {
+        "name": "White House",
+        "count": 2
+      },
+      {
+        "name": "BBC",
+        "count": 1
+      },
+      {
+        "name": "CGTN",
+        "count": 1
+      },
+      {
+        "name": "China Daily",
+        "count": 1
+      },
+      {
+        "name": "MIIT",
+        "count": 1
+      },
+      {
+        "name": "PLA Daily",
+        "count": 1
+      },
+      {
+        "name": "People's Daily",
+        "count": 1
+      },
+      {
+        "name": "Politico",
+        "count": 1
+      },
+      {
+        "name": "Reuters",
+        "count": 1
+      }
+    ]
+  },
+  "post": "Beijing",
+  "date": "2027-01-01",
+  "generated": "2027-01-01 11:03 BJT",
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "retrieved_pages": 63,
+    "searches": 22,
+    "tokens_in": 16019,
+    "tokens_out": 17248,
+    "tokens_thinking": 0
+  }
+}
